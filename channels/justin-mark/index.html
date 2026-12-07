@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Justin Mark — print a wiffle ball on the Bambu Lab H2S. Models, settings, and filament. Farmington Empire Media channel, Unclassified." />
+<title>Wiffle Ball on the Bambu H2S — Justin Mark — Farmington Empire Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  a{color:var(--gold)}
+  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
+  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .brand span{color:var(--clay-2)}
+  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
+  .btn:hover{background:var(--clay-2)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink-2)}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
+  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
+  .badge.unclass{background:var(--green);color:#12210f}
+  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
+  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
+  .scheme b{color:var(--ink)}
+  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+  .scheme .levels .on{color:var(--green)}
+  section{margin:2.6rem 0}
+  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
+  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+  p{margin:.6rem 0}
+  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
+  .card h3{margin-top:0}
+  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  .unverified{color:var(--gold);font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.3rem}
+  .toc a{display:block;padding:.2rem 0;text-decoration:none}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding-left:1.7rem;position:relative}
+  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--gold)}
+  .hidden{display:none !important}
+  input,select,textarea{font:inherit;color:var(--ink);background:#0f0e0d;border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem;width:100%}
+  textarea{min-height:110px;resize:vertical}
+  label{display:block;font-size:.92rem;color:var(--ink-2);margin:.7rem 0 .25rem}
+  .row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+  .grow{flex:1;min-width:180px}
+  .comment{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:.7rem 0;background:var(--panel)}
+  .comment .meta{font-size:.88rem;color:var(--ink-3);margin-bottom:.3rem}
+  .comment .meta b{color:var(--gold)}
+  .comment .del{background:none;border:0;color:var(--ink-3);cursor:pointer;font-size:.85rem;text-decoration:underline;padding:0;margin-left:.6rem}
+  .small{font-size:.92rem;color:var(--ink-3)}
+  footer{border-top:1px solid var(--line)}
+  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
+</style>
+
+</head>
+<body>
+<div class="flags" aria-hidden="true"></div>
+<header class="site">
+  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
+  <nav>
+    <a href="/#track">The Track</a>
+    <a href="/#video">Video</a>
+    <a href="/#stations">Stations</a>
+    <a href="/#channels">Channels</a>
+    <a href="/#paper">The Paper</a>
+    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
+  </nav>
+</header>
+<main>
+    <div class="kicker">Justin Mark — Channel</div>
+    <h1>Wiffle Ball on the Bambu H2S</h1>
+    <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 6, 2026</span></div>
+    <p class="lede">Print a wiffle ball on the Bambu Lab H2S — the models, the settings, and the filament that keeps it from shattering on the first hit.</p>
+    <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Justin's station — <b>Paul and Justin</b> — lives behind the sign-in at <a href="/relay/">/relay/</a>.</div>
+
+    <section>
+      <h2>The models</h2>
+      <div class="card">
+        <h3>Wiffle Ball Turbo Grip</h3>
+        <p>Angled turbo slots and a grip texture on the lower half. Rated 4.8 on MakerWorld. Prints in about <b>3.6 hours</b>, about <b>61 g</b> of filament.</p>
+        <p><a href="https://makerworld.com/en/models/487847-wiffle-ball-turbo-grip" target="_blank" rel="noopener">Open on MakerWorld</a></p>
+      </div>
+      <div class="card">
+        <h3>Wiffle Ball — 3-in-1 set</h3>
+        <p>Three styles in one: Voronoi, striped, and holed. Prints in about <b>4.4 hours</b>, about <b>60 g</b> of filament.</p>
+        <p><a href="https://makerworld.com/en/models/532170-wiffle-ball-airless-baseball" target="_blank" rel="noopener">Open on MakerWorld</a></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>The settings</h2>
+      <p>Both models ship with a print profile for the H2S. Open the model, tap <b>Open in Bambu Studio</b>, and the profile loads with the H2S already selected.</p>
+      <table>
+        <tr><th>Setting</th><th>Value</th></tr>
+        <tr><td>Layer height</td><td>0.2 mm</td></tr>
+        <tr><td>Walls</td><td>3</td></tr>
+        <tr><td>Infill</td><td>15%</td></tr>
+        <tr><td>Supports</td><td>From the build plate (tree)</td></tr>
+        <tr><td>Print time</td><td>~3.6 hours (Turbo Grip)</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Filament — the one thing that matters</h2>
+      <div class="warn"><b>Use TPU 95A if the ball is going to be hit.</b> PLA shatters — the designer's own warning, and people who printed it in PLA report it cracking within a few hits. PLA is fine only if the ball is for show.</div>
+      <p>Feed TPU from the <b>external spool holder</b>, not the AMS — soft filament jams in the AMS.</p>
+      <p>Printer note: the H2S is the <b>single-nozzle</b> printer in the H2 line (the H2D is the dual-nozzle one). Build volume is 340 × 320 × 340 mm, so a full-size ball fits with room to spare.</p>
+    </section>
+
+    <section>
+      <h2>Steps</h2>
+      <ol>
+        <li>Open the model on MakerWorld and tap <b>Open in Bambu Studio</b>.</li>
+        <li>Confirm the printer is the <b>H2S</b>.</li>
+        <li>Load <b>TPU 95A</b> on the external spool holder.</li>
+        <li>Slice, then print. About 3.6 hours.</li>
+        <li>Pull the supports off carefully and play.</li>
+      </ol>
+      <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
+    </section>
+  </main>
+
+<footer>
+  <div class="in">
+    <span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span>
+    <span>Channel: Reeves County Man Camp — Park Model Rules · Unclassified · As of November 14, 2026</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var CHANNEL = 'reeves-county-man-camp';
+  var NAMES = { paul: 'Paul McMillan', mike: 'Mike Carpenter', justin: 'Justin Mark', guest: 'Guest' };
+  var KEY = 'empire-identity';
+  var me = null;
+  try { me = localStorage.getItem(KEY); } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function showSignedIn() {
+    $('signin').classList.add('hidden');
+    $('signedin').classList.remove('hidden');
+    $('content').classList.remove('hidden');
+    $('who').textContent = 'Signed in as ' + (NAMES[me] || me);
+    loadComments();
+  }
+  function showGate() {
+    $('signin').classList.remove('hidden');
+    $('signedin').classList.add('hidden');
+    $('content').classList.add('hidden');
+  }
+  $('attach').onclick = function () {
+    me = $('identity').value;
+    try { localStorage.setItem(KEY, me); } catch (e) {}
+    showSignedIn();
+  };
+  $('switch').onclick = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    me = null;
+    showGate();
+  };
+  async function loadComments() {
+    var box = $('comment-list');
+    try {
+      var r = await fetch('/relay/comments?channel=' + encodeURIComponent(CHANNEL));
+      var j = await r.json();
+      var list = j.comments || [];
+      if (!list.length) { box.innerHTML = '<p class="small">No comments yet — be the first to add one.</p>'; return; }
+      box.innerHTML = list.map(function (c) {
+        var canDel = (me === c.person || me === 'paul');
+        var del = canDel ? '<button class="del" data-id="' + esc(c.id) + '">Remove</button>' : '';
+        return '<div class="comment"><div class="meta"><b>' + esc(c.name) + '</b> · ' + esc(c.person) + ' · ' + new Date(c.ts).toLocaleString() + del + '</div><div>' + esc(c.text) + '</div></div>';
+      }).join('');
+      box.querySelectorAll('.del').forEach(function (b) {
+        b.onclick = async function () {
+          if (!confirm('Remove this comment?')) return;
+          var rr = await fetch('/relay/comments?channel=' + encodeURIComponent(CHANNEL) + '&id=' + encodeURIComponent(b.dataset.id) + '&person=' + encodeURIComponent(me), { method: 'DELETE' });
+          if (rr.ok) loadComments(); else alert('Could not remove that comment.');
+        };
+      });
+    } catch (e) { box.innerHTML = '<p class="small">Comments could not be loaded. Try reloading the page.</p>'; }
+  }
+  $('cpost').onclick = async function () {
+    var name = $('cname').value.trim();
+    var text = $('ctext').value.trim();
+    var st = $('cstatus');
+    if (!name || !text) { st.textContent = 'Name and comment are both required.'; return; }
+    st.textContent = 'Posting…';
+    try {
+      var r = await fetch('/relay/comments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ channel: CHANNEL, person: me, name: name, text: text }) });
+      if (!r.ok) { st.textContent = 'Could not post — please try again.'; return; }
+      $('ctext').value = '';
+      st.textContent = 'Posted.';
+      loadComments();
+    } catch (e) { st.textContent = 'Could not post — please try again.'; }
+  };
+  if (me && NAMES[me]) showSignedIn(); else showGate();
+})();
+</script>
+</body>
+</html>
+
+</html>
