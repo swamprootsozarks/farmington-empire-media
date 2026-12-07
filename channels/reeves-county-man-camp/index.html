@@ -102,6 +102,7 @@
       <select id="identity" class="grow">
         <option value="paul">Paul McMillan</option>
         <option value="mike">Mike Carpenter</option>
+        <option value="justin">Justin Mark</option>
         <option value="guest">Guest (third person)</option>
       </select>
       <button class="btn" id="attach">Sign in</button>
@@ -541,7 +542,7 @@
 <script>
 (function () {
   var CHANNEL = 'reeves-county-man-camp';
-  var NAMES = { paul: 'Paul McMillan', mike: 'Mike Carpenter', guest: 'Guest' };
+  var NAMES = { paul: 'Paul McMillan', mike: 'Mike Carpenter', justin: 'Justin Mark', guest: 'Guest' };
   var KEY = 'empire-identity';
   var me = null;
   try { me = localStorage.getItem(KEY); } catch (e) {}
