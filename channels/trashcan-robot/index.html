@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="ESP32 trash can robot: a motorized dolly with a servo latch that takes the 96-gallon cart to the curb and comes back. Parts list with prices, 3D printed parts, control phases. Paul and Justin channel, Farmington Empire Media, Unclassified." />
+<title>ESP32 Trash Can Robot — Paul and Justin — Farmington Empire Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  a{color:var(--gold)}
+  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
+  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .brand span{color:var(--clay-2)}
+  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
+  .btn:hover{background:var(--clay-2)}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
+  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
+  .badge.unclass{background:var(--green);color:#12210f}
+  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
+  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
+  .scheme b{color:var(--ink)}
+  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+  .scheme .levels .on{color:var(--green)}
+  section{margin:2.6rem 0}
+  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
+  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+  p{margin:.6rem 0}
+  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
+  .card h3{margin-top:0}
+  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .drawing{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0;overflow-x:auto}
+  .drawing svg{display:block;min-width:640px;width:100%;height:auto}
+  .small{font-size:.92rem;color:var(--ink-3)}
+  footer{border-top:1px solid var(--line)}
+  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="flags" aria-hidden="true"></div>
+<header class="site">
+  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
+  <nav>
+    <a href="/#track">The Track</a>
+    <a href="/#video">Video</a>
+    <a href="/#stations">Stations</a>
+    <a href="/#channels">Channels</a>
+    <a href="/#paper">The Paper</a>
+    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
+  </nav>
+</header>
+<main>
+  <div class="kicker">Paul and Justin — Channel</div>
+  <h1>ESP32 Trash Can Robot</h1>
+  <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 8, 2026</span></div>
+  <p class="lede">A motorized dolly that docks to a standard 96-gallon wheeled cart, latches on with a servo, tilts the cart back onto its wheels, drives it to the curb, sets it down, and comes home. ESP32 brain, hoverboard hub motors for legs, printed brackets off the H2S.</p>
+  <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Design study, first pass — prices checked Dec 8, 2026, nothing ordered.</div>
+
+  <section>
+    <h2>The concept — a dolly, not a lifter</h2>
+    <p>The cart already has wheels and a handle. The robot does not pick it up; it becomes the person pulling it:</p>
+    <ol>
+      <li><b>Dock.</b> The dolly drives up behind the cart. Printed clamp jaws close on the cart's handle bar.</li>
+      <li><b>Latch.</b> A DS3218 servo (20 kg·cm) throws the latch pin. The servo only latches — it never carries the cart's weight.</li>
+      <li><b>Tilt.</b> A 12 V linear actuator pulls the handle down/back, tipping the cart onto its two wheels, the way you do by hand.</li>
+      <li><b>Drive.</b> Two hoverboard hub motors, differential steering, one swivel caster. Walking pace, about 0.8 m/s.</li>
+      <li><b>Set down and return.</b> At the curb the actuator eases the cart upright, the servo unlatches, and the dolly drives home empty.</li>
+    </ol>
+    <div class="warn"><b>Honest limit:</b> a hobby servo cannot lift or tilt a loaded 96-gallon cart (45 kg / 100 lb loaded). Servo = latch. Linear actuator = tilt. Hub motors = drive. Each part does the job it is sized for.</div>
+  </section>
+
+  <section>
+    <h2>Side view</h2>
+    <div class="drawing">
+      <svg viewBox="0 0 1100 520" role="img" aria-label="Side view: motorized dolly latched to a tilted 96-gallon trash cart">
+        <line x1="20" y1="460" x2="1080" y2="460" stroke="#94897a" stroke-width="2"/>
+        <!-- cart body, tilted back -->
+        <g transform="rotate(14 430 430)">
+          <path d="M 330 120 L 530 120 L 505 430 L 355 430 Z" fill="#232019" stroke="#7fb069" stroke-width="3"/>
+          <rect x="315" y="95" width="230" height="28" rx="8" fill="#232019" stroke="#7fb069" stroke-width="3"/>
+          <text x="430" y="280" fill="#7fb069" font-size="20" text-anchor="middle" font-family="Barlow,sans-serif">96-gal cart</text>
+        </g>
+        <!-- cart wheels -->
+        <circle cx="430" cy="430" r="30" fill="none" stroke="#c9c0b2" stroke-width="4"/>
+        <!-- dolly deck -->
+        <rect x="520" y="395" width="330" height="26" rx="6" fill="#232019" stroke="#e05a24" stroke-width="3"/>
+        <!-- clamp arm to handle -->
+        <path d="M 545 395 L 500 215" stroke="#e05a24" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="500" cy="215" r="14" fill="none" stroke="#d9a441" stroke-width="4"/>
+        <text x="470" y="190" fill="#d9a441" font-size="17" font-family="Barlow,sans-serif">servo latch</text>
+        <!-- linear actuator -->
+        <path d="M 640 395 L 530 300" stroke="#d9a441" stroke-width="6" stroke-linecap="round"/>
+        <text x="640" y="330" fill="#d9a441" font-size="17" font-family="Barlow,sans-serif">tilt actuator</text>
+        <!-- hub motor wheel -->
+        <circle cx="790" cy="420" r="40" fill="none" stroke="#c9c0b2" stroke-width="5"/>
+        <circle cx="790" cy="420" r="10" fill="#c9c0b2"/>
+        <text x="790" y="495" fill="#c9c0b2" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">hub motor ×2</text>
+        <!-- caster -->
+        <circle cx="565" cy="440" r="20" fill="none" stroke="#c9c0b2" stroke-width="4"/>
+        <text x="565" y="495" fill="#c9c0b2" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">caster</text>
+        <!-- electronics box -->
+        <rect x="620" y="345" width="130" height="50" rx="6" fill="#1b1917" stroke="#94897a" stroke-width="2"/>
+        <text x="685" y="376" fill="#c9c0b2" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">ESP32 + battery</text>
+        <text x="685" y="330" fill="#e05a24" font-size="18" text-anchor="middle" font-family="Barlow,sans-serif">motorized dolly</text>
+      </svg>
+    </div>
+    <p class="small">Dolly deck about 600 × 450 mm. Cart tilts about 14° onto its wheels for travel, same as pulling it by hand.</p>
+  </section>
+
+  <section>
+    <h2>The math</h2>
+    <table>
+      <tr><th>Item</th><th>Number</th></tr>
+      <tr><td>Loaded cart</td><td>~45 kg (100 lb)</td></tr>
+      <tr><td>Dolly + battery</td><td>~15 kg</td></tr>
+      <tr><td>Total rolling mass</td><td>~60 kg</td></tr>
+      <tr><td>Drive force, 5% driveway slope + rolling resistance</td><td>~41 N</td></tr>
+      <tr><td>Torque needed at wheels (6.5 in hub, r = 83 mm)</td><td>~3.4 N·m total, 1.7 N·m per motor</td></tr>
+      <tr><td>Hoverboard hub motor</td><td>~350 W each — several times the torque needed</td></tr>
+      <tr><td>Travel speed</td><td>0.8 m/s, walking pace</td></tr>
+      <tr><td>Trip energy</td><td>~100 m round trip — a 36 V 10 Ah pack does weeks of trash days</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Parts list — prices checked Dec 8, 2026</h2>
+    <table>
+      <tr><th>Part</th><th>Qty</th><th>Price</th><th>Notes</th></tr>
+      <tr><td>ESP32 dev board</td><td>1</td><td>$15–22</td><td>The brain. WiFi + BLE; pairs with the MeshCore handhelds later</td></tr>
+      <tr><td>Hoverboard hub motor wheel, 6.5 in</td><td>2</td><td>$93–190 each new</td><td>Used hoverboard pair is the cheap route — often $40–80 for both with the battery</td></tr>
+      <tr><td>BTS7960 motor driver module</td><td>2</td><td>$10–14 each</td><td>43 A H-bridge, one per motor. Or a flashed hoverboard mainboard drives both</td></tr>
+      <tr><td>DS3218 servo, 20 kg·cm</td><td>1</td><td>$15–20</td><td>The latch. Metal gears, waterproof version preferred</td></tr>
+      <tr><td>12 V linear actuator, 100 mm stroke</td><td>1</td><td>~$35–55 (est.)</td><td>Tilts the cart. 750 N class is plenty</td></tr>
+      <tr><td>Battery, 36 V 10 Ah (hoverboard pack) or 24 V</td><td>1</td><td>~$60–110 (est.)</td><td>Free if it comes with a used hoverboard</td></tr>
+      <tr><td>NEO-M8N GPS module</td><td>1</td><td>$17–35</td><td>Phase 3 waypoint driving; not needed for RC or line-follow</td></tr>
+      <tr><td>Ultrasonic sensors (HC-SR04 / waterproof JSN-SR04T)</td><td>3</td><td>~$5–12 each (est.)</td><td>Obstacle stop, dock alignment</td></tr>
+      <tr><td>IMU (MPU-6050)</td><td>1</td><td>~$5–10 (est.)</td><td>Tilt check — cart angle, tip-over stop</td></tr>
+      <tr><td>Swivel caster, 100 mm pneumatic or solid</td><td>1</td><td>~$15–25 (est.)</td><td>Front of the dolly</td></tr>
+      <tr><td>Frame: 4040 aluminum extrusion or steel tube + deck</td><td>1 set</td><td>~$40–80 (est.)</td><td>600 × 450 mm deck</td></tr>
+      <tr><td>E-stop button, fuse, wiring, connectors</td><td>1 set</td><td>~$25 (est.)</td><td>Non-negotiable on a 60 kg robot</td></tr>
+      <tr><td><b>Total, new parts</b></td><td></td><td><b>~$430–640</b></td><td><b>Used hoverboard route: ~$200–300 all-in</b></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>3D printed parts — H2S, ASA or PETG</h2>
+    <table>
+      <tr><th>Printed part</th><th>Notes</th></tr>
+      <tr><td>Clamp jaws (pair)</td><td>Shaped to the cart handle bar; the grip that matters. Print solid, 6+ walls</td></tr>
+      <tr><td>Servo latch bracket + horn linkage</td><td>DS3218 mount, latch pin guide</td></tr>
+      <tr><td>Hub motor mount plates (pair)</td><td>Axle clamps bolted to the frame rails</td></tr>
+      <tr><td>Actuator clevis mounts</td><td>Both ends of the tilt actuator</td></tr>
+      <tr><td>Electronics enclosure</td><td>ESP32, drivers, fuse — gasketed lid, cable glands</td></tr>
+      <tr><td>Sensor pods</td><td>Ultrasonic housings, angled down/forward</td></tr>
+      <tr><td>Caster fork / mount</td><td>If the bought caster needs a riser</td></tr>
+      <tr><td>Bumpers + cable guides</td><td>TPU bumpers if we want them soft</td></tr>
+    </table>
+    <p>ASA for anything that lives outside — PLA warps in summer sun. PETG is fine for the enclosure and pods.</p>
+  </section>
+
+  <section>
+    <h2>Control — three phases</h2>
+    <ol>
+      <li><b>Phase 1, RC.</b> Drive it from a phone or the MeshCore handheld: dock, latch, tilt, drive, set down. Proves the mechanics. Bitmap-code commands fit here — short codes over LoRa: <i>dock, latch, tilt, go, stop, release, home</i>.</li>
+      <li><b>Phase 2, line follow.</b> Reflective tape or a magnetic strip down the driveway; two line sensors on the dolly nose. Boring and reliable — the right kind of boring.</li>
+      <li><b>Phase 3, GPS waypoints.</b> NEO-M8N + IMU heading, curb waypoint and home waypoint, ultrasonic obstacle stop. Only after phases 1–2 are solid.</li>
+    </ol>
+    <div class="warn"><b>Safety, every phase:</b> e-stop button on the dolly, tilt sensor kills drive if the cart tips past ~25°, ultrasonic stop at 0.5 m, speed capped at walking pace, geofence so it never leaves the driveway. A 60 kg robot gets respect.</div>
+  </section>
+
+  <section>
+    <h2>Build log</h2>
+    <p>A running timeline of this channel — newest first.</p>
+    <table>
+      <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 8, 2026</td><td>Design study published — motorized dolly concept, servo latch, tilt actuator, hoverboard hub motors, parts list with Dec 8 prices, printed-parts list, three control phases. Next: decide used-hoverboard vs new parts, measure the cart handle.</td></tr>
+    </table>
+    <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
+  </section>
+</main>
+<footer>
+  <div class="in">
+    <span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span>
+    <span>Channel: ESP32 Trash Can Robot — Paul and Justin · Unclassified · Dec 8, 2026</span>
+  </div>
+</footer>
+</body>
+</html>
