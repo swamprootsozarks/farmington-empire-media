@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Aptera-shaped full velomobile body for the Catrike Expedition, printed in ASA panels on the Bambu Lab H2S. Profiles, dimensions, panel plan. Farmington Empire Media channel, Unclassified." />
+<title>Aptera Velo Body for the Catrike Expedition — Paul McMillan — Farmington Empire Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  a{color:var(--gold)}
+  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
+  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .brand span{color:var(--clay-2)}
+  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
+  .btn:hover{background:var(--clay-2)}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
+  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
+  .badge.unclass{background:var(--green);color:#12210f}
+  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
+  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
+  .scheme b{color:var(--ink)}
+  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+  .scheme .levels .on{color:var(--green)}
+  section{margin:2.6rem 0}
+  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
+  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+  p{margin:.6rem 0}
+  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
+  .card h3{margin-top:0}
+  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .drawing{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0;overflow-x:auto}
+  .drawing svg{display:block;min-width:640px;width:100%;height:auto}
+  .small{font-size:.92rem;color:var(--ink-3)}
+  footer{border-top:1px solid var(--line)}
+  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="flags" aria-hidden="true"></div>
+<header class="site">
+  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
+  <nav>
+    <a href="/#track">The Track</a>
+    <a href="/#video">Video</a>
+    <a href="/#stations">Stations</a>
+    <a href="/#channels">Channels</a>
+    <a href="/#paper">The Paper</a>
+    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
+  </nav>
+</header>
+<main>
+  <div class="kicker">Paul McMillan — Channel</div>
+  <h1>Aptera Velo Body for the Catrike Expedition</h1>
+  <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 8, 2026</span></div>
+  <p class="lede">A full velomobile body for the Catrike Expedition, shaped like the Aptera — teardrop plan view, widest at the front wheels, long tapered tail, enclosed wheel pants, smooth canopy — printed in ASA panels on the Bambu Lab H2S and bonded together.</p>
+  <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Design study, first pass — dimensions off the Expedition's published geometry, to be confirmed by tape measure on the actual trike before any panel is printed.</div>
+
+  <section>
+    <h2>Why the Aptera shape fits</h2>
+    <p>Same layout: two wheels up front, one in back. The Aptera's teardrop — wide at the front axle, tapering to a narrow tail — is the low-drag answer for a tadpole trike, and the enclosed front wheel pants clean up the worst turbulence on the machine.</p>
+    <p>Three things the Aptera does not have to solve that a pedal trike does:</p>
+    <ol>
+      <li><b>Pedaling clearance.</b> Feet and knees circle up front where the Aptera has a motor. The nose must clear the cranks: bottom bracket at 419 mm, plus a 170 mm crank, plus shoe — shell top over the cranks at about 720 mm.</li>
+      <li><b>Steering lock.</b> Front wheels turn inside the pants. Either the pants get clearance cutouts, or they steer with the wheels, Aptera-style.</li>
+      <li><b>Cooling.</b> An enclosed shell at pedaling effort gets hot fast. Nose vents in, tail exhaust out, canopy removable for summer.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The trike underneath — Catrike Expedition</h2>
+    <table>
+      <tr><th>Dimension</th><th>Value</th></tr>
+      <tr><td>Wheelbase</td><td>1,092 mm (43 in)</td></tr>
+      <tr><td>Front track</td><td>737 mm (29 in)</td></tr>
+      <tr><td>Overall width</td><td>826 mm (32.5 in)</td></tr>
+      <tr><td>Overall length</td><td>1,956 mm (77 in)</td></tr>
+      <tr><td>Bottom bracket height</td><td>419 mm</td></tr>
+      <tr><td>Seat height</td><td>254 mm</td></tr>
+      <tr><td>Ground clearance</td><td>114 mm</td></tr>
+      <tr><td>Wheels</td><td>406 mm front (20 in), 559 mm rear (26 in)</td></tr>
+      <tr><td>Weight</td><td>15.9 kg (35 lb)</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>The shell — headline dimensions</h2>
+    <table>
+      <tr><th>Dimension</th><th>Value</th></tr>
+      <tr><td>Overall length</td><td>2,200 mm — nose ahead of the cranks, tail past the rear wheel</td></tr>
+      <tr><td>Max width</td><td>900 mm at the front wheel pants</td></tr>
+      <tr><td>Max height</td><td>1,050 mm at the canopy</td></tr>
+      <tr><td>Shell ground clearance</td><td>~90 mm</td></tr>
+      <tr><td>Tail width at tip</td><td>~250 mm</td></tr>
+      <tr><td>Material</td><td>ASA panels, 2.5 mm walls, epoxy + fiberglass tape on seams</td></tr>
+      <tr><td>Canopy</td><td>Formed Lexan sheet over a printed frame — clear does not print</td></tr>
+      <tr><td>Estimated shell weight</td><td>12–18 kg</td></tr>
+      <tr><td>Filament</td><td>~14–20 kg ASA</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Side profile</h2>
+    <div class="drawing">
+      <svg viewBox="0 0 1100 560" role="img" aria-label="Side profile drawing of Aptera-shaped shell over Catrike Expedition, 2200 mm long, 1050 mm tall">
+        <!-- ground -->
+        <line x1="20" y1="500" x2="1080" y2="500" stroke="#94897a" stroke-width="2"/>
+        <!-- shell: scale 0.45 px/mm, nose x=55, ground y=500 -->
+        <path d="M 55 297
+                 C 120 215, 200 178, 290 168
+                 C 400 150, 470 82, 560 62
+                 C 650 45, 760 95, 860 150
+                 C 950 198, 1015 232, 1045 248
+                 L 1045 300
+                 C 900 345, 700 368, 500 372
+                 C 320 375, 150 360, 70 330
+                 Z"
+              fill="#232019" stroke="#e05a24" stroke-width="3"/>
+        <!-- canopy -->
+        <path d="M 430 118 C 480 70, 560 55, 630 72 C 690 86, 735 118, 760 145 L 470 165 Z"
+              fill="#d9a441" fill-opacity="0.25" stroke="#d9a441" stroke-width="2"/>
+        <!-- front wheel 406mm at x=650mm -> 55+293=348, r=91 -->
+        <circle cx="348" cy="409" r="91" fill="none" stroke="#c9c0b2" stroke-width="4"/>
+        <circle cx="348" cy="409" r="8" fill="#c9c0b2"/>
+        <!-- rear wheel 559mm at x=1742mm -> 55+784=839, r=126 -->
+        <circle cx="839" cy="374" r="126" fill="none" stroke="#c9c0b2" stroke-width="4"/>
+        <circle cx="839" cy="374" r="8" fill="#c9c0b2"/>
+        <!-- crank circle at BB x=400mm -> 235, height 419mm -> y=500-189=311, r crank 170mm=77 -->
+        <circle cx="235" cy="311" r="77" fill="none" stroke="#7fb069" stroke-width="2" stroke-dasharray="6 5"/>
+        <!-- panel split lines -->
+        <g stroke="#94897a" stroke-width="1.5" stroke-dasharray="4 4">
+          <line x1="200" y1="160" x2="200" y2="375"/>
+          <line x1="348" y1="120" x2="348" y2="375"/>
+          <line x1="520" y1="60" x2="520" y2="372"/>
+          <line x1="700" y1="80" x2="700" y2="365"/>
+          <line x1="860" y1="150" x2="860" y2="345"/>
+          <line x1="970" y1="205" x2="970" y2="320"/>
+        </g>
+        <!-- dimension: length -->
+        <g stroke="#d9a441" stroke-width="1.5">
+          <line x1="55" y1="530" x2="1045" y2="530"/>
+          <line x1="55" y1="520" x2="55" y2="540"/>
+          <line x1="1045" y1="520" x2="1045" y2="540"/>
+        </g>
+        <text x="550" y="552" fill="#d9a441" font-size="20" text-anchor="middle" font-family="Barlow,sans-serif">2,200 mm overall</text>
+        <!-- dimension: height -->
+        <g stroke="#d9a441" stroke-width="1.5">
+          <line x1="1075" y1="500" x2="1075" y2="28"/>
+          <line x1="1065" y1="500" x2="1085" y2="500"/>
+          <line x1="1065" y1="28" x2="1085" y2="28"/>
+        </g>
+        <text x="1060" y="270" fill="#d9a441" font-size="20" text-anchor="middle" font-family="Barlow,sans-serif" transform="rotate(-90 1060 270)">1,050 mm canopy</text>
+        <text x="235" y="215" fill="#7fb069" font-size="17" text-anchor="middle" font-family="Barlow,sans-serif">crank circle</text>
+        <text x="600" y="115" fill="#d9a441" font-size="17" text-anchor="middle" font-family="Barlow,sans-serif">Lexan canopy</text>
+        <text x="348" y="395" fill="#c9c0b2" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">20 in</text>
+        <text x="839" y="360" fill="#c9c0b2" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">26 in</text>
+      </svg>
+    </div>
+    <p class="small">Dashed lines are panel split stations. Green dashed circle is the crank sweep the nose has to clear. Drawing is a design study, not to manufacturing tolerance.</p>
+  </section>
+
+  <section>
+    <h2>Top profile</h2>
+    <div class="drawing">
+      <svg viewBox="0 0 1100 520" role="img" aria-label="Top profile drawing of Aptera-shaped shell, 900 mm wide at front wheel pants tapering to 250 mm tail">
+        <!-- shell plan: nose left, scale 0.45 px/mm, center y=250 -->
+        <path d="M 55 250
+                 C 150 165, 260 78, 348 55
+                 C 470 28, 640 60, 790 118
+                 C 920 168, 1010 212, 1045 232
+                 L 1045 268
+                 C 1010 288, 920 332, 790 382
+                 C 640 440, 470 472, 348 445
+                 C 260 422, 150 335, 55 250 Z"
+              fill="#232019" stroke="#e05a24" stroke-width="3"/>
+        <!-- centerline -->
+        <line x1="30" y1="250" x2="1070" y2="250" stroke="#94897a" stroke-width="1.5" stroke-dasharray="10 6"/>
+        <!-- front wheels -->
+        <rect x="300" y="42" width="96" height="26" rx="10" fill="none" stroke="#c9c0b2" stroke-width="3"/>
+        <rect x="300" y="432" width="96" height="26" rx="10" fill="none" stroke="#c9c0b2" stroke-width="3"/>
+        <!-- rear wheel -->
+        <rect x="770" y="237" width="140" height="26" rx="10" fill="none" stroke="#c9c0b2" stroke-width="3"/>
+        <!-- canopy outline -->
+        <ellipse cx="600" cy="250" rx="165" ry="105" fill="#d9a441" fill-opacity="0.18" stroke="#d9a441" stroke-width="2"/>
+        <!-- panel splits -->
+        <g stroke="#94897a" stroke-width="1.5" stroke-dasharray="4 4">
+          <line x1="200" y1="120" x2="200" y2="380"/>
+          <line x1="348" y1="48" x2="348" y2="452"/>
+          <line x1="520" y1="42" x2="520" y2="458"/>
+          <line x1="700" y1="78" x2="700" y2="422"/>
+          <line x1="860" y1="140" x2="860" y2="360"/>
+          <line x1="970" y1="195" x2="970" y2="305"/>
+        </g>
+        <!-- dimension width -->
+        <g stroke="#d9a441" stroke-width="1.5">
+          <line x1="348" y1="20" x2="348" y2="480"/>
+        </g>
+        <text x="600" y="245" fill="#d9a441" font-size="17" text-anchor="middle" font-family="Barlow,sans-serif">canopy</text>
+        <text x="1000" y="225" fill="#c9c0b2" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">tail ~250</text>
+        <text x="348" y="505" fill="#d9a441" font-size="20" text-anchor="middle" font-family="Barlow,sans-serif">900 mm at front wheel pants</text>
+      </svg>
+    </div>
+    <p class="small">Teardrop plan: widest at the front axle, tapering continuously to the tail. Dashed lines match the side-profile split stations.</p>
+  </section>
+
+  <section>
+    <h2>Station widths and heights</h2>
+    <p>Cross-sections from the nose, first-pass numbers for CAD:</p>
+    <table>
+      <tr><th>Station (mm from nose)</th><th>What is there</th><th>Width (mm)</th><th>Top height (mm)</th></tr>
+      <tr><td>0</td><td>Nose tip</td><td>~300</td><td>~450</td></tr>
+      <tr><td>400</td><td>Cranks / bottom bracket</td><td>~700</td><td>~720</td></tr>
+      <tr><td>650</td><td>Front axle, wheel pants</td><td>900</td><td>~800</td></tr>
+      <tr><td>1,150</td><td>Canopy peak, rider shoulders</td><td>~800</td><td>1,050</td></tr>
+      <tr><td>1,742</td><td>Rear axle</td><td>~450</td><td>~750</td></tr>
+      <tr><td>2,200</td><td>Tail tip</td><td>~250</td><td>~600</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Panel plan — H2S build volume 340 × 320 × 340 mm</h2>
+    <p>Every panel is sized to fit the printer. Seams get epoxy and fiberglass tape, then sand and paint.</p>
+    <table>
+      <tr><th>Panel</th><th>Count</th><th>Notes</th></tr>
+      <tr><td>Nose cone, left / right</td><td>2</td><td>Crank clearance is the shaping constraint</td></tr>
+      <tr><td>Crank cover top</td><td>1–2</td><td>Removable for chain service</td></tr>
+      <tr><td>Front wheel pants</td><td>4</td><td>Two pieces per side; steering clearance or steer-with-wheel</td></tr>
+      <tr><td>Side pods</td><td>6</td><td>Three sections per side, nose to seat</td></tr>
+      <tr><td>Canopy frame</td><td>2–3</td><td>Printed frame, formed Lexan glazing, hinged or lift-off</td></tr>
+      <tr><td>Tail cone, top / bottom</td><td>6</td><td>Three sections, tapering to 250 mm</td></tr>
+      <tr><td>Floor pan</td><td>3</td><td>Flat sections, bonded to side pods</td></tr>
+      <tr><td>Rear wheel cover</td><td>2</td><td>Access panel for the rear wheel</td></tr>
+      <tr><td><b>Total prints</b></td><td><b>24–28</b></td><td>ASA, 2.5 mm walls; PLA warps in summer sun</td></tr>
+    </table>
+    <div class="warn"><b>Before printing anything:</b> tape-measure the actual Expedition — boom length as set for the rider, seat position, crank length, steering lock angle. Published geometry gets the shape; the real trike sets the clearances.</div>
+  </section>
+
+  <section>
+    <h2>Build log</h2>
+    <p>A running timeline of this channel — newest first.</p>
+    <table>
+      <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 8, 2026</td><td>Design study published — Aptera-shaped full body for the Catrike Expedition: side and top profiles, station widths/heights, 24–28 panel plan for the H2S in ASA, Lexan canopy. Next: tape-measure the trike and confirm clearances.</td></tr>
+    </table>
+    <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
+  </section>
+</main>
+<footer>
+  <div class="in">
+    <span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span>
+    <span>Channel: Aptera Velo Body for the Catrike Expedition · Unclassified · Dec 8, 2026</span>
+  </div>
+</footer>
+</body>
+</html>
