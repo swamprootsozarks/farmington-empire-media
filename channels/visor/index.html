@@ -147,6 +147,26 @@
   </section>
 
   <section>
+    <h2>Version B — Pi passthrough (see-through video)</h2>
+    <p>Want the camera feed as your vision instead of a slow preview? Swap the brain:</p>
+    <table>
+      <tr><th>Part</th><th>Price</th><th>Notes</th></tr>
+      <tr><td>Raspberry Pi Zero 2 W</td><td>~$15</td><td>Quad-core, hardware video — the passthrough brain</td></tr>
+      <tr><td>Pi Camera Module 3 (wide)</td><td>~$25–35 (est.)</td><td>1080p, autofocus, wide field of view</td></tr>
+      <tr><td>AMOLED display (HDMI or SPI)</td><td>~$40–70 (est.)</td><td>Same monocle idea, bigger driver</td></tr>
+      <tr><td>Bigger LiPo, 3000–5000 mAh + 5 V regulator</td><td>~$20–30 (est.)</td><td>Pi draws ~2–3 W under load</td></tr>
+      <tr><td><b>Version B total</b></td><td><b>~$110–160</b></td><td>Plus printed frame, same as Version A</td></tr>
+    </table>
+    <ul>
+      <li><b>Frame rate:</b> 720p at 30 fps passthrough, lag roughly 100–200 ms — usable see-through, not instant.</li>
+      <li><b>Overlays for real:</b> messages, avatar, and status composited over the camera feed — true AR, which the ESP32 cannot do.</li>
+      <li><b>Costs:</b> +60–80 g, ~1.5–2.5 hours per charge, Linux boot time (~30 s) instead of instant-on.</li>
+      <li><b>Mesh link:</b> WiFi/BLE to the handheld, or a Heltec node on the strap.</li>
+    </ul>
+    <p>Version A (ESP32) is the always-on messenger. Version B (Pi) is the see-through camera. Same printed visor, different pod.</p>
+  </section>
+
+  <section>
     <h2>Build phases</h2>
     <ol>
       <li><b>Bench first.</b> AMOLED board + camera on the desk: text, avatar face, snapshot preview. Prove the software before printing anything.</li>
@@ -161,6 +181,7 @@
     <p>A running timeline of this channel — newest first.</p>
     <table>
       <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 8, 2026</td><td>Version B added at Paul's request — Pi Zero 2 W passthrough: 720p30 see-through video, overlays composited, ~$110–160, +60–80 g vs the ESP32 version.</td></tr>
       <tr><td>Dec 8, 2026</td><td>Design study published — printed flip-up visor, AMOLED monocle, ESP32 cameras, MeshCore link, parts list with Dec 8 prices. Next: bench-test the AMOLED board, measure for fit.</td></tr>
     </table>
     <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
