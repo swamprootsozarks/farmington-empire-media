@@ -258,6 +258,9 @@
         <tr><td>Dec 6, 2026</td><td>H2S AMS Combo unboxed and set up on the table; AMS 2 Pro mounted on top. Wiffle ball picked: Turbo Grip in TPU 95A, plus the 3-in-1 set.</td></tr>
       </table>
     </section>
+<section><h2>Videos</h2><div id="videos"><p>Loading videos…</p></div>
+<p><a class="btn" href="/upload/">Upload a video</a></p>
+<script>fetch('/relay/video/list').then(r=>r.json()).then(d=>{const el=document.getElementById('videos');if(!d.videos.length){el.innerHTML='<p>No videos yet.</p>';return;}el.innerHTML=d.videos.map(v=>'<div style="margin:1rem 0"><video controls style="width:100%" src="/relay/video/'+v.id+'"></video><p>'+v.name.replace(/[<>&]/g,'')+'</p></div>').join('');}).catch(()=>{document.getElementById('videos').innerHTML='<p>Videos unavailable.</p>';});</script></section>
   </main>
 
 <footer>
