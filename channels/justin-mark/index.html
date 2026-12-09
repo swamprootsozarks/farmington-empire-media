@@ -170,7 +170,7 @@
 <p><a class="btn" href="/upload/">Upload a video</a></p>
 <script>fetch('/relay/video/list').then(r=>r.json()).then(d=>{const el=document.getElementById('videos');if(!d.videos.length){el.innerHTML='<p>No videos yet.</p>';return;}el.innerHTML=d.videos.map(v=>'<div style="margin:1rem 0"><video controls style="width:100%" src="/relay/video/'+v.id+'"></video><p>'+v.name.replace(/[<>&]/g,'')+'</p></div>').join('');}).catch(()=>{document.getElementById('videos').innerHTML='<p>Videos unavailable.</p>';});</script></section>
     <section>
-      <h2>The models</h2>
+      <h2>Wiffle ball design</h2><h3>The models</h3>
       <div class="card">
         <h3>Wiffle Ball Turbo Grip</h3>
         <p>Angled turbo slots and a grip texture on the lower half. Rated 4.8 on MakerWorld. Prints in about <b>3.6 hours</b>, about <b>61 g</b> of filament.</p>
