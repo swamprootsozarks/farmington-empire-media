@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="Bitmap code working example: pick kind, category, item, modifier — see the 2-byte code, hear the expansion spoken, watch the audit chain grow. Paul channel, Farmington Empire Media, Unclassified." />
+<meta name="description" content="Aptera-shaped full velomobile body for the Catrike Expedition, printed in ASA panels on the Bambu Lab H2S. Profiles, dimensions, panel plan. Farmington Empire Media channel, Unclassified." />
+<title>Bitmap Code — Working Example — Paul — Farmington Empire Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  a{color:var(--gold)}
+  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
+  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .brand span{color:var(--clay-2)}
+  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
+  .btn:hover{background:var(--clay-2)}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
+  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
+  .badge.unclass{background:var(--green);color:#12210f}
+  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
+  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
+  .scheme b{color:var(--ink)}
+  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+  .scheme .levels .on{color:var(--green)}
+  section{margin:2.6rem 0}
+  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
+  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+  p{margin:.6rem 0}
+  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
+  .card h3{margin-top:0}
+  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .drawing{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0;overflow-x:auto}
+  .drawing svg{display:block;min-width:640px;width:100%;height:auto}
+  .small{font-size:.92rem;color:var(--ink-3)}
+  footer{border-top:1px solid var(--line)}
+  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="flags" aria-hidden="true"></div>
+<header class="site">
+  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
+  <nav>
+    <a href="/#track">The Track</a>
+    <a href="/#video">Video</a>
+    <a href="/#stations">Stations</a>
+    <a href="/#channels">Channels</a>
+    <a href="/#paper">The Paper</a>
+    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
+  </nav>
+</header>
+<main>
+  <div class="kicker">Paul McMillan — Channel</div>
+  <h1>Bitmap Code — Working Example</h1>
+  <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 9, 2026</span></div>
+  <p class="lede">Try it: pick a kind, category, item, and modifier. The page builds the 2-byte code, speaks the expansion, and writes it to the audit chain — the same flow the handheld, avatar, and station timeline will run.</p>
+  <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Working demo with a sample dictionary.</div>
+
+  <section>
+    <h2>The flow</h2>
+    <div class="drawing">
+      <svg viewBox="0 0 1100 240" role="img" aria-label="Flow diagram: handheld sends 2-byte code over LoRa, receiver expands, avatar speaks, audit chain records">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9a441"/></marker></defs>
+        <rect x="20" y="70" width="190" height="100" rx="10" fill="#232019" stroke="#e05a24" stroke-width="3"/>
+        <text x="115" y="112" fill="#f2ede6" font-size="19" text-anchor="middle" font-family="Barlow,sans-serif">Handheld</text>
+        <text x="115" y="140" fill="#c9c0b2" font-size="15" text-anchor="middle" font-family="Barlow,sans-serif">scroll graph, send</text>
+        <line x1="215" y1="120" x2="300" y2="120" stroke="#d9a441" stroke-width="3" marker-end="url(#arr)"/>
+        <text x="257" y="100" fill="#d9a441" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">2 bytes</text>
+        <text x="257" y="152" fill="#94897a" font-size="14" text-anchor="middle" font-family="Barlow,sans-serif">LoRa</text>
+        <rect x="305" y="70" width="190" height="100" rx="10" fill="#232019" stroke="#d9a441" stroke-width="3"/>
+        <text x="400" y="112" fill="#f2ede6" font-size="19" text-anchor="middle" font-family="Barlow,sans-serif">Expand</text>
+        <text x="400" y="140" fill="#c9c0b2" font-size="15" text-anchor="middle" font-family="Barlow,sans-serif">dictionary lookup</text>
+        <line x1="500" y1="120" x2="585" y2="120" stroke="#d9a441" stroke-width="3" marker-end="url(#arr)"/>
+        <rect x="590" y="70" width="190" height="100" rx="10" fill="#232019" stroke="#7fb069" stroke-width="3"/>
+        <text x="685" y="112" fill="#f2ede6" font-size="19" text-anchor="middle" font-family="Barlow,sans-serif">Avatar speaks</text>
+        <text x="685" y="140" fill="#c9c0b2" font-size="15" text-anchor="middle" font-family="Barlow,sans-serif">sender's voice</text>
+        <line x1="785" y1="120" x2="870" y2="120" stroke="#d9a441" stroke-width="3" marker-end="url(#arr)"/>
+        <rect x="875" y="70" width="205" height="100" rx="10" fill="#232019" stroke="#94897a" stroke-width="3"/>
+        <text x="977" y="112" fill="#f2ede6" font-size="19" text-anchor="middle" font-family="Barlow,sans-serif">Audit chain</text>
+        <text x="977" y="140" fill="#c9c0b2" font-size="15" text-anchor="middle" font-family="Barlow,sans-serif">hash-chained record</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>Send a code</h2>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem">
+        <label class="small">Kind<br><select id="kind" style="width:100%;padding:.55rem;font-size:1rem"></select></label>
+        <label class="small">Category<br><select id="cat" style="width:100%;padding:.55rem;font-size:1rem"></select></label>
+        <label class="small">Item<br><select id="item" style="width:100%;padding:.55rem;font-size:1rem"></select></label>
+        <label class="small">Modifier<br><select id="mod" style="width:100%;padding:.55rem;font-size:1rem"></select></label>
+      </div>
+      <p style="font-family:Oswald,sans-serif;font-size:1.6rem;letter-spacing:.08em;margin:1.1rem 0 .2rem">CODE <span id="code" style="color:var(--gold)">—</span> <span class="small" id="bytes"></span></p>
+      <p id="expansion" style="font-size:1.25rem;margin:.2rem 0 1rem">Pick above, then send.</p>
+      <button class="btn" id="send">Send — avatar speaks</button>
+      <span class="small" id="sentnote" style="margin-left:.8rem"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Audit chain (this session)</h2>
+    <p class="small">Each send is hashed with the previous entry — change an old entry and every hash after it breaks. That is the tamper evidence.</p>
+    <table>
+      <tr><th>#</th><th>Time</th><th>Code</th><th>Expansion</th><th>Hash</th></tr>
+      <tbody id="audit"><tr><td colspan="5" class="small">Nothing sent yet.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Build log</h2>
+    <table>
+      <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 9, 2026</td><td>Working example published on Paul's Channel — flow diagram, live code builder, spoken expansion, session audit chain. Design: <a href="/channels/bitmap/">Bitmap Code</a> (Paul and Justin).</td></tr>
+    </table>
+    <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
+  </section>
+</main>
+<footer>
+  <div class="in">
+    <span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span>
+    <span>Channel: Bitmap Code Working Example — Paul · Unclassified · Dec 9, 2026</span>
+  </div>
+</footer>
+<script>
+const KINDS = ['Word','Sentence','Paragraph','Command'];
+const MODS = ['normal','urgent','question','negative'];
+const DICT = {
+  'Emergency': ['SOS','I am hurt','Fire','Call police','Call ambulance','I am trapped'],
+  'Medical': ['Pain','Medicine','Doctor','Hospital','Dizzy','Sick'],
+  'People': ['Paul','Justin','Arielle','Kathleen','Mike','Family'],
+  'Places': ['Home','Curb','Shop','Winery','Track','Hospital'],
+  'Status': ['I am okay','Busy','Working','Resting','Driving','Waiting'],
+  'Logistics': ['Pickup','Delivery','Fuel','Parts','Truck','Trailer'],
+  'Food & drink': ['Water','Coffee','Eat','Hungry','Groceries'],
+  'Transport': ['Car','Truck','Ride','Tow','Plates','Title'],
+  'Money': ['Paid','Owe','Cash','Card','Invoice','Price'],
+  'Weather': ['Rain','Storm','Cold','Heat','Wind','Clear'],
+  'Work': ['Meeting','Call','Deadline','Job','Crew'],
+  'Home': ['Trash','Dog','Door','Lights','Heat','Water off'],
+  'Machines': ['Dock','Latch','Tilt','Go','Stop','Release','Home','Battery'],
+  'Time': ['Now','Morning','Tonight','Tomorrow','Late'],
+  'Feelings': ['Tired','Good','Rough day','Thanks','Sorry'],
+  'System': ['Test','Ack','Repeat','Cancel','Audit ping']
+};
+const CATS = Object.keys(DICT);
+const $ = id => document.getElementById(id);
+function fill(sel, arr){ sel.innerHTML = arr.map((v,i)=>`<option value="${i}">${v}</option>`).join(''); }
+fill($('kind'), KINDS); fill($('cat'), CATS); fill($('mod'), MODS);
+$('kind').value = 1; $('cat').value = 4;
+function fillItems(){ fill($('item'), DICT[CATS[+$('cat').value]]); }
+function expansion(){
+  const kind = +$('kind').value, cat = CATS[+$('cat').value], item = DICT[cat][+$('item').value], mod = +$('mod').value;
+  let text = item;
+  if (kind === 0) text = item.split(' ').slice(-1)[0] + '.';
+  if (kind === 1 && !/[.!?]$/.test(text)) text += '.';
+  if (kind === 2) text = item + '. Details follow on the station timeline. Acknowledge when received.';
+  if (kind === 3) text = 'COMMAND: ' + item.toUpperCase();
+  if (mod === 1) text += ' (urgent)';
+  if (mod === 2) text = text.replace(/\.$/, '?');
+  if (mod === 3) text = 'Not — ' + text;
+  return text;
+}
+function codeHex(){
+  const n = [+$('kind').value, +$('cat').value, +$('item').value, +$('mod').value];
+  return n.map(x => x.toString(16).toUpperCase()).join('-');
+}
+function refresh(){
+  $('code').textContent = codeHex();
+  const n = [+$('kind').value, +$('cat').value, +$('item').value, +$('mod').value];
+  const b = ((n[0]<<4)|n[1]).toString(16).toUpperCase().padStart(2,'0') + ' ' + ((n[2]<<4)|n[3]).toString(16).toUpperCase().padStart(2,'0');
+  $('bytes').textContent = '= 2 bytes on the air: ' + b;
+  $('expansion').textContent = expansion();
+}
+$('cat').addEventListener('change', () => { fillItems(); refresh(); });
+['kind','item','mod'].forEach(id => $(id).addEventListener('change', refresh));
+fillItems(); refresh();
+let seq = 0, prev = 'GENESIS';
+async function sha(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+$('send').addEventListener('click', async () => {
+  const text = expansion(), code = codeHex(), ts = new Date().toISOString();
+  const spoken = text.replace(/^COMMAND: /, 'Command. ').replace(/ \(urgent\)$/, '');
+  try { const u = new SpeechSynthesisUtterance(spoken); u.rate = 0.95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){}
+  seq += 1;
+  const hash = await sha([prev, seq, ts, code, text].join('|'));
+  if (seq === 1) $('audit').innerHTML = '';
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${seq}</td><td>${new Date(ts).toLocaleTimeString()}</td><td>${code}</td><td></td><td class="small">${hash.slice(0,12)}…</td>`;
+  tr.children[3].textContent = text;
+  $('audit').appendChild(tr);
+  prev = hash;
+  $('sentnote').textContent = 'Sent and audited, seq ' + seq + '.';
+});
+</script>
+</body>
+</html>
