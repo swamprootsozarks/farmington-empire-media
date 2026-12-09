@@ -88,7 +88,7 @@
     <h1>Justin Mark</h1><img src="justin.jpg" alt="Justin Mark" style="width:180px;height:180px;border-radius:50%;object-fit:cover;display:block;margin:1rem 0">
     <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 6, 2026</span></div>
     <p class="lede">Justin's channel — talk, videos, AI music, and the wiffle ball build on the Bambu Lab H2S below.</p>
-    <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Justin's station — <b>Paul and Justin</b> — lives behind the sign-in at <a href="/relay/">/relay/</a>.</div>
+    <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Justin's station lives behind the sign-in at <a href="/relay/">/relay/</a>.</div>
 
 
     <section><h2>Avatar training — Justin Mark</h2><p>Trained from Justin's uploaded video. Voice clone live; talking head waits on the HeyGen subscription.</p><p><a class="btn" href="/upload/">Upload video</a></p></section>
@@ -170,7 +170,9 @@
 <p><a class="btn" href="/upload/">Upload a video</a></p>
 <script>fetch('/relay/video/list').then(r=>r.json()).then(d=>{const el=document.getElementById('videos');if(!d.videos.length){el.innerHTML='<p>No videos yet.</p>';return;}el.innerHTML=d.videos.map(v=>'<div style="margin:1rem 0"><video controls style="width:100%" src="/relay/video/'+v.id+'"></video><p>'+v.name.replace(/[<>&]/g,'')+'</p></div>').join('');}).catch(()=>{document.getElementById('videos').innerHTML='<p>Videos unavailable.</p>';});</script></section>
     <section>
-      <h2>Wiffle ball design</h2><h3>The models</h3>
+      <section><h2>Justin describes the wiffle ball</h2><p>I'm Justin Mark. We're printing a wiffle ball on the Bambu Lab H2S. The models are below, the settings are below, and the one thing that matters is filament — TPU 95A from the external spool, not the AMS, because PLA shatters on the first hit. Calibrate first, then print.</p><p><button class="btn" id="justin-wiffle">▶ Hear Justin describe it</button></p>
+<script>document.getElementById('justin-wiffle').onclick=async function(){this.textContent='Loading…';try{var r=await fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:"I'm Justin Mark. We're printing a wiffle ball on the Bambu Lab H2S. The models are below, the settings are below, and the one thing that matters is filament. TPU 95A from the external spool, not the AMS, because PLA shatters on the first hit. Calibrate first, then print."})});var b=await r.blob();new Audio(URL.createObjectURL(b)).play();}catch(e){}this.textContent='▶ Hear Justin describe it';};</script></section>
+<h2>Wiffle ball design</h2><h3>The models</h3>
       <div class="card">
         <h3>Wiffle Ball Turbo Grip</h3>
         <p>Angled turbo slots and a grip texture on the lower half. Rated 4.8 on MakerWorld. Prints in about <b>3.6 hours</b>, about <b>61 g</b> of filament.</p>
