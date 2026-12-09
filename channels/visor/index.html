@@ -167,6 +167,25 @@
   </section>
 
   <section>
+    <h2>Eye-tracked laser pointer</h2>
+    <p>A servo gimbal on the brow aims a laser where the eye is looking. Look at a thing, the dot is on it — hands-free pointing for the crew, the robot, or a target marker.</p>
+    <table>
+      <tr><th>Part</th><th>Price</th><th>Notes</th></tr>
+      <tr><td>IR camera (Pi NoIR Camera Module 3, or ESP32-CAM NoIR)</td><td>~$25–35 / ~$12 (est.)</td><td>Faces the eye, not the world. Pi version does real pupil tracking</td></tr>
+      <tr><td>850 nm IR LED pair</td><td>~$5 (est.)</td><td>Invisible illumination; pupil shows as a dark disc with a bright corneal glint</td></tr>
+      <tr><td>MG90S micro servos ×2 (pan + tilt)</td><td>~$6–9 each (est.)</td><td>Metal gear; printed gimbal on the brow bar</td></tr>
+      <tr><td>Laser module, 650 nm red</td><td>~$6–10 (est.)</td><td>Class 2, under 1 mW — see safety below</td></tr>
+      <tr><td>Printed gimbal + eye-camera arm</td><td>filament</td><td>Camera arm folds with the visor hinge</td></tr>
+    </table>
+    <ol>
+      <li><b>Track.</b> IR camera watches the eye; pupil center + corneal glint give gaze direction. Pi Zero 2 runs OpenCV pupil detection at usable rates; ESP32 alone is too weak for robust tracking — this feature belongs to Version B.</li>
+      <li><b>Calibrate.</b> Nine-point look-at-the-dot routine maps gaze to servo angles. Re-run when the visor is refitted.</li>
+      <li><b>Aim.</b> Pan/tilt servos drive the laser to the gaze point, smoothed so the dot does not jitter with every saccade. Dwell or a bitmap command fires it — laser on only when commanded, never always-on.</li>
+    </ol>
+    <div class="warn"><b>Safety, non-negotiable:</b> the laser points <i>outward</i>, where the eye looks — never into any eye, yours or anyone else's. Class 2 under 1 mW only, hardware interlock so it cannot fire while the visor is flipped up, and a hard off in the bitmap command set. IR illuminators stay low-power 850 nm. A laser that follows gaze is a pointer, not a weapon — keep it that way.</div>
+  </section>
+
+  <section>
     <h2>Build phases</h2>
     <ol>
       <li><b>Bench first.</b> AMOLED board + camera on the desk: text, avatar face, snapshot preview. Prove the software before printing anything.</li>
@@ -181,6 +200,7 @@
     <p>A running timeline of this channel — newest first.</p>
     <table>
       <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 9, 2026</td><td>Eye-tracked laser pointer added — IR pupil tracking (Pi Version B), MG90S pan/tilt servo gimbal, Class 2 laser under 1 mW, fires only on bitmap command, flip-up interlock.</td></tr>
       <tr><td>Dec 8, 2026</td><td>Version B added at Paul's request — Pi Zero 2 W passthrough: 720p30 see-through video, overlays composited, ~$110–160, +60–80 g vs the ESP32 version.</td></tr>
       <tr><td>Dec 8, 2026</td><td>Design study published — printed flip-up visor, AMOLED monocle, ESP32 cameras, MeshCore link, parts list with Dec 8 prices. Next: bench-test the AMOLED board, measure for fit.</td></tr>
     </table>
