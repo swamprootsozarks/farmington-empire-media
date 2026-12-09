@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="ESP32 head visor: 3D printed flip-up visor with AMOLED display and ESP32 cameras, linked to the MeshCore handhelds. Parts list with prices, printed parts, honest limits. Paul and Justin channel, Farmington Empire Media, Unclassified." />
+<title>ESP32 Head Visor — Paul and Justin — Farmington Empire Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  a{color:var(--gold)}
+  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
+  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .brand span{color:var(--clay-2)}
+  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
+  .btn:hover{background:var(--clay-2)}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
+  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
+  .badge.unclass{background:var(--green);color:#12210f}
+  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
+  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
+  .scheme b{color:var(--ink)}
+  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+  .scheme .levels .on{color:var(--green)}
+  section{margin:2.6rem 0}
+  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
+  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+  p{margin:.6rem 0}
+  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
+  .card h3{margin-top:0}
+  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .drawing{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0;overflow-x:auto}
+  .drawing svg{display:block;min-width:640px;width:100%;height:auto}
+  .small{font-size:.92rem;color:var(--ink-3)}
+  footer{border-top:1px solid var(--line)}
+  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="flags" aria-hidden="true"></div>
+<header class="site">
+  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
+  <nav>
+    <a href="/#track">The Track</a>
+    <a href="/#video">Video</a>
+    <a href="/#stations">Stations</a>
+    <a href="/#channels">Channels</a>
+    <a href="/#paper">The Paper</a>
+    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
+  </nav>
+</header>
+<main>
+  <div class="kicker">Paul and Justin — Channel</div>
+  <h1>ESP32 Head Visor</h1>
+  <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 8, 2026</span></div>
+  <p class="lede">A 3D printed flip-up head visor: AMOLED display over one eye, ESP32 cameras front and center, linked to the MeshCore handhelds. Messages, avatar, status, and camera snapshots in your field of view — printed on the H2S.</p>
+  <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Design study, first pass — prices checked Dec 8, 2026, nothing ordered.</div>
+
+  <section>
+    <h2>The concept</h2>
+    <ul>
+      <li><b>Printed visor frame</b> — brow bar, side arms, nose bridge, flip-up hinge. Printed in sections on the H2S, ASA or PETG, foam padding where it touches.</li>
+      <li><b>AMOLED monocle</b> — one round AMOLED (1.43 in, 466×466) over one eye. AMOLED true black means the display floats on the world; the other eye stays clear.</li>
+      <li><b>ESP32-S3 brain</b> — the Waveshare AMOLED boards carry the ESP32-S3 on the back of the display. One board, no wiring harness.</li>
+      <li><b>Cameras</b> — front ESP32 camera (XIAO ESP32S3 Sense or ESP32-CAM) for snapshots and low-frame-rate preview; second camera optional for the other side.</li>
+      <li><b>Mesh link</b> — talks to the MeshCore handhelds: bitmap-code messages expand on the visor, avatar speaks, SOS and status show in view.</li>
+      <li><b>Battery pod</b> — 1000–2000 mAh LiPo in the rear strap, counterweighting the front. Target under 180 g all-in.</li>
+    </ul>
+    <div class="warn"><b>Honest limit:</b> an ESP32 cannot do true AR video passthrough — no full-rate camera feed composited over the world. What it does well: bright AMOLED text/avatar/status, camera snapshots, and a slow preview (a few frames a second). The clear eye does the seeing; the visor does the informing. That is the right split for this chip.</div>
+  </section>
+
+  <section>
+    <h2>Front view</h2>
+    <div class="drawing">
+      <svg viewBox="0 0 1100 460" role="img" aria-label="Front view: printed visor with AMOLED monocle over one eye and front camera">
+        <!-- brow bar -->
+        <path d="M 150 150 Q 550 90 950 150" fill="none" stroke="#e05a24" stroke-width="16" stroke-linecap="round"/>
+        <text x="550" y="80" fill="#e05a24" font-size="18" text-anchor="middle" font-family="Barlow,sans-serif">printed brow bar + flip-up hinge</text>
+        <!-- side arms -->
+        <path d="M 150 150 L 110 300" stroke="#e05a24" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 950 150 L 990 300" stroke="#e05a24" stroke-width="12" stroke-linecap="round"/>
+        <!-- AMOLED monocle -->
+        <circle cx="380" cy="250" r="95" fill="#121110" stroke="#d9a441" stroke-width="5"/>
+        <circle cx="380" cy="250" r="78" fill="none" stroke="#35302a" stroke-width="2"/>
+        <text x="380" y="242" fill="#d9a441" font-size="19" text-anchor="middle" font-family="Barlow,sans-serif">AMOLED</text>
+        <text x="380" y="268" fill="#c9c0b2" font-size="15" text-anchor="middle" font-family="Barlow,sans-serif">1.43 in · 466×466</text>
+        <!-- clear eye -->
+        <circle cx="720" cy="250" r="95" fill="none" stroke="#94897a" stroke-width="3" stroke-dasharray="8 8"/>
+        <text x="720" y="256" fill="#94897a" font-size="17" text-anchor="middle" font-family="Barlow,sans-serif">clear eye</text>
+        <!-- camera -->
+        <rect x="520" y="118" width="60" height="44" rx="8" fill="#232019" stroke="#7fb069" stroke-width="3"/>
+        <circle cx="550" cy="140" r="12" fill="none" stroke="#7fb069" stroke-width="3"/>
+        <text x="550" y="200" fill="#7fb069" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">ESP32 cam</text>
+        <!-- nose bridge -->
+        <path d="M 500 300 Q 550 345 600 300" fill="none" stroke="#c9c0b2" stroke-width="8" stroke-linecap="round"/>
+        <text x="550" y="395" fill="#c9c0b2" font-size="16" text-anchor="middle" font-family="Barlow,sans-serif">printed nose bridge</text>
+        <text x="130" y="345" fill="#94897a" font-size="15" font-family="Barlow,sans-serif">strap + battery pod</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>Parts list — prices checked Dec 8, 2026</h2>
+    <table>
+      <tr><th>Part</th><th>Qty</th><th>Price</th><th>Notes</th></tr>
+      <tr><td>Waveshare ESP32-S3 AMOLED board, 1.43 in round 466×466</td><td>1</td><td>$68–116 catalog; ~$30–45 maker-direct (est.)</td><td>Display + ESP32-S3 + touch in one round board — the whole monocle</td></tr>
+      <tr><td>Seeed XIAO ESP32S3 Sense (camera + mic)</td><td>1</td><td>~$19</td><td>Front camera, thumbnail-size, OV2640</td></tr>
+      <tr><td>ESP32-CAM module (second camera, optional)</td><td>1</td><td>$21–41 catalog; ~$10 maker (est.)</td><td>Side/rear view or spare</td></tr>
+      <tr><td>LiPo battery 1000–2000 mAh + TP4056 charger board</td><td>1</td><td>~$12–18 (est.)</td><td>Rear strap pod, counterweight</td></tr>
+      <tr><td>Heltec V3 LoRa node (MeshCore link, optional)</td><td>1</td><td>$18.90 maker-direct</td><td>Same board as the handhelds; or BLE to a handheld instead</td></tr>
+      <tr><td>Strap, foam padding, hinge screws, magnets</td><td>1 set</td><td>~$15 (est.)</td><td>Flip-up detent magnets</td></tr>
+      <tr><td><b>Total</b></td><td></td><td><b>~$95–140 maker-direct</b></td><td>Single-eye version; dual AMOLED adds one display board</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>3D printed parts — H2S, ASA or PETG</h2>
+    <table>
+      <tr><th>Printed part</th><th>Notes</th></tr>
+      <tr><td>Brow bar (2 sections, pinned)</td><td>Curved to the head; measure first</td></tr>
+      <tr><td>AMOLED bezel + eye cup</td><td>Holds the round board, blocks side light</td></tr>
+      <tr><td>Flip-up hinge arms (pair)</td><td>Magnet detents up/down</td></tr>
+      <tr><td>Camera mount</td><td>Center brow, slight down-tilt</td></tr>
+      <tr><td>Nose bridge + pads</td><td>TPU pads if we want them soft</td></tr>
+      <tr><td>Side arms + strap mounts</td><td>Battery pod in the rear strap</td></tr>
+      <tr><td>Battery pod + charger door</td><td>USB-C access</td></tr>
+    </table>
+    <p>All parts are small — a weekend of printing. ASA if it lives in the truck, PETG is fine otherwise. PLA softens in a hot cab.</p>
+  </section>
+
+  <section>
+    <h2>Build phases</h2>
+    <ol>
+      <li><b>Bench first.</b> AMOLED board + camera on the desk: text, avatar face, snapshot preview. Prove the software before printing anything.</li>
+      <li><b>Print and fit.</b> Frame sections, hinge, eye cup. Measure head width and eye spacing first — fit is the whole game on a visor.</li>
+      <li><b>Mesh link.</b> BLE to a MeshCore handheld, bitmap-code messages on the AMOLED, SOS banner.</li>
+      <li><b>Dual-eye option.</b> Second AMOLED if the monocle earns it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Build log</h2>
+    <p>A running timeline of this channel — newest first.</p>
+    <table>
+      <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 8, 2026</td><td>Design study published — printed flip-up visor, AMOLED monocle, ESP32 cameras, MeshCore link, parts list with Dec 8 prices. Next: bench-test the AMOLED board, measure for fit.</td></tr>
+    </table>
+    <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
+  </section>
+</main>
+<footer>
+  <div class="in">
+    <span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span>
+    <span>Channel: ESP32 Head Visor — Paul and Justin · Unclassified · Dec 8, 2026</span>
+  </div>
+</footer>
+</body>
+</html>
