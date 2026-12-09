@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Bitmap code: 4-bit nibble addressing for word, sentence, paragraph, and command over LoRa. Category graph, avatar speaks the expansion, hash-chained audit trail. Paul and Justin channel, Farmington Empire Media, Unclassified." />
+<title>Bitmap Code — Paul and Justin — Farmington Empire Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  a{color:var(--gold)}
+  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
+  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .brand span{color:var(--clay-2)}
+  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
+  .btn:hover{background:var(--clay-2)}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
+  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
+  .badge.unclass{background:var(--green);color:#12210f}
+  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
+  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
+  .scheme b{color:var(--ink)}
+  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+  .scheme .levels .on{color:var(--green)}
+  section{margin:2.6rem 0}
+  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
+  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+  p{margin:.6rem 0}
+  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
+  .card h3{margin-top:0}
+  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .drawing{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0;overflow-x:auto}
+  .drawing svg{display:block;min-width:640px;width:100%;height:auto}
+  .small{font-size:.92rem;color:var(--ink-3)}
+  footer{border-top:1px solid var(--line)}
+  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="flags" aria-hidden="true"></div>
+<header class="site">
+  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
+  <nav>
+    <a href="/#track">The Track</a>
+    <a href="/#video">Video</a>
+    <a href="/#stations">Stations</a>
+    <a href="/#channels">Channels</a>
+    <a href="/#paper">The Paper</a>
+    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
+  </nav>
+</header>
+<main>
+  <div class="kicker">Paul and Justin — Channel</div>
+  <h1>Bitmap Code — 4-Bit Word / Sentence / Paragraph / Command</h1>
+  <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 9, 2026</span></div>
+  <p class="lede">Two bytes over LoRa expand into a spoken word, sentence, paragraph, or command. Four-bit nibbles address a category graph; the receiving avatar speaks the expansion; every code lands in the hash-chained station timeline as the audit trail.</p>
+  <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Design study — extends the bitmap dictionary spec (§12).</div>
+
+  <section>
+    <h2>The code — four nibbles, two bytes</h2>
+    <table>
+      <tr><th>Nibble</th><th>Bits</th><th>Meaning</th><th>Values</th></tr>
+      <tr><td>1 — Kind</td><td>4</td><td>What the code expands to</td><td>0 = Word · 1 = Sentence · 2 = Paragraph · 3 = Command · 4–14 reserved · 15 = escape (extended code follows)</td></tr>
+      <tr><td>2 — Category</td><td>4</td><td>Branch of the category graph</td><td>16 categories</td></tr>
+      <tr><td>3 — Item</td><td>4</td><td>Entry inside the category</td><td>16 items per category</td></tr>
+      <tr><td>4 — Modifier</td><td>4</td><td>Tone / urgency / variant</td><td>0 normal · 1 urgent · 2 question · 3 negative · 4–15 variants (person, place, number)</td></tr>
+    </table>
+    <p><b>16 categories × 16 items = 256 entries per kind, 1,024 across the four kinds</b> — in 2 bytes on the air. A spoken sentence as text is ~50 bytes; as voice, kilobytes. The bitmap is 25–1,000× smaller, which is the whole point on LoRa.</p>
+  </section>
+
+  <section>
+    <h2>The four kinds</h2>
+    <table>
+      <tr><th>Kind</th><th>Expands to</th><th>Example</th></tr>
+      <tr><td><b>Word</b></td><td>One word — building blocks for assembling custom lines</td><td>“Water.” “Tomorrow.” “Justin.”</td></tr>
+      <tr><td><b>Sentence</b></td><td>One full spoken sentence, pre-rendered in the sender's voice</td><td>“I am on my way home.”</td></tr>
+      <tr><td><b>Paragraph</b></td><td>A canned multi-sentence block — briefings, instructions, status reports</td><td>“Trash day is tomorrow. Cans out by six. Robot will handle the curb run.”</td></tr>
+      <tr><td><b>Command</b></td><td>An action, not speech — machines and people both obey</td><td>SOS · dock · latch · tilt · go · stop · release · home</td></tr>
+    </table>
+    <p>Commands are how the trash can robot and the visor get driven from a handheld: same code, same graph, one kind bit different.</p>
+  </section>
+
+  <section>
+    <h2>The category graph</h2>
+    <p>Sixteen top categories. Each is a node with 16 children; the handheld scrolls the graph — category, then item, long-press sends. Drill-in is the interface.</p>
+    <table>
+      <tr><th>#</th><th>Category</th><th>Sample items</th></tr>
+      <tr><td>0</td><td>Emergency</td><td>SOS, hurt, fire, police, ambulance, trapped</td></tr>
+      <tr><td>1</td><td>Medical</td><td>pain, medicine, doctor, hospital, dizzy, sick</td></tr>
+      <tr><td>2</td><td>People</td><td>Paul, Justin, Arielle, Kathleen, Mike, family</td></tr>
+      <tr><td>3</td><td>Places</td><td>home, curb, shop, winery, track, hospital</td></tr>
+      <tr><td>4</td><td>Status</td><td>ok, busy, working, resting, driving, waiting</td></tr>
+      <tr><td>5</td><td>Logistics</td><td>pickup, delivery, fuel, parts, truck, trailer</td></tr>
+      <tr><td>6</td><td>Food &amp; drink</td><td>water, coffee, eat, hungry, groceries</td></tr>
+      <tr><td>7</td><td>Transport</td><td>car, truck, ride, tow, plates, title</td></tr>
+      <tr><td>8</td><td>Money</td><td>paid, owe, cash, card, invoice, price</td></tr>
+      <tr><td>9</td><td>Weather</td><td>rain, storm, cold, heat, wind, clear</td></tr>
+      <tr><td>10</td><td>Work</td><td>meeting, call, deadline, job, crew</td></tr>
+      <tr><td>11</td><td>Home</td><td>trash, dog, door, lights, heat, water off</td></tr>
+      <tr><td>12</td><td>Machines</td><td>robot, visor, printer, radio, battery</td></tr>
+      <tr><td>13</td><td>Time</td><td>now, morning, tonight, tomorrow, late</td></tr>
+      <tr><td>14</td><td>Feelings</td><td>tired, good, rough day, thanks, sorry</td></tr>
+      <tr><td>15</td><td>System</td><td>test, ack, repeat, cancel, audit ping</td></tr>
+    </table>
+    <p class="small">Category names and items are a first draft — the graph is Paul's to edit. The dictionary is versioned; both ends must carry the same version, and the version rides in the escape code.</p>
+  </section>
+
+  <section>
+    <h2>Avatar speaks, audit remembers</h2>
+    <ol>
+      <li><b>Send.</b> Handheld sends 2 bytes over MeshCore LoRa. Airtime is tens of milliseconds.</li>
+      <li><b>Expand.</b> Receiver looks up kind + category + item + modifier in the shared dictionary.</li>
+      <li><b>Speak.</b> The sender's avatar speaks the expansion in their pre-rendered voice, prosody track animating the face — on the visor, the station page, or the hub speaker.</li>
+      <li><b>Audit.</b> The code, its expansion, sender, and timestamp are written to the station timeline — hash-chained, so the record cannot be quietly edited. Who sent what, when, provable later.</li>
+    </ol>
+    <div class="warn"><b>Why audit matters:</b> commands move machines and SOS moves people. The chain proves a command was sent, by whom, and what it meant under the dictionary version in force. No he-said-she-said.</div>
+  </section>
+
+  <section>
+    <h2>Worked examples</h2>
+    <table>
+      <tr><th>Code (hex)</th><th>Kind</th><th>Expansion</th></tr>
+      <tr><td>1-4-0-0</td><td>Sentence · Status</td><td>“I am okay.”</td></tr>
+      <tr><td>1-4-0-1</td><td>Sentence · Status · urgent</td><td>“I am okay” — spoken urgent, flagged in audit</td></tr>
+      <tr><td>3-0-0-1</td><td>Command · Emergency · urgent</td><td>SOS — hub alerts, recording starts, GPS attached</td></tr>
+      <tr><td>3-12-0-0</td><td>Command · Machines</td><td>Trash robot: dock</td></tr>
+      <tr><td>2-11-0-0</td><td>Paragraph · Home</td><td>“Trash day is tomorrow. Cans out by six. Robot will handle the curb run.”</td></tr>
+      <tr><td>0-6-0-0</td><td>Word · Food &amp; drink</td><td>“Water.”</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Build log</h2>
+    <p>A running timeline of this channel — newest first.</p>
+    <table>
+      <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 9, 2026</td><td>Design published — 4-bit nibble code (kind / category / item / modifier), word-sentence-paragraph-command kinds, 16-category graph, avatar speaks the expansion, hash-chained audit. Next: lock the category list, version the dictionary, firmware for the handheld scroll-and-send.</td></tr>
+    </table>
+    <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
+  </section>
+</main>
+<footer>
+  <div class="in">
+    <span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span>
+    <span>Channel: Bitmap Code — Paul and Justin · Unclassified · Dec 9, 2026</span>
+  </div>
+</footer>
+</body>
+</html>
