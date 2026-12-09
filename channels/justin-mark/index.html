@@ -95,81 +95,6 @@
 <section><h2>Articles</h2><p><b>Justin Mark channel is live</b> — talk in my voice, videos, AI music, and the wiffle ball build below the videos.</p><p><b>Wiffle ball design moved below Videos</b> — models, settings, filament, H2S setup and calibration.</p></section>
 <section><h2>Talk to Justin</h2><p><button class="btn" id="justin-talk">▶ Hear Justin</button></p>
 <script>document.getElementById('justin-talk').onclick=async function(){this.textContent='Loading…';try{var r=await fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:"Hey, this is Justin Mark. Welcome to my channel on Farmington Empire Media. Check out the videos, make some music, and scroll down for the wiffle ball build."})});var b=await r.blob();new Audio(URL.createObjectURL(b)).play();}catch(e){}this.textContent='▶ Hear Justin';};</script></section>
-<section>
-      <h2>Photos from the setup</h2>
-      <p><img src="photos/01-front.jpg" alt="H2S front panel" style="max-width:100%;border-radius:8px" /></p>
-      <p><img src="photos/02-ams-top.jpg" alt="AMS 2 Pro on top of the printer" style="max-width:100%;border-radius:8px" /></p>
-      <p><img src="photos/03-cables-tube.jpg" alt="PTFE tube and cables on top" style="max-width:100%;border-radius:8px" /></p>
-      <p><img src="photos/04-ams-front.jpg" alt="AMS 2 Pro from the front" style="max-width:100%;border-radius:8px" /></p>
-      <p><img src="photos/05-chamber.jpg" alt="Inside the print chamber" style="max-width:100%;border-radius:8px" /></p>
-    </section>
-
-    <section>
-      <h2>Music box — Justin makes AI music</h2>
-      <p>Type a song idea, pick full song or 30-second clip, hit Make it. Powered by Google Lyria through the relay (full song about 8¢, clip about 4¢). The song plays here and you can download the MP3.</p>
-      <p><textarea id="mb-prompt" rows="3" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;font:inherit" placeholder="e.g. Outlaw country song about a 3D printer in Missouri printing wiffle balls at 2 AM, male vocals, fiddle and telecaster"></textarea></p>
-      <p>
-        <label><input type="radio" name="mb-mode" value="song" checked /> Full song</label>
-        &nbsp;&nbsp;
-        <label><input type="radio" name="mb-mode" value="clip" /> 30-second clip</label>
-        &nbsp;&nbsp;
-        <button id="mb-go" style="padding:10px 22px;border-radius:8px;font:inherit;cursor:pointer">Make it</button>
-      </p>
-      <p id="mb-status"></p>
-      <p><audio id="mb-audio" controls style="width:100%;display:none"></audio></p>
-      <p><a id="mb-download" href="#" download="justin-song.mp3" style="display:none">Download MP3</a></p>
-      <pre id="mb-lyrics" style="white-space:pre-wrap"></pre>
-      <script>
-      (function () {
-        var go = document.getElementById('mb-go'), status = document.getElementById('mb-status');
-        fetch('/relay/music').then(function (r) { return r.json(); }).then(function (d) {
-          if (!d.configured) status.textContent = 'Music box is built — waiting on the Gemini API key to go live.';
-        }).catch(function () {});
-        go.addEventListener('click', function () {
-          var prompt = document.getElementById('mb-prompt').value.trim();
-          if (!prompt) { status.textContent = 'Type a song idea first.'; return; }
-          var mode = document.querySelector('input[name="mb-mode"]:checked').value;
-          go.disabled = true;
-          status.textContent = 'Making your song… this takes a bit.';
-          fetch('/relay/music', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: prompt, mode: mode })
-          }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-          .then(function (x) {
-            go.disabled = false;
-            if (!x.ok || !x.d.audio) { status.textContent = 'Did not work: ' + (x.d.error || 'unknown error'); return; }
-            var url = 'data:audio/mpeg;base64,' + x.d.audio;
-            var audio = document.getElementById('mb-audio');
-            audio.src = url; audio.style.display = 'block'; audio.play();
-            var dl = document.getElementById('mb-download');
-            dl.href = url; dl.style.display = 'inline';
-            document.getElementById('mb-lyrics').textContent = x.d.lyrics || '';
-            status.textContent = 'Done — ' + x.d.model + '.';
-          }).catch(function (e) { go.disabled = false; status.textContent = 'Did not work: ' + e; });
-        });
-      })();
-      </script>
-    </section>
-
-    <section>
-      <h2>Build log</h2>
-      <p>A running timeline of this channel — newest first.</p>
-      <table>
-        <tr><th>Date</th><th>Update</th></tr>
-        <tr><td>Dec 9, 2026</td><td>Music box added — Justin makes AI music: prompt box on this channel, Google Lyria through the relay, full song or 30-second clip, plays here with MP3 download. Goes live once the Gemini API key is set on the relay.</td></tr>
-        <tr><td>Dec 8, 2026</td><td>First calibration steps published — chamber clear, foam stays in until after, safety key, touchscreen wizard runs bed leveling / vibration / flow, foam out when done. Re-run anytime under Settings → Calibration.</td></tr>
-        <tr><td>Dec 6, 2026</td><td>Video and photos posted — Bambu's official H2S unboxing video embedded, plus the setup photos from tonight.</td></tr>
-        <tr><td>Dec 6, 2026</td><td>AMS question answered — the AMS 2 Pro just sits on top and lifts straight off (unplug the 6-pin cable and PTFE tube first). The spool holder slides onto the corner connector; the build plate slides forward off the bed.</td></tr>
-        <tr><td>Dec 6, 2026</td><td>AMS 2 Pro hookup added — 6-pin Bambu Bus cable and PTFE tube routing, plus the TPU note (external spool holder, not the AMS).</td></tr>
-        <tr><td>Dec 6, 2026</td><td>Physical setup published — power cord on the back, safety key above the socket, heatbed screws out, first calibration, foam out after.</td></tr>
-        <tr><td>Dec 6, 2026</td><td>H2S AMS Combo unboxed and set up on the table; AMS 2 Pro mounted on top. Wiffle ball picked: Turbo Grip in TPU 95A, plus the 3-in-1 set.</td></tr>
-      </table>
-    </section>
-<section><h2>Videos</h2><div id="videos"><p>Loading videos…</p></div>
-<p><a class="btn" href="/upload/">Upload a video</a></p>
-<script>fetch('/relay/video/list').then(r=>r.json()).then(d=>{const el=document.getElementById('videos');if(!d.videos.length){el.innerHTML='<p>No videos yet.</p>';return;}el.innerHTML=d.videos.map(v=>'<div style="margin:1rem 0"><video controls style="width:100%" src="/relay/video/'+v.id+'"></video><p>'+v.name.replace(/[<>&]/g,'')+'</p></div>').join('');}).catch(()=>{document.getElementById('videos').innerHTML='<p>Videos unavailable.</p>';});</script></section>
-    <section>
       <section><h2>Justin describes the wiffle ball</h2><p>I'm Justin Mark. We're printing a wiffle ball on the Bambu Lab H2S. The models are below, the settings are below, and the one thing that matters is filament — TPU 95A from the external spool, not the AMS, because PLA shatters on the first hit. Calibrate first, then print.</p><p><button class="btn" id="justin-wiffle">▶ Hear Justin describe it</button></p>
 <script>document.getElementById('justin-wiffle').onclick=async function(){this.textContent='Loading…';try{var r=await fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:"I'm Justin Mark. We're printing a wiffle ball on the Bambu Lab H2S. The models are below, the settings are below, and the one thing that matters is filament. TPU 95A from the external spool, not the AMS, because PLA shatters on the first hit. Calibrate first, then print."})});var b=await r.blob();new Audio(URL.createObjectURL(b)).play();}catch(e){}this.textContent='▶ Hear Justin describe it';};</script></section>
 <h2>Wiffle ball design</h2><h3>The models</h3>
@@ -267,6 +192,81 @@
       <iframe title="Bambu Lab H2S Unboxing Guide" src="https://www.youtube.com/embed/FFbXfV4GrKU" width="100%" height="480" style="border:0;border-radius:8px" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
       <p>Send a video from the build and it goes up here on the channel.</p>
     </section>
+<section>
+      <h2>Photos from the setup</h2>
+      <p><img src="photos/01-front.jpg" alt="H2S front panel" style="max-width:100%;border-radius:8px" /></p>
+      <p><img src="photos/02-ams-top.jpg" alt="AMS 2 Pro on top of the printer" style="max-width:100%;border-radius:8px" /></p>
+      <p><img src="photos/03-cables-tube.jpg" alt="PTFE tube and cables on top" style="max-width:100%;border-radius:8px" /></p>
+      <p><img src="photos/04-ams-front.jpg" alt="AMS 2 Pro from the front" style="max-width:100%;border-radius:8px" /></p>
+      <p><img src="photos/05-chamber.jpg" alt="Inside the print chamber" style="max-width:100%;border-radius:8px" /></p>
+    </section>
+
+    <section>
+      <h2>Music box — Justin makes AI music</h2>
+      <p>Type a song idea, pick full song or 30-second clip, hit Make it. Powered by Google Lyria through the relay (full song about 8¢, clip about 4¢). The song plays here and you can download the MP3.</p>
+      <p><textarea id="mb-prompt" rows="3" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;font:inherit" placeholder="e.g. Outlaw country song about a 3D printer in Missouri printing wiffle balls at 2 AM, male vocals, fiddle and telecaster"></textarea></p>
+      <p>
+        <label><input type="radio" name="mb-mode" value="song" checked /> Full song</label>
+        &nbsp;&nbsp;
+        <label><input type="radio" name="mb-mode" value="clip" /> 30-second clip</label>
+        &nbsp;&nbsp;
+        <button id="mb-go" style="padding:10px 22px;border-radius:8px;font:inherit;cursor:pointer">Make it</button>
+      </p>
+      <p id="mb-status"></p>
+      <p><audio id="mb-audio" controls style="width:100%;display:none"></audio></p>
+      <p><a id="mb-download" href="#" download="justin-song.mp3" style="display:none">Download MP3</a></p>
+      <pre id="mb-lyrics" style="white-space:pre-wrap"></pre>
+      <script>
+      (function () {
+        var go = document.getElementById('mb-go'), status = document.getElementById('mb-status');
+        fetch('/relay/music').then(function (r) { return r.json(); }).then(function (d) {
+          if (!d.configured) status.textContent = 'Music box is built — waiting on the Gemini API key to go live.';
+        }).catch(function () {});
+        go.addEventListener('click', function () {
+          var prompt = document.getElementById('mb-prompt').value.trim();
+          if (!prompt) { status.textContent = 'Type a song idea first.'; return; }
+          var mode = document.querySelector('input[name="mb-mode"]:checked').value;
+          go.disabled = true;
+          status.textContent = 'Making your song… this takes a bit.';
+          fetch('/relay/music', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: prompt, mode: mode })
+          }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (x) {
+            go.disabled = false;
+            if (!x.ok || !x.d.audio) { status.textContent = 'Did not work: ' + (x.d.error || 'unknown error'); return; }
+            var url = 'data:audio/mpeg;base64,' + x.d.audio;
+            var audio = document.getElementById('mb-audio');
+            audio.src = url; audio.style.display = 'block'; audio.play();
+            var dl = document.getElementById('mb-download');
+            dl.href = url; dl.style.display = 'inline';
+            document.getElementById('mb-lyrics').textContent = x.d.lyrics || '';
+            status.textContent = 'Done — ' + x.d.model + '.';
+          }).catch(function (e) { go.disabled = false; status.textContent = 'Did not work: ' + e; });
+        });
+      })();
+      </script>
+    </section>
+
+    <section>
+      <h2>Build log</h2>
+      <p>A running timeline of this channel — newest first.</p>
+      <table>
+        <tr><th>Date</th><th>Update</th></tr>
+        <tr><td>Dec 9, 2026</td><td>Music box added — Justin makes AI music: prompt box on this channel, Google Lyria through the relay, full song or 30-second clip, plays here with MP3 download. Goes live once the Gemini API key is set on the relay.</td></tr>
+        <tr><td>Dec 8, 2026</td><td>First calibration steps published — chamber clear, foam stays in until after, safety key, touchscreen wizard runs bed leveling / vibration / flow, foam out when done. Re-run anytime under Settings → Calibration.</td></tr>
+        <tr><td>Dec 6, 2026</td><td>Video and photos posted — Bambu's official H2S unboxing video embedded, plus the setup photos from tonight.</td></tr>
+        <tr><td>Dec 6, 2026</td><td>AMS question answered — the AMS 2 Pro just sits on top and lifts straight off (unplug the 6-pin cable and PTFE tube first). The spool holder slides onto the corner connector; the build plate slides forward off the bed.</td></tr>
+        <tr><td>Dec 6, 2026</td><td>AMS 2 Pro hookup added — 6-pin Bambu Bus cable and PTFE tube routing, plus the TPU note (external spool holder, not the AMS).</td></tr>
+        <tr><td>Dec 6, 2026</td><td>Physical setup published — power cord on the back, safety key above the socket, heatbed screws out, first calibration, foam out after.</td></tr>
+        <tr><td>Dec 6, 2026</td><td>H2S AMS Combo unboxed and set up on the table; AMS 2 Pro mounted on top. Wiffle ball picked: Turbo Grip in TPU 95A, plus the 3-in-1 set.</td></tr>
+      </table>
+    </section>
+<section><h2>Videos</h2><div id="videos"><p>Loading videos…</p></div>
+<p><a class="btn" href="/upload/">Upload a video</a></p>
+<script>fetch('/relay/video/list').then(r=>r.json()).then(d=>{const el=document.getElementById('videos');if(!d.videos.length){el.innerHTML='<p>No videos yet.</p>';return;}el.innerHTML=d.videos.map(v=>'<div style="margin:1rem 0"><video controls style="width:100%" src="/relay/video/'+v.id+'"></video><p>'+v.name.replace(/[<>&]/g,'')+'</p></div>').join('');}).catch(()=>{document.getElementById('videos').innerHTML='<p>Videos unavailable.</p>';});</script></section>
+    <section>
   </main>
 
 <footer>
