@@ -148,10 +148,28 @@
   </section>
 
   <section>
+    <h2>CMMC layer</h2>
+    <p>The bitmap system is designed to sit inside a CMMC Level 2 boundary — the same control families as the Turbo AI multi-cloud platform. Short codes do not mean weak controls; they mean the controls are cheap to enforce.</p>
+    <table>
+      <tr><th>Family</th><th>How the bitmap system meets it</th></tr>
+      <tr><td><b>AC — Access Control</b></td><td>Each handheld carries a device identity; category graph is role-scoped — a crew handheld cannot even address Command/Emergency items it is not granted. Least privilege at the nibble level.</td></tr>
+      <tr><td><b>IA — Identification &amp; Authentication</b></td><td>Sender identity bound to the device key; every code is signed. The avatar speaks only for authenticated senders.</td></tr>
+      <tr><td><b>SC — System &amp; Communications Protection</b></td><td>MeshCore encryption on the air; codes are meaningless without the dictionary, and the dictionary itself is controlled material — versioned, distributed inside the boundary only.</td></tr>
+      <tr><td><b>AU — Audit &amp; Accountability</b></td><td>Hash-chained station timeline: code, expansion, sender, timestamp, dictionary version. Tamper-evident, exportable as assessment evidence.</td></tr>
+      <tr><td><b>SI — System &amp; Information Integrity</b></td><td>Dictionary integrity checked by hash before use; a mismatched version refuses to expand rather than guessing. Malformed codes are logged, not executed.</td></tr>
+      <tr><td><b>CM — Configuration Management</b></td><td>Dictionary changes are versioned releases with approval — adding a sentence is a config change, tracked like one.</td></tr>
+      <tr><td><b>IR — Incident Response</b></td><td>SOS command is a first-class code: hub alerts, recording starts, GPS attaches, audit chain preserves the sequence for review.</td></tr>
+      <tr><td><b>PE — Physical Protection</b></td><td>Handhelds are the boundary edge: lost device = revoked key, role scope dies with it.</td></tr>
+    </table>
+    <p>The pitch in one line: <b>2-byte codes, full audit, role-scoped categories — CMMC evidence falls out of normal operation</b>, because the timeline already records everything an assessor asks for.</p>
+  </section>
+
+  <section>
     <h2>Build log</h2>
     <p>A running timeline of this channel — newest first.</p>
     <table>
       <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 9, 2026</td><td>CMMC layer added — Level 2 control families mapped to the bitmap system: role-scoped categories (AC), signed codes (IA), encrypted air + controlled dictionary (SC), hash-chained audit as evidence (AU).</td></tr>
       <tr><td>Dec 9, 2026</td><td>Design published — 4-bit nibble code (kind / category / item / modifier), word-sentence-paragraph-command kinds, 16-category graph, avatar speaks the expansion, hash-chained audit. Next: lock the category list, version the dictionary, firmware for the handheld scroll-and-send.</td></tr>
     </table>
     <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
