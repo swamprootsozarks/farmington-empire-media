@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="OCI Threat Intelligence feed for the Turbo AI CMMC platform: indicators, integration plan, status. Farmington Empire Media channel, Unclassified." />
+<title>Threat Intelligence — OCI Feed — Paul McMillan — Farmington Empire Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  a{color:var(--gold)}
+  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
+  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .brand span{color:var(--clay-2)}
+  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
+  .btn:hover{background:var(--clay-2)}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
+  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
+  .badge.unclass{background:var(--green);color:#12210f}
+  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
+  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
+  .scheme b{color:var(--ink)}
+  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+  .scheme .levels .on{color:var(--green)}
+  section{margin:2.6rem 0}
+  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
+  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+  p{margin:.6rem 0}
+  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
+  .card h3{margin-top:0}
+  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .drawing{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0;overflow-x:auto}
+  .drawing svg{display:block;min-width:640px;width:100%;height:auto}
+  .small{font-size:.92rem;color:var(--ink-3)}
+  footer{border-top:1px solid var(--line)}
+  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="flags" aria-hidden="true"></div>
+<header class="site">
+  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
+  <nav>
+    <a href="/#track">The Track</a>
+    <a href="/#video">Video</a>
+    <a href="/#stations">Stations</a>
+    <a href="/#channels">Channels</a>
+    <a href="/#paper">The Paper</a>
+    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
+  </nav>
+</header>
+<main>
+  <div class="kicker">Paul McMillan — Channel</div>
+  <h1>Threat Intelligence: The OCI Feed</h1>
+  <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 9, 2026</span></div>
+  <p class="lede">Oracle Cloud Infrastructure Threat Intelligence wired into the Turbo AI CMMC platform — Oracle's global indicator feed as the early-warning layer for every tenant landing zone.</p>
+  <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Status Dec 9, 2026: new paid OCI account signup in progress (tenancy swamproots); feed activation pending Pay As You Go upgrade.</div>
+
+  <section>
+    <h2>What the feed is</h2>
+    <p>OCI Threat Intelligence is Oracle's curated indicator service, built from telemetry across Oracle's global cloud footprint. It publishes indicators of compromise — malicious IPs, domains, URLs, and file hashes — each with a confidence score, threat type, and first/last seen timestamps, queryable in the console and through the OCI API/SDK.</p>
+    <ul>
+      <li><b>Indicators:</b> IP addresses, domains, URLs, hashes tied to known malicious activity</li>
+      <li><b>Scoring:</b> confidence level per indicator, so automation can act on high-confidence hits and queue the rest for review</li>
+      <li><b>Access:</b> OCI Console (Security → Threat Intelligence), REST API, and SDKs — the API is the integration path</li>
+      <li><b>Requirement:</b> paid (Pay As You Go) tenancy</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How it plugs into the platform</h2>
+    <ol>
+      <li><b>Ingest:</b> scheduled pull of new/updated indicators via the OCI API into the platform's evidence store.</li>
+      <li><b>Match:</b> agents check tenant egress, DNS, and Cloud Guard findings against the indicator set; a match is a finding, not a guess.</li>
+      <li><b>Act:</b> high-confidence matches feed the policy-as-code gate — block at the landing-zone firewall, open an incident, and write the indicator plus action to the hash-chained audit timeline.</li>
+      <li><b>Prove:</b> CMMC evidence — SI-4 (monitoring), IR-4/IR-5 (incident handling and monitoring), RA-5 (vulnerability monitoring) — generated from the same records, assessor-ready.</li>
+    </ol>
+    <div class="warn"><b>Rule:</b> the feed informs the gate; it never holds keys and never acts alone. Human approval stays on destructive actions, same as every other layer.</div>
+  </section>
+
+  <section>
+    <h2>Status</h2>
+    <table>
+      <tr><th>Date</th><th>Entry</th></tr>
+      <tr><td>Dec 9, 2026</td><td>Channel created. Old tenancy name not recoverable from email (pmcmillan99 candidate untested); Paul chose a new paid account, tenancy name swamproots. Signup and Pay As You Go upgrade pending his card verification; feed check and API ingest next.</td></tr>
+    </table>
+  </section>
+</main>
+<footer><div class="in">Farmington Empire Media — Paul McMillan channel. Unclassified.</div></footer>
+</body>
+</html>
