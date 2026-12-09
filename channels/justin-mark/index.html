@@ -269,7 +269,12 @@
 <p><a class="btn" href="/upload/">Upload a video</a></p>
 <script>fetch('/relay/video/list').then(r=>r.json()).then(d=>{const el=document.getElementById('videos');if(!d.videos.length){el.innerHTML='<p>No videos yet.</p>';return;}el.innerHTML=d.videos.map(v=>'<div style="margin:1rem 0"><video controls style="width:100%" src="/relay/video/'+v.id+'"></video><p>'+v.name.replace(/[<>&]/g,'')+'</p></div>').join('');}).catch(()=>{document.getElementById('videos').innerHTML='<p>Videos unavailable.</p>';});</script></section>
     <section>
-  </main>
+  <section><h2>Ad revenue — justin-mark</h2>
+<p>Tracked separately for this channel. AdSense publisher account verified Dec 9, 2026; review pending. Revenue posts here monthly once ads run: impressions, clicks, earnings, sponsor spots.</p>
+<table><tr><th>Month</th><th>Impressions</th><th>Clicks</th><th>AdSense</th><th>Sponsors</th><th>Total</th></tr>
+<tr><td>Dec 2026</td><td>—</td><td>—</td><td>$0</td><td>$0</td><td>$0</td></tr></table>
+</section>
+</main>
 
 <footer>
   <div class="in">
