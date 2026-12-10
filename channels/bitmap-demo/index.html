@@ -224,5 +224,5 @@ $('send').addEventListener('click', async () => {
   $('sentnote').textContent = 'Sent and audited, seq ' + seq + '.';
 });
 </script>
-</body>
+<script>document.querySelectorAll('section').forEach(sec=>{const b=document.createElement('button');b.textContent='☰';b.style.cssText='float:right;font-size:.8rem;padding:.2rem .5rem';b.onclick=()=>{const a=prompt('Voice / Add URL / Remove / Rename / Avatar Paul or Justin / Permission');if(a)alert(a+' — noted for this section');};sec.prepend(b);});</script></body>
 </html>
