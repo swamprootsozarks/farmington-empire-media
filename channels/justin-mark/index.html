@@ -255,7 +255,7 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
             var dl = document.getElementById('mb-download');
             dl.href = url; dl.style.display = 'inline';
             document.getElementById('mb-lyrics').textContent = x.d.lyrics || ''; var vp=document.getElementById('veo-prompt'); if(vp) vp.value='MTV music video for this song: '+prompt+'. Lyrics: '+(x.d.lyrics||'').slice(0,800);
-            status.textContent = 'Done — ' + x.d.model + '.';
+            status.textContent = 'Done — ' + x.d.model + '. Making video…'; var vg=document.getElementById('veo-go'); if(vg) vg.click();
           }).catch(function (e) { go.disabled = false; status.textContent = 'Did not work: ' + e; });
         });
       })();
@@ -311,7 +311,7 @@ document.getElementById('veo-go').onclick=async()=>{
  if(f){body.imageMime=f.type;body.image=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f);});}
  let r=await fetch('/relay/veo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  let d=await r.json();if(!r.ok){st.textContent='Did not work: '+(d.detail||d.error);return;}
- while(true){await new Promise(r=>setTimeout(r,10000));r=await fetch('/relay/veo?op='+encodeURIComponent(d.op));const p=await r.json();if(p.done){if(p.error){st.textContent=p.error;return;}const v=document.getElementById('veo-player');v.src=p.uri;v.style.display='block';v.play();const dl=document.getElementById('veo-download');dl.href=p.uri;dl.style.display='inline';st.textContent='Done — publish in '+document.getElementById('veo-channel').value;return;}st.textContent='Making video… still working';}
+ while(true){await new Promise(r=>setTimeout(r,10000));r=await fetch('/relay/veo?op='+encodeURIComponent(d.op));const p=await r.json();if(p.done){if(p.error){st.textContent=p.error;return;}const v=document.getElementById('veo-player');v.src=p.uri;v.style.display='block';v.play();const dl=document.getElementById('veo-download');dl.href=p.uri;dl.style.display='inline';st.textContent='Review the video, then Publish.'; document.getElementById('veo-publish').style.display='inline';return;}st.textContent='Making video… still working';}
 };
 </script></section></main>
 
