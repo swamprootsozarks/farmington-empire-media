@@ -244,7 +244,7 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
           fetch('/relay/music', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: prompt, mode: mode })
+            body: JSON.stringify({ prompt: prompt.replace(/JustInTime/gi,'Just In Time'), mode: mode })
           }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (x) {
             go.disabled = false;
