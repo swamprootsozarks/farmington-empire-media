@@ -251,11 +251,11 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
             if (!x.ok || !x.d.audio) { status.textContent = 'Did not work: ' + (x.d.error || 'unknown error'); return; }
             var url = 'data:audio/mpeg;base64,' + x.d.audio;
             var audio = document.getElementById('mb-audio');
-            audio.src = url; audio.style.display = 'block'; audio.play();
+            audio.src = url; audio.style.display = 'block'; audio.play(); audio.ontimeupdate=function(){var el=document.getElementById('mb-lyrics'); if(el&&audio.duration) el.scrollTop=el.scrollHeight*(audio.currentTime/audio.duration);};
             var dl = document.getElementById('mb-download');
             dl.href = url; dl.style.display = 'inline';
             document.getElementById('mb-lyrics').textContent = x.d.lyrics || ''; var vp=document.getElementById('veo-prompt'); if(vp) vp.value='MTV music video for this song: '+prompt+'. Lyrics: '+(x.d.lyrics||'').slice(0,800);
-            status.textContent = 'Done — ' + x.d.model + '. Making video…'; var vg=document.getElementById('veo-go'); if(vg) vg.click();
+            status.textContent = 'Done — ' + x.d.model + '.';
           }).catch(function (e) { go.disabled = false; status.textContent = 'Did not work: ' + e; });
         });
       })();
