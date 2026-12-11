@@ -254,7 +254,7 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
             audio.src = url; audio.style.display = 'block'; audio.play();
             var dl = document.getElementById('mb-download');
             dl.href = url; dl.style.display = 'inline';
-            document.getElementById('mb-lyrics').textContent = x.d.lyrics || '';
+            document.getElementById('mb-lyrics').textContent = x.d.lyrics || ''; var vp=document.getElementById('veo-prompt'); if(vp) vp.value='MTV music video for this song: '+prompt+'. Lyrics: '+(x.d.lyrics||'').slice(0,800);
             status.textContent = 'Done — ' + x.d.model + '.';
           }).catch(function (e) { go.disabled = false; status.textContent = 'Did not work: ' + e; });
         });
