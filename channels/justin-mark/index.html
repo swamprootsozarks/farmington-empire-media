@@ -310,7 +310,7 @@ document.getElementById('veo-go').onclick=async()=>{
  const f=document.getElementById('veo-image').files[0];
  if(f){body.imageMime=f.type;body.image=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f);});}
  let r=await fetch('/relay/veo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- let d=await r.json();if(!r.ok){st.textContent='Did not work: '+(d.detail||d.error);return;}
+ let d=await r.json();if(!r.ok){st.textContent='Did not work: '+(d.detail||d.error);return;}if(d.done&&d.video){const v=document.getElementById('veo-player');v.src='data:video/mp4;base64,'+d.video;v.style.display='block';v.play();const dl=document.getElementById('veo-download');dl.href=v.src;dl.style.display='inline';st.textContent='Review the video, then Publish.';document.getElementById('veo-publish').style.display='inline';return;}
  while(true){await new Promise(r=>setTimeout(r,10000));r=await fetch('/relay/veo?op='+encodeURIComponent(d.op));const p=await r.json();if(p.done){if(p.error){st.textContent=p.error;return;}const v=document.getElementById('veo-player');v.src=p.uri;v.style.display='block';v.play();const dl=document.getElementById('veo-download');dl.href=p.uri;dl.style.display='inline';st.textContent='Review the video, then Publish.'; document.getElementById('veo-publish').style.display='inline';return;}st.textContent='Making video… still working';}
 };
 </script></section></main>
