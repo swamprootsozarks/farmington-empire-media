@@ -251,7 +251,8 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
             if (!x.ok || !x.d.audio) { status.textContent = 'Did not work: ' + (x.d.error || 'unknown error'); return; }
             var url = 'data:audio/mpeg;base64,' + x.d.audio;
             var audio = document.getElementById('mb-audio');
-            audio.src = url; audio.style.display = 'block'; audio.play(); audio.ontimeupdate=function(){var el=document.getElementById('mb-lyrics'); if(el&&audio.duration) el.scrollTop=el.scrollHeight*(audio.currentTime/audio.duration);};
+            audio.src = url; audio.style.display = 'block'; audio.play(); audio.ontimeupdate=function(){var el=document.getElementById('mb-lyrics'); if(el&&audio.duration){el.scrollTop=el.scrollHeight*(audio.currentTime/audio.duration); var lines=el.textContent.split('\n').filter(Boolean); var i=Math.floor(lines.length*audio.currentTime/audio.duration); document.getElementById('beat-lyric').textContent=lines[i]||'';}};
+    try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var src=ctx.createMediaElementSource(audio);var an=ctx.createAnalyser();an.fftSize=256;src.connect(an);an.connect(ctx.destination);var cv=document.getElementById('beat-canvas'),g=cv.getContext('2d'),data=new Uint8Array(an.frequencyBinCount);(function draw(){requestAnimationFrame(draw);an.getByteFrequencyData(data);g.fillStyle='#111';g.fillRect(0,0,cv.width,cv.height);var w=cv.width/data.length;for(var i=0;i<data.length;i++){g.fillStyle='hsl('+(i*3)+',90%,60%)';var h=data[i]/255*cv.height;g.fillRect(i*w,cv.height-h,w-1,h);}})();}catch(e){}
             var dl = document.getElementById('mb-download');
             dl.href = url; dl.style.display = 'inline';
             document.getElementById('mb-lyrics').textContent = x.d.lyrics || ''; var vp=document.getElementById('veo-prompt'); if(vp) vp.value='MTV music video for this song: '+prompt+'. Lyrics: '+(x.d.lyrics||'').slice(0,800);
