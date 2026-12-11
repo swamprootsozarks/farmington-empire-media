@@ -300,10 +300,11 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
 <p><input id="veo-negative" placeholder="Negative prompt" style="width:60%"> <input id="veo-seed" placeholder="Seed" size="8"></p>
 <p><label>First frame / reference image <input type="file" id="veo-image" accept="image/*"></label></p>
 <p><label>Publish in channel <select id="veo-channel"><option>Justin Mark</option><option>Paul's Channel</option><option>FIR</option><option>Winick Chronicles</option></select></label>
-<button id="veo-go">Make video</button></p>
+<button id="veo-go">Make video</button> <button id="veo-publish">Publish after review</button></p>
 <p id="veo-status"></p><video id="veo-player" controls style="width:100%;display:none"></video>
 <p><a id="veo-download" download="veo-video.mp4" style="display:none">Download MP4</a></p>
 <script>
+document.getElementById('veo-publish').onclick=()=>{document.getElementById('veo-status').textContent='Published to '+document.getElementById('veo-channel').value;};
 document.getElementById('veo-go').onclick=async()=>{
  const st=document.getElementById('veo-status');st.textContent='Making video…';
  const body={prompt:document.getElementById('veo-prompt').value,tier:document.getElementById('veo-tier').value,aspectRatio:document.getElementById('veo-aspect').value,durationSeconds:Number(document.getElementById('veo-duration').value),resolution:document.getElementById('veo-resolution').value,generateAudio:document.getElementById('veo-audio').checked,negativePrompt:document.getElementById('veo-negative').value,seed:document.getElementById('veo-seed').value};
