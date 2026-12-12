@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Studio — make AI music and MTV-style video, publish to any Farmington Empire station. Unclassified." />
+<title>Studio — Farmington Empire Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  a{color:var(--gold)}
+  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
+  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .brand span{color:var(--clay-2)}
+  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
+  .btn:hover{background:var(--clay-2)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink-2)}
+  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
+  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
+  .badge.unclass{background:var(--green);color:#12210f}
+  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
+  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
+  .scheme b{color:var(--ink)}
+  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+  .scheme .levels .on{color:var(--green)}
+  section{margin:2.6rem 0}
+  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
+  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+  p{margin:.6rem 0}
+  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
+  .card h3{margin-top:0}
+  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+  .unverified{color:var(--gold);font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.3rem}
+  .toc a{display:block;padding:.2rem 0;text-decoration:none}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding-left:1.7rem;position:relative}
+  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--gold)}
+  .hidden{display:none !important}
+  input,select,textarea{font:inherit;color:var(--ink);background:#0f0e0d;border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem;width:100%}
+  textarea{min-height:110px;resize:vertical}
+  label{display:block;font-size:.92rem;color:var(--ink-2);margin:.7rem 0 .25rem}
+  .row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+  .grow{flex:1;min-width:180px}
+  .comment{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:.7rem 0;background:var(--panel)}
+  .comment .meta{font-size:.88rem;color:var(--ink-3);margin-bottom:.3rem}
+  .comment .meta b{color:var(--gold)}
+  .comment .del{background:none;border:0;color:var(--ink-3);cursor:pointer;font-size:.85rem;text-decoration:underline;padding:0;margin-left:.6rem}
+  .small{font-size:.92rem;color:var(--ink-3)}
+  footer{border-top:1px solid var(--line)}
+  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
+section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}
+  .sec-toggle{float:right;background:var(--panel-2);border:1px solid var(--line);color:var(--gold);border-radius:6px;cursor:pointer;font-size:1rem;padding:.15rem .6rem;margin-left:.6rem}
+  section.collapsed .sec-body{display:none}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4927186515339918" crossorigin="anonymous"></script>
+</head><body>
+<div class="flags" aria-hidden="true"></div>
+<header class="site"><div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
+<nav><a href="/#track">The Track</a><a href="/#video">Video</a><a href="/#paper">The Paper</a><a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a></nav></header>
+<main>
+<div class="kicker">Studio — Channel</div>
+<h1>Studio</h1><a href="/relay/" style="display:inline-block;padding:.5rem 1rem;background:#e67e22;color:#fff;border-radius:.5rem">▶ Tune in</a>
+<div class="scheme"><b>Classification:</b> Unclassified (public) · Confidential · Secret · Top Secret. Make it here, publish it to a station.</div>
+<div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 12, 2026</span></div>
+<p class="lede">Audio and video creation lives here now — Music box and MTV video in one place. Publish sends the piece to the station you pick; it lands in that station's timeline.</p>
+
+<section><h2>Music box — AI music</h2>
+<p>Type a song idea, pick full song or 30-second clip, hit Make it. Powered by Google Lyria through the relay (full song about 8¢, clip about 4¢). Plays here with beat display and lyrics; download the MP3 to keep it.</p>
+<p><textarea id="mb-prompt" rows="3" placeholder="e.g. Outlaw country song about a 3D printer in Missouri printing wiffle balls at 2 AM, male vocals, fiddle and telecaster"></textarea></p>
+<p><label style="display:inline"><input type="radio" name="mb-mode" value="song" checked style="width:auto" /> Full song</label>&nbsp;&nbsp;
+<label style="display:inline"><input type="radio" name="mb-mode" value="clip" style="width:auto" /> 30-second clip</label>&nbsp;&nbsp;
+<button id="mb-go" class="btn">Make it</button></p>
+<p id="mb-status"></p>
+<canvas id="beat-canvas" width="800" height="140" style="width:100%;background:#111;border-radius:8px;display:none"></canvas>
+<p id="beat-lyric" style="font-size:1.3rem;font-weight:600;min-height:1.6em"></p>
+<audio id="mb-audio" controls style="width:100%;display:none"></audio>
+<p><a id="mb-download" href="#" download="studio-song.mp3" style="display:none">Download MP3</a></p>
+<pre id="mb-lyrics" style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre>
+<p><label>Publish to station <select id="pub-station">
+<option value="paul">Paul's Channel</option>
+<option value="justin-mark-6">Justin Mark</option>
+<option value="paul-justin">Paul and Justin</option>
+<option value="fir">FIR</option>
+<option value="winick-chronicles">Winick Chronicles</option>
+<option value="esp32">ESP32</option>
+<option value="psychedelic-concierge">Psychedelic Concierge</option>
+</select></label> <button id="mb-publish" class="btn ghost">Publish song</button></p>
+<p id="mb-pub-status" class="small"></p>
+</section>
+
+<section><h2>MTV style video — Veo</h2>
+<p>Describe the video. Veo makes video with its own audio, or turn audio off and lay your Lyria song over it. 8-second pieces work as station commercials.</p>
+<p><textarea id="veo-prompt" rows="3" placeholder="MTV music video, stadium lights, wiffle balls flying, neon"></textarea></p>
+<p><label>Tier <select id="veo-tier"><option value="lite">Lite $0.05/s</option><option value="fast" selected>Fast $0.10/s</option><option value="standard">Standard $0.40/s</option></select></label>
+<label>Aspect <select id="veo-aspect"><option>16:9</option><option>9:16</option></select></label>
+<label>Seconds <select id="veo-duration"><option>4</option><option>6</option><option selected>8</option></select></label>
+<label>Resolution <select id="veo-resolution"><option>720p</option><option>1080p</option><option>4k</option></select></label>
+<label style="display:inline"><input type="checkbox" id="veo-audio" checked style="width:auto"> Veo audio</label></p>
+<p><input id="veo-negative" placeholder="Negative prompt" style="width:60%"> <input id="veo-seed" placeholder="Seed" style="width:8rem"></p>
+<p><label>First frame / reference image <input type="file" id="veo-image" accept="image/*"></label></p>
+<p><button id="veo-go" class="btn">Make video</button> <button id="veo-publish" class="btn ghost">Publish after review</button></p>
+<p id="veo-status"></p><video id="veo-player" controls style="width:100%;display:none"></video>
+<p><a id="veo-download" download="veo-video.mp4" style="display:none">Download MP4</a></p>
+<p class="small">Publish uses the station picker in the Music box section above.</p>
+</section>
+
+<section><h2>How publishing works</h2>
+<p>Publish posts a real block — title, prompt, and lyrics — into the chosen station's timeline through the relay, where it stays after reload and anyone tuning in can read it. The audio/video file itself plays and downloads here in Studio; keep the MP3/MP4 download as your copy.</p>
+<p><a class="btn" href="/relay/">Open stations</a> <a class="btn ghost" href="/channels/justin-mark/">Justin Mark channel</a></p>
+</section>
+</main>
+<footer><div class="in"><span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span> <span>Channel: Studio · Unclassified</span></div></footer>
+<script>
+var lastSong=null,lastVideo=null;
+function publish(kind,title,text,statusEl){
+  var station=document.getElementById('pub-station').value;
+  var name=document.getElementById('pub-station').selectedOptions[0].textContent;
+  statusEl.textContent='Publishing to '+name+'…';
+  fetch('/relay/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({station:station,kind:kind,title:title,text:text,speaker:'paul'})})
+  .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+  .then(function(x){statusEl.textContent=x.ok?('Published to '+name+' — block '+x.d.id):('Publish failed: '+(x.d.error||'unknown'));})
+  .catch(function(e){statusEl.textContent='Publish failed: '+e;});
+}
+(function(){
+  var go=document.getElementById('mb-go'),status=document.getElementById('mb-status');
+  fetch('/relay/music').then(function(r){return r.json();}).then(function(d){if(!d.configured)status.textContent='Music box is built — waiting on the Gemini API key.';}).catch(function(){});
+  go.addEventListener('click',function(){
+    var prompt=document.getElementById('mb-prompt').value.trim();
+    if(!prompt){status.textContent='Type a song idea first.';return;}
+    var mode=document.querySelector('input[name="mb-mode"]:checked').value;
+    go.disabled=true;status.textContent='Making your song… this takes a bit.';
+    fetch('/relay/music',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt.replace(/JustInTime/gi,'Just In Time'),mode:mode})})
+    .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+    .then(function(x){
+      go.disabled=false;
+      if(!x.ok||!x.d.audio){status.textContent='Did not work: '+(x.d.error||'unknown error');return;}
+      lastSong={prompt:prompt,lyrics:x.d.lyrics||'',model:x.d.model};
+      var url='data:audio/mpeg;base64,'+x.d.audio;
+      var audio=document.getElementById('mb-audio');audio.src=url;audio.style.display='block';
+      document.getElementById('beat-canvas').style.display='block';
+      audio.ontimeupdate=function(){var el=document.getElementById('mb-lyrics');if(el&&audio.duration){el.scrollTop=el.scrollHeight*(audio.currentTime/audio.duration);var lines=el.textContent.split('\n').filter(Boolean);var i=Math.floor(lines.length*audio.currentTime/audio.duration);document.getElementById('beat-lyric').textContent=lines[i]||'';}};
+      try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var src=ctx.createMediaElementSource(audio);var an=ctx.createAnalyser();an.fftSize=256;src.connect(an);an.connect(ctx.destination);var cv=document.getElementById('beat-canvas'),g=cv.getContext('2d'),data=new Uint8Array(an.frequencyBinCount);(function draw(){requestAnimationFrame(draw);an.getByteFrequencyData(data);g.fillStyle='#111';g.fillRect(0,0,cv.width,cv.height);var w=cv.width/data.length;for(var i=0;i<data.length;i++){g.fillStyle='hsl('+(i*3)+',90%,60%)';var h=data[i]/255*cv.height;g.fillRect(i*w,cv.height-h,w-1,h);}})();}catch(e){}
+      audio.play();
+      var dl=document.getElementById('mb-download');dl.href=url;dl.style.display='inline';
+      document.getElementById('mb-lyrics').textContent=x.d.lyrics||'';
+      var vp=document.getElementById('veo-prompt');if(vp)vp.value='MTV music video for this song: '+prompt+'. Lyrics: '+(x.d.lyrics||'').slice(0,800);
+      status.textContent='Done — '+x.d.model+'. Review, then Publish song.';
+    }).catch(function(e){go.disabled=false;status.textContent='Did not work: '+e;});
+  });
+  document.getElementById('mb-publish').onclick=function(){
+    var st=document.getElementById('mb-pub-status');
+    if(!lastSong){st.textContent='Make a song first, then publish it.';return;}
+    publish('song','🎵 Studio song: '+lastSong.prompt.slice(0,120),'Prompt: '+lastSong.prompt+'\nModel: '+lastSong.model+'\n\nLyrics:\n'+lastSong.lyrics,st);
+  };
+})();
+document.getElementById('veo-publish').onclick=function(){
+  var st=document.getElementById('veo-status');
+  var prompt=document.getElementById('veo-prompt').value.trim();
+  if(!lastVideo){st.textContent='Make a video first, review it, then publish.';return;}
+  publish('video','🎬 Studio video: '+prompt.slice(0,120),'Prompt: '+prompt+'\nTier: '+document.getElementById('veo-tier').value+' · '+document.getElementById('veo-duration').value+'s · '+document.getElementById('veo-resolution').value,st);
+};
+document.getElementById('veo-go').onclick=async function(){
+  var st=document.getElementById('veo-status');st.textContent='Making video…';
+  var body={prompt:document.getElementById('veo-prompt').value,tier:document.getElementById('veo-tier').value,aspectRatio:document.getElementById('veo-aspect').value,durationSeconds:Number(document.getElementById('veo-duration').value),resolution:document.getElementById('veo-resolution').value,generateAudio:document.getElementById('veo-audio').checked,negativePrompt:document.getElementById('veo-negative').value,seed:document.getElementById('veo-seed').value};
+  var f=document.getElementById('veo-image').files[0];
+  if(f){body.imageMime=f.type;body.image=await new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(fr.result.split(',')[1]);};fr.readAsDataURL(f);});}
+  var r=await fetch('/relay/veo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  var d=await r.json();if(!r.ok){st.textContent='Did not work: '+(d.detail||d.error);return;}
+  if(d.done&&d.video){lastVideo=true;var v=document.getElementById('veo-player');v.src='data:video/mp4;base64,'+d.video;v.style.display='block';v.play();var dl=document.getElementById('veo-download');dl.href=v.src;dl.style.display='inline';st.textContent='Review the video, then Publish after review.';return;}
+  while(true){await new Promise(function(r){setTimeout(r,10000);});r=await fetch('/relay/veo?op='+encodeURIComponent(d.op));var p=await r.json();if(p.done){if(p.error){st.textContent=p.error;return;}lastVideo=true;var v2=document.getElementById('veo-player');v2.src=p.uri;v2.style.display='block';v2.play();var dl2=document.getElementById('veo-download');dl2.href=p.uri;dl2.style.display='inline';st.textContent='Review the video, then Publish after review.';return;}st.textContent='Making video… still working';}
+};
+</script>
+<script>
+document.querySelectorAll('main section').forEach(function(sec,i){
+  var h=sec.querySelector(':scope > h2');if(!h)return;
+  var body=document.createElement('div');body.className='sec-body';
+  while(h.nextSibling)body.appendChild(h.nextSibling);
+  sec.appendChild(body);
+  var b=document.createElement('button');b.className='sec-toggle';b.textContent=i===0?'▾':'▸';b.setAttribute('aria-label','Expand or collapse section');
+  if(i>0)sec.classList.add('collapsed');
+  b.onclick=function(){var c=sec.classList.toggle('collapsed');b.textContent=c?'▸':'▾';};
+  h.appendChild(b);
+});
+</script>
+</body></html>

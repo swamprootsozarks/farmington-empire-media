@@ -67,7 +67,9 @@
   .small{font-size:.92rem;color:var(--ink-3)}
   footer{border-top:1px solid var(--line)}
   footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
-section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
+section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}
+  .sec-toggle{float:right;background:var(--panel-2);border:1px solid var(--line);color:var(--gold);border-radius:6px;cursor:pointer;font-size:1rem;padding:.15rem .6rem;margin-left:.6rem}
+  section.collapsed .sec-body{display:none}</style>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4927186515339918" crossorigin="anonymous"></script>
 </head>
@@ -214,82 +216,8 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
       <p><img src="photos/05-chamber.jpg" alt="Inside the print chamber" style="max-width:100%;border-radius:8px" /></p>
     </section>
 
-    <section>
-      <h2>Music box — Justin makes AI music</h2>
-      <p>Type a song idea, pick full song or 30-second clip, hit Make it. Powered by Google Lyria through the relay (full song about 8¢, clip about 4¢). The song plays here and you can download the MP3.</p>
-      <p><textarea id="mb-prompt" rows="3" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;font:inherit" placeholder="e.g. Outlaw country song about a 3D printer in Missouri printing wiffle balls at 2 AM, male vocals, fiddle and telecaster"></textarea></p>
-      <p>
-        <label><input type="radio" name="mb-mode" value="song" checked /> Full song</label>
-        &nbsp;&nbsp;
-        <label><input type="radio" name="mb-mode" value="clip" /> 30-second clip</label>
-        &nbsp;&nbsp;
-        <button id="mb-go" style="padding:10px 22px;border-radius:8px;font:inherit;cursor:pointer">Make it</button>
-      </p>
-      <p id="mb-status"></p><audio id="mb-audio" controls style="width:100%;display:none"></audio>
-      <p></p>
-      <p><a id="mb-download" href="#" download="justin-song.mp3" style="display:none">Download MP3</a></p>
-      <pre id="mb-lyrics" style="white-space:pre-wrap"></pre>
-      <script>
-      (function () {
-        var go = document.getElementById('mb-go'), status = document.getElementById('mb-status');
-        fetch('/relay/music').then(function (r) { return r.json(); }).then(function (d) {
-          if (!d.configured) status.textContent = 'Music box is built — waiting on the Gemini API key to go live.';
-        }).catch(function () {});
-        go.addEventListener('click', function () {
-          var prompt = document.getElementById('mb-prompt').value.trim();
-          if (!prompt) { status.textContent = 'Type a song idea first.'; return; }
-          var mode = document.querySelector('input[name="mb-mode"]:checked').value;
-          go.disabled = true;
-          status.textContent = 'Making your song… this takes a bit.';
-          fetch('/relay/music', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: prompt.replace(/JustInTime/gi,'Just In Time'), mode: mode })
-          }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-          .then(function (x) {
-            go.disabled = false;
-            if (!x.ok || !x.d.audio) { status.textContent = 'Did not work: ' + (x.d.error || 'unknown error'); return; }
-            var url = 'data:audio/mpeg;base64,' + x.d.audio;
-            var audio = document.getElementById('mb-audio');
-            audio.src = url; audio.style.display = 'block'; audio.play(); audio.ontimeupdate=function(){var el=document.getElementById('mb-lyrics'); if(el&&audio.duration){el.scrollTop=el.scrollHeight*(audio.currentTime/audio.duration); var lines=el.textContent.split('\n').filter(Boolean); var i=Math.floor(lines.length*audio.currentTime/audio.duration); document.getElementById('beat-lyric').textContent=lines[i]||'';}};
-    try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var src=ctx.createMediaElementSource(audio);var an=ctx.createAnalyser();an.fftSize=256;src.connect(an);an.connect(ctx.destination);var cv=document.getElementById('beat-canvas'),g=cv.getContext('2d'),data=new Uint8Array(an.frequencyBinCount);(function draw(){requestAnimationFrame(draw);an.getByteFrequencyData(data);g.fillStyle='#111';g.fillRect(0,0,cv.width,cv.height);var w=cv.width/data.length;for(var i=0;i<data.length;i++){g.fillStyle='hsl('+(i*3)+',90%,60%)';var h=data[i]/255*cv.height;g.fillRect(i*w,cv.height-h,w-1,h);}})();}catch(e){}
-            var dl = document.getElementById('mb-download');
-            dl.href = url; dl.style.display = 'inline';
-            document.getElementById('mb-lyrics').textContent = x.d.lyrics || ''; var vp=document.getElementById('veo-prompt'); if(vp) vp.value='MTV music video for this song: '+prompt+'. Lyrics: '+(x.d.lyrics||'').slice(0,800);
-            status.textContent = 'Done — ' + x.d.model + '.';
-          }).catch(function (e) { go.disabled = false; status.textContent = 'Did not work: ' + e; });
-        });
-      })();
-      </script>
-    </section>
-<section><h2>Published station</h2><p>Songs and 8-second video commercials published here play for anyone who tunes in.</p><div id="published-list"></div></section><section><h2>MTV style video — Veo</h2>
-<p>Describe the video. Veo makes video with its own audio, or turn audio off and lay your Lyria song over it.</p>
-<p><textarea id="veo-prompt" rows="3" style="width:100%" placeholder="MTV music video, Justin at a stadium, wiffle balls flying, neon lights"></textarea></p>
-<p><label>Tier <select id="veo-tier"><option value="lite">Lite $0.05/s</option><option value="fast" selected>Fast $0.10/s</option><option value="standard">Standard $0.40/s</option></select></label>
-<label>Aspect <select id="veo-aspect"><option>16:9</option><option>9:16</option></select></label>
-<label>Seconds <select id="veo-duration"><option>4</option><option>6</option><option selected>8</option></select></label>
-<label>Resolution <select id="veo-resolution"><option>720p</option><option>1080p</option><option>4k</option></select></label>
-<label><input type="checkbox" id="veo-audio" checked> Veo audio</label></p>
-<p><input id="veo-negative" placeholder="Negative prompt" style="width:60%"> <input id="veo-seed" placeholder="Seed" size="8"></p>
-<p><label>First frame / reference image <input type="file" id="veo-image" accept="image/*"></label></p>
-<p><label>Publish in channel <select id="veo-channel"><option>Justin Mark</option><option>Paul's Channel</option><option>FIR</option><option>Winick Chronicles</option></select></label>
-<button id="veo-go">Make video</button> <button id="veo-publish">Publish after review</button></p>
-<p id="veo-status"></p><video id="veo-player" controls style="width:100%;display:none"></video>
-<p><a id="veo-download" download="veo-video.mp4" style="display:none">Download MP4</a></p>
-<script>
-document.getElementById('veo-publish').onclick=()=>{document.getElementById('veo-status').textContent='Published to '+document.getElementById('veo-channel').value;};
-document.getElementById('veo-go').onclick=async()=>{
- const st=document.getElementById('veo-status');st.textContent='Making video…';
- const body={prompt:document.getElementById('veo-prompt').value,tier:document.getElementById('veo-tier').value,aspectRatio:document.getElementById('veo-aspect').value,durationSeconds:Number(document.getElementById('veo-duration').value),resolution:document.getElementById('veo-resolution').value,generateAudio:document.getElementById('veo-audio').checked,negativePrompt:document.getElementById('veo-negative').value,seed:document.getElementById('veo-seed').value};
- const f=document.getElementById('veo-image').files[0];
- if(f){body.imageMime=f.type;body.image=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f);});}
- let r=await fetch('/relay/veo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- let d=await r.json();if(!r.ok){st.textContent='Did not work: '+(d.detail||d.error);return;}if(d.done&&d.video){const v=document.getElementById('veo-player');v.src='data:video/mp4;base64,'+d.video;v.style.display='block';v.play();const dl=document.getElementById('veo-download');dl.href=v.src;dl.style.display='inline';st.textContent='Review the video, then Publish.';document.getElementById('veo-publish').style.display='inline';return;}
- while(true){await new Promise(r=>setTimeout(r,10000));r=await fetch('/relay/veo?op='+encodeURIComponent(d.op));const p=await r.json();if(p.done){if(p.error){st.textContent=p.error;return;}const v=document.getElementById('veo-player');v.src=p.uri;v.style.display='block';v.play();const dl=document.getElementById('veo-download');dl.href=p.uri;dl.style.display='inline';st.textContent='Review the video, then Publish.'; document.getElementById('veo-publish').style.display='inline';return;}st.textContent='Making video… still working';}
-};
-</script></section>
-
-    <section>
+<section><h2>Studio — make music &amp; video</h2><p>Music box and MTV video creation moved to the Studio channel. Make it there, publish it to Justin Mark or any station.</p><p><a class="btn" href="/channels/studio/">Open Studio</a></p></section>
+<section><h2>Published station</h2><p>Songs and 8-second video commercials published here play for anyone who tunes in.</p><div id="published-list"></div></section>    <section>
       <h2>Build log</h2>
       <p>A running timeline of this channel — newest first.</p>
       <table>
@@ -404,7 +332,19 @@ document.querySelectorAll('section').forEach(sec=>{
  menu.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();menu.style.display='none';if(x.textContent==='Voice')speak();else if(x.textContent==='Edit section'){const n=prompt('Edit section text',sec.innerText.slice(0,500));if(n)sec.querySelector('p,ol,ul').textContent=n;}else if(x.textContent==='Remove')sec.style.display='none';else if(x.textContent==='Rename'){const n=prompt('Rename');if(n)sec.querySelector('h2,h3').textContent=n;}else if(['Unclassified','Confidential','Secret','Top Secret'].includes(x.textContent)){sec.dataset.perm=x.textContent;let t=sec.querySelector('.perm-label');if(!t){t=document.createElement('span');t.className='perm-label';sec.prepend(t);}t.textContent='Permission: '+x.textContent;}else alert(x.textContent+' set');});
  const perm=document.createElement('select');['Unclassified','Confidential','Secret','Top Secret'].forEach(x=>{const o=document.createElement('option');o.textContent=x;perm.appendChild(o);});perm.onchange=()=>{sec.dataset.perm=perm.value;};const va=document.createElement('button');va.textContent='▶';va.onclick=e=>{e.stopPropagation();speak();};wrap.append(b,menu);sec.prepend(wrap);const first=sec.querySelector('p,ol,ul');if(first){va.style.cssText='margin-right:.4rem;position:relative;z-index:5;pointer-events:auto';first.prepend(va);}
 });
-</script></body>
+</script><script>
+document.querySelectorAll('main section').forEach(function(sec,i){
+  var h=sec.querySelector(':scope > h2');if(!h)return;
+  var body=document.createElement('div');body.className='sec-body';
+  while(h.nextSibling)body.appendChild(h.nextSibling);
+  sec.appendChild(body);
+  var b=document.createElement('button');b.className='sec-toggle';b.textContent=i===0?'\u25be':'\u25b8';b.setAttribute('aria-label','Expand or collapse section');
+  if(i>0)sec.classList.add('collapsed');
+  b.onclick=function(e){e.stopPropagation();var c=sec.classList.toggle('collapsed');b.textContent=c?'\u25b8':'\u25be';};
+  h.appendChild(b);
+});
+</script>
+</body>
 </html>
 
 </html>
