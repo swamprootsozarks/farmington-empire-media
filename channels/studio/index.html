@@ -113,27 +113,34 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}
 <label style="display:inline"><input type="checkbox" id="veo-audio" checked style="width:auto"> Veo audio</label></p>
 <p><input id="veo-negative" placeholder="Negative prompt" style="width:60%"> <input id="veo-seed" placeholder="Seed" style="width:8rem"></p>
 <p><label>First frame / reference image <input type="file" id="veo-image" accept="image/*"></label></p>
-<p><button id="veo-go" class="btn">Make video</button> <button id="veo-publish" class="btn ghost">Publish after review</button></p>
+<p><button id="veo-go" class="btn">Make video</button> <button id="veo-publish" class="btn ghost">Save to approval queue</button></p>
 <p id="veo-status"></p><video id="veo-player" controls style="width:100%;display:none"></video>
 <p><a id="veo-download" download="veo-video.mp4" style="display:none">Download MP4</a></p>
-<p class="small">Publish uses the station picker in the Music box section above.</p>
+<p class="small">Target channel owner = station picker in the Music box section above. Generated video is saved to the approval queue below — nothing publishes until you Approve it there.</p>
+</section>
+
+<section><h2>Saved videos — approval queue</h2>
+<p>Saved/generated videos wait here. <b>Approve</b> publishes as a Short to the target station (plays when expanded in that channel). <b>Reject</b> marks it rejected. Nothing publishes without Approve.</p>
+<p><label>Add a saved video file <input type="file" id="saved-file" accept="video/*"></label></p>
+<div id="saved-list"><p class="small">Loading saved videos…</p></div>
+<p id="saved-status" class="small"></p>
 </section>
 
 <section><h2>How publishing works</h2>
-<p>Publish posts a real block — title, prompt, and lyrics — into the chosen station's timeline through the relay, where it stays after reload and anyone tuning in can read it. The audio/video file itself plays and downloads here in Studio; keep the MP3/MP4 download as your copy.</p>
+<p>Approved videos are stored in the relay (chunk storage) and publish as a Short block referencing the stored video — expanding it in the channel plays it inline. Songs publish title/prompt/lyrics text; keep the MP3 download as your copy.</p>
 <p><a class="btn" href="/relay/">Open stations</a> <a class="btn ghost" href="/channels/justin-mark/">Justin Mark channel</a></p>
 </section>
 </main>
 <footer><div class="in"><span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span> <span>Channel: Studio · Unclassified</span></div></footer>
 <script>
-var lastSong=null,lastVideo=null;
-function publish(kind,title,text,statusEl){
-  var station=document.getElementById('pub-station').value;
-  var name=document.getElementById('pub-station').selectedOptions[0].textContent;
+var lastSong=null,lastVideo=null,lastVideoBlob=null;
+function publish(kind,title,text,statusEl,videoId,stationOverride){
+  var station=stationOverride||document.getElementById('pub-station').value;
+  var name=(document.querySelector('#pub-station option[value="'+station+'"]')||{}).textContent||station;
   statusEl.textContent='Publishing to '+name+'…';
-  fetch('/relay/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({station:station,kind:kind,title:title,text:text,speaker:'paul'})})
+  fetch('/relay/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({station:station,kind:kind,title:title,text:text,speaker:'paul',videoId:videoId||undefined})})
   .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
-  .then(function(x){statusEl.textContent=x.ok?('Published to '+name+' — block '+x.d.id):('Publish failed: '+(x.d.error||'unknown'));})
+  .then(function(x){statusEl.textContent=x.ok?('Published to '+name+' — block '+x.d.id):('Publish failed: '+(x.d.error||'unknown'));if(window.__pubDone)window.__pubDone(x.ok,x.d);})
   .catch(function(e){statusEl.textContent='Publish failed: '+e;});
 }
 (function(){
@@ -168,11 +175,12 @@ function publish(kind,title,text,statusEl){
     publish('song','🎵 Studio song: '+lastSong.prompt.slice(0,120),'Prompt: '+lastSong.prompt+'\nModel: '+lastSong.model+'\n\nLyrics:\n'+lastSong.lyrics,st);
   };
 })();
-document.getElementById('veo-publish').onclick=function(){
+document.getElementById('veo-publish').onclick=async function(){
   var st=document.getElementById('veo-status');
-  var prompt=document.getElementById('veo-prompt').value.trim();
-  if(!lastVideo){st.textContent='Make a video first, review it, then publish.';return;}
-  publish('video','🎬 Studio video: '+prompt.slice(0,120),'Prompt: '+prompt+'\nTier: '+document.getElementById('veo-tier').value+' · '+document.getElementById('veo-duration').value+'s · '+document.getElementById('veo-resolution').value,st);
+  if(!lastVideo||!lastVideoBlob){st.textContent='Make a video first, review it, then save it to the approval queue.';return;}
+  st.textContent='Saving video to approval queue…';
+  try{var e=await saveVideoToQueue(lastVideoBlob,document.getElementById('veo-prompt').value.trim());st.textContent='Saved to approval queue ('+e.id+') — Approve it below to publish as a Short.';}
+  catch(err){st.textContent='Save failed: '+err;}
 };
 document.getElementById('veo-go').onclick=async function(){
   var st=document.getElementById('veo-status');st.textContent='Making video…';
@@ -181,9 +189,63 @@ document.getElementById('veo-go').onclick=async function(){
   if(f){body.imageMime=f.type;body.image=await new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(fr.result.split(',')[1]);};fr.readAsDataURL(f);});}
   var r=await fetch('/relay/veo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   var d=await r.json();if(!r.ok){st.textContent='Did not work: '+(d.detail||d.error);return;}
-  if(d.done&&d.video){lastVideo=true;var v=document.getElementById('veo-player');v.src='data:video/mp4;base64,'+d.video;v.style.display='block';v.play();var dl=document.getElementById('veo-download');dl.href=v.src;dl.style.display='inline';st.textContent='Review the video, then Publish after review.';return;}
-  while(true){await new Promise(function(r){setTimeout(r,10000);});r=await fetch('/relay/veo?op='+encodeURIComponent(d.op));var p=await r.json();if(p.done){if(p.error){st.textContent=p.error;return;}lastVideo=true;var v2=document.getElementById('veo-player');v2.src=p.uri;v2.style.display='block';v2.play();var dl2=document.getElementById('veo-download');dl2.href=p.uri;dl2.style.display='inline';st.textContent='Review the video, then Publish after review.';return;}st.textContent='Making video… still working';}
+  if(d.done&&d.video){lastVideo=true;lastVideoBlob=await (await fetch('data:video/mp4;base64,'+d.video)).blob();var v=document.getElementById('veo-player');v.src='data:video/mp4;base64,'+d.video;v.style.display='block';v.play();var dl=document.getElementById('veo-download');dl.href=v.src;dl.style.display='inline';st.textContent='Review the video, then Save to approval queue.';return;}
+  while(true){await new Promise(function(r){setTimeout(r,10000);});r=await fetch('/relay/veo?op='+encodeURIComponent(d.op));var p=await r.json();if(p.done){if(p.error){st.textContent=p.error;return;}lastVideo=true;try{lastVideoBlob=await (await fetch(p.uri)).blob();}catch(e){lastVideoBlob=null;}var v2=document.getElementById('veo-player');v2.src=p.uri;v2.style.display='block';v2.play();var dl2=document.getElementById('veo-download');dl2.href=p.uri;dl2.style.display='inline';st.textContent='Review the video, then Save to approval queue.';return;}st.textContent='Making video… still working';}
 };
+
+/* Saved videos approval queue */
+function queueLoad(){try{return JSON.parse(localStorage.getItem('studio-saved-videos')||'[]');}catch(e){return[];}}
+function queueSave(q){try{localStorage.setItem('studio-saved-videos',JSON.stringify(q.slice(0,50)));}catch(e){}}
+async function uploadVideoBlob(blob,name){
+  var id='short-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  var CH=1024*1024,n=Math.max(1,Math.ceil(blob.size/CH));
+  for(var i=0;i<n;i++){
+    var part=blob.slice(i*CH,(i+1)*CH);
+    var r=await fetch('/relay/video/chunk?id='+id+'&i='+i+'&n='+n+'&name='+encodeURIComponent(name||id)+'&mime='+encodeURIComponent(blob.type||'video/mp4')+'&bytes='+blob.size,{method:'POST',body:part});
+    if(!r.ok)throw new Error('upload chunk '+(i+1)+'/'+n+' failed '+r.status);
+  }
+  return id;
+}
+async function saveVideoToQueue(blob,prompt){
+  var station=document.getElementById('pub-station').value;
+  var id=await uploadVideoBlob(blob,(prompt||'Studio video').slice(0,80));
+  var q=queueLoad();
+  var entry={id:id,title:'🎬 '+(prompt||'Studio video').slice(0,120),prompt:prompt||'',station:station,status:'pending',ts:Date.now(),bytes:blob.size};
+  q.unshift(entry);queueSave(q);renderQueue();return entry;
+}
+function stationOptions(sel){
+  return [].slice.call(document.getElementById('pub-station').options).map(function(o){return '<option value="'+o.value+'"'+(o.value===sel?' selected':'')+'>'+o.textContent+'</option>';}).join('');
+}
+async function renderQueue(){
+  var el=document.getElementById('saved-list');if(!el)return;
+  var q=queueLoad();
+  try{var r=await fetch('/relay/video/list');var d=await r.json();
+    (d.videos||[]).forEach(function(v){if(!q.some(function(e){return e.id===v.id;}))q.push({id:v.id,title:'🎬 '+(v.name||v.id),prompt:v.name||'',station:'paul',status:'pending',ts:v.ts||0,bytes:v.bytes||0});});
+  }catch(e){}
+  if(!q.length){el.innerHTML='<p class="small">No saved videos yet. Make one above or add a file.</p>';return;}
+  el.innerHTML=q.map(function(e,i){
+    return '<div class="card"><b>'+e.title.replace(/</g,'&lt;')+'</b> <span class="small">'+e.status+' · '+Math.round((e.bytes||0)/1024)+' KB · '+new Date(e.ts).toLocaleString()+'</span>'
+    +'<video controls playsinline preload="none" src="/relay/video/'+e.id+'" style="width:100%;max-height:50vh;background:#000;border-radius:8px;margin:.5rem 0"></video>'
+    +(e.status==='pending'?'<label>Publish Short to <select data-qstation="'+i+'">'+stationOptions(e.station)+'</select></label> <button class="btn" data-approve="'+i+'">Approve — publish Short</button> <button class="btn ghost" data-reject="'+i+'">Reject</button>':'')
+    +'</div>';
+  }).join('');
+  el.querySelectorAll('[data-approve]').forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.approve,q2=queueLoad();var e=q2.find(function(x){return x.id===q[i].id;})||q[i];
+    var sel=el.querySelector('[data-qstation="'+i+'"]');e.station=sel?sel.value:e.station;
+    var st=document.getElementById('saved-status');
+    window.__pubDone=function(ok,d){if(ok){e.status='published';queueSave(q2.some(function(x){return x.id===e.id;})?q2:[e].concat(q2));renderQueue();}};
+    publish('short',e.title,'Short video. Prompt: '+(e.prompt||''),st,e.id,e.station);
+  };});
+  el.querySelectorAll('[data-reject]').forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.reject,q2=queueLoad();var e=q2.find(function(x){return x.id===q[i].id;});
+    if(!e){e=q[i];q2.unshift(e);} e.status='rejected';queueSave(q2);renderQueue();
+  };});
+}
+document.getElementById('saved-file').addEventListener('change',async function(){
+  var f=this.files[0];if(!f)return;var st=document.getElementById('saved-status');st.textContent='Saving '+f.name+'…';
+  try{await saveVideoToQueue(f,f.name);st.textContent='Saved — Approve below to publish as a Short.';}catch(e){st.textContent='Save failed: '+e;}
+});
+renderQueue();
 </script>
 <script>
 (function(){
