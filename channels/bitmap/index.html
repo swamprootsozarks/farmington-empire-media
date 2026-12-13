@@ -185,6 +185,40 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
 <p>Every conversation on this channel is recorded in its station timeline: speaker, text, time, and hash in the audit chain. Recall replays it in order, in the speaker's cloned voice where one exists, and search finds any word ever said.</p>
 <p><a class="btn" href="/relay/">Open stations — replay and search</a></p>
 </section>
+<section><h2>Mechanical wave computer — physical bitmap</h2>
+<p>University of Michigan engineers Yuning Zhang and Kon-Well Wang built an analog neural network from elastic waves (Science Advances, 2026). Source: <a href="https://newatlas.com/technology/mechanical-computer-uses-waves-to-perceive/">New Atlas — mechanical computer uses waves to perceive</a>.</p>
+<ul>
+<li>11×11 = 121 cells, laptop-size grid. Each cell: small mass on four thin beams, magnets above/below snap between two positions = 0 or 1. State stays put with no power.</li>
+<li>A pressed shape (triangle, square) is both stored pattern and a patch that vibrates differently. Frequency blends excite features — sloping sides, corners — strongest response names the shape.</li>
+<li>Prototype: 18/18 test shapes correct. Simulation: 56/60 handwritten 0 vs 1.</li>
+<li>Lab readout still electronic: electromagnetic shaker in, scanning laser out, training done on a computer. Grid itself does the computing.</li>
+</ul>
+<h3>Fit to bitmap code / handheld</h3>
+<ul>
+<li>Physical bitmap: each cell is one bit you can touch — a 4-nibble bitmap word becomes 16 snapped cells, a sentence a row of them. No screen, no battery to hold state.</li>
+<li>Wave readout: instead of scanning every cell, hit the grid with 2–4 frequency blends and read which features ring. Fast, parallel, few sensors.</li>
+<li>Sensing skin: same grid flags damage, load, or touch pattern by vibration change — bridge, hull, prosthetic, gripper.</li>
+<li>EMP / no-electronics angle, qualified: grid state and computation survive power loss and EMP; shaker + sensors + classifier do not. It is EMP-resistant memory/compute, not a fully electronic-free system.</li>
+</ul>
+<h3>3D-printed prototype — buildable on the H2S</h3>
+<p>Start 5×5 = 25 cells (one bitmap word + spare), scale to 8×8 = 64. Cell pitch 20 mm, grid 100×100 mm (5×5) or 160×160 mm (8×8), frame 12 mm tall.</p>
+<ul>
+<li>Printed frame + cell beams: PETG or ASA, 0.2 mm layers, beams 1.2 mm thick × 3 mm wide × 8 mm long. TPU 95A for a softer, lower-frequency variant — print beams separately and snap in so stiffness is tunable.</li>
+<li>Masses: printed PETG discs 10 mm dia × 4 mm with a steel M3 nut or BBs epoxied in, ~2–4 g each. Heavier mass = lower resonant frequency.</li>
+<li>Magnets: 242× (5×5: 50) neodymium discs 5×2 mm, pair above/below each mass in printed snap pockets. Snap in = 1, out = 0. About $8–12 a pack.</li>
+<li>Shaker: piezo disc 27 mm glued to frame edge driven by ESP32 PWM through a small amp, or a phone vibration motor / mini bass shaker for stronger drive. Sweep 50–800 Hz.</li>
+<li>Sensors instead of laser: 4–8 piezo discs at grid corners/edges into ESP32 ADC (or Heltec) with 1 MΩ bleed resistors; or a contact mic + FFT on a laptop for v1. Read amplitude per frequency.</li>
+<li>Controller: ESP32-S3 / Heltec V3 — generate sweep, FFT, classify, send result as a bitmap-code word over LoRa. That closes the loop: physical bitmap in, bitmap word out.</li>
+</ul>
+<h3>Train / classify</h3>
+<ol>
+<li>Press/snap a known shape (0, 1, triangle, square, each bitmap nibble pattern).</li>
+<li>Sweep frequencies, record sensor amplitudes — that spectrum is the fingerprint.</li>
+<li>Repeat 5–10× per shape, average. Pick 3–6 frequencies where shapes differ most.</li>
+<li>Classify new pattern by nearest fingerprint (simple distance in code, no ML needed for v1).</li>
+</ol>
+<p>Cost estimate: filament $5–10, magnets $10, piezos $6, ESP32/Heltec already owned, shaker $5–15 — roughly $25–45 total. Limits vs lab version: printed beams vary cell to cell, piezo readout is far noisier than scanning laser, frequencies drift with temperature and print stiffness, 25–64 cells vs 121, expect shape classes (triangle/square/0/1) not handwriting. Retrain after any reprint.</p>
+</section>
 </main>
 <footer>
   <div class="in">
