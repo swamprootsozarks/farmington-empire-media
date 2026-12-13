@@ -31,7 +31,7 @@ a{color:#d9a441}
 <a href="/relay/">Tools</a>
 </nav>
 <main>
-<p id="count">FIR — loading sections… · build 20261213-list-only</p>
+<p id="count">FIR — loading sections… · build 20261213-paul-guide</p>
 <div id="sections"></div>
 </main>
 <script>
@@ -49,7 +49,7 @@ function speak(text,speaker,status){
 }
 function render(blocks){
   const box=document.getElementById('sections');
-  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261213-list-only';
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261213-paul-guide';
   if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
   box.innerHTML='';
   blocks.forEach((b,i)=>{
@@ -92,7 +92,7 @@ function connect(){
     done=true;
     render((m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq));
     ws.close();};
-  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261213-list-only';};
+  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261213-paul-guide';};
 }
-connect(); setTimeout(()=>{if(!done)connect();},2500);
+connect(); setTimeout(()=>{if(!done)connect();},2500); setTimeout(()=>{if(!done)connect();},6000);
 </script></body></html>
