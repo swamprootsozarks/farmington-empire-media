@@ -1,21 +1,98 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paul and Justin — Farmington Empire Media</title><style>
+<title>Paul and Justin — Farmington Empire Media</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4927186515339918" crossorigin="anonymous"></script>
+<style>
 body{margin:0;background:#121110;color:#f2ede6;font-family:system-ui,sans-serif;line-height:1.6}
-main{max-width:900px;margin:0 auto;padding:1.5rem 1.25rem 3rem}a{color:#d9a441}
-.btn{display:inline-block;background:#c8451b;color:#fff;padding:.6rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:700}
-.sec{background:#1b1917;border:1px solid #35302a;border-radius:8px;padding:1rem;margin:.7rem 0;white-space:pre-wrap}
-h1{text-transform:uppercase;letter-spacing:.04em}.sub{color:#c9c0b2}</style></head><body><main>
-<p><a class="btn" href="/relay/">← All stations</a></p>
-<h1>Paul and Justin</h1><p class="sub">Shared workshop — printer, wiffle ball, visor, bitmap, builds.</p>
-<h2>Sections</h2><div id="sections"><p class="sub">Loading sections…</p></div>
-<p><a href="/relay/">← All stations — discussion in relay</a></p>
+main{max-width:900px;margin:0 auto;padding:1rem 1.25rem 3rem}
+a{color:#d9a441}
+#hamb{position:fixed;top:.6rem;right:.6rem;z-index:99;background:#c8451b;color:#fff;border:0;border-radius:6px;font-size:1.3rem;padding:.35rem .8rem;cursor:pointer}
+#hmenu{position:fixed;top:3.2rem;right:.6rem;z-index:99;background:#1b1917;border:1px solid #35302a;border-radius:8px;padding:.8rem 1rem;min-width:180px}
+#hmenu a{display:block;padding:.35rem 0;text-decoration:none;color:#f2ede6;font-weight:600}
+.hidden{display:none}
+#count{color:#c9c0b2;margin:.4rem 0 1rem;padding-right:3.5rem}
+.sec{background:#1b1917;border:1px solid #35302a;border-radius:8px;margin:.6rem 0;overflow:hidden}
+.sec-title{width:100%;text-align:left;background:none;border:0;color:#f2ede6;font:inherit;font-weight:700;padding:.9rem 1rem;cursor:pointer}
+.sec.open{border-color:#d9a441}
+.sec-body{display:none;padding:0 1rem 1rem;white-space:pre-wrap;color:#e8e2d6}
+.sec.open .sec-body{display:block}
+.sec-body video{width:100%;max-height:40vh;background:#000;border-radius:8px;margin:.4rem 0}
+.voice-status{color:#c9c0b2;font-size:.92rem}
+</style></head><body>
+<button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
+<nav id="hmenu" class="hidden">
+<a href="/relay/">← All stations</a>
+<a href="/">Home</a>
+<a href="/relay/">Relay</a>
+<a href="/channels/justin-mark/">Justin Mark</a>
+<a href="/channels/fir/">FIR</a>
+<a href="/channels/studio/">Studio</a>
+<a href="/upload/">Upload</a>
+<a href="/relay/">Calendar</a>
+<a href="/relay/">Tools</a>
+</nav>
+<main>
+<p id="count">Paul and Justin — loading sections… · build 20261213-list-only</p>
+<div id="sections"></div>
+</main>
 <script>
-const station='paul-justin';
-const ws=new WebSocket('wss://'+location.host+'/relay');
-ws.onopen=()=>{ws.send(JSON.stringify({type:'hello',person:'paul'}));ws.send(JSON.stringify({type:'sync-request',station,afterSeq:0}));};
-ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type!=='sync-blocks'||m.station!==station)return;
-const blocks=(m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq);
-document.getElementById('sections').innerHTML=blocks.length?blocks.map((b,i)=>'<div class="sec"><strong>'+(i+1)+'.</strong> '+b.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>').join(''):'<p class="sub">No sections yet.</p>';
-ws.close();};
-ws.onerror=()=>{document.getElementById('sections').innerHTML='<p class="sub">Sections load in the relay — <a href="/relay/">open stations</a>.</p>';};
-</script></main></body></html>
+const station='paul-justin', owner='justin', title='Paul and Justin';
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const audio=new Audio(); let openEl=null, introVideoId=null;
+fetch('/relay/intro').then(r=>r.json()).then(d=>{const i=(d.intros||{})[station]; if(i&&i.videoId)introVideoId=i.videoId;}).catch(()=>{});
+function stopAll(){try{audio.pause();audio.currentTime=0;}catch(e){} document.querySelectorAll('.sec-body video').forEach(v=>{try{v.pause();}catch(e){}});}
+function speak(text,speaker,status){
+  status.textContent='▶ Reading… tap title again to stop';
+  fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:speaker,text:text.replace(/\[video:[^\]]+\]/g,' ').slice(0,900)})})
+   .then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.json();})
+   .then(d=>{audio.src='data:audio/mpeg;base64,'+d.audio;return audio.play();})
+   .catch(e=>{status.textContent='Voice did not start — section is open to read.';});
+}
+function render(blocks){
+  const box=document.getElementById('sections');
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261213-list-only';
+  if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
+  box.innerHTML='';
+  blocks.forEach((b,i)=>{
+    const lines=String(b.text||'').trim().split('\n').filter(x=>x.trim());
+    const head=(lines[0]||'Section').slice(0,120);
+    const div=document.createElement('div'); div.className='sec';
+    const btn=document.createElement('button'); btn.type='button'; btn.className='sec-title';
+    btn.textContent=(i+1)+'. '+head;
+    const body=document.createElement('div'); body.className='sec-body';
+    const status=document.createElement('div'); status.className='voice-status';
+    const text=document.createElement('div'); text.textContent=String(b.text||'').replace(/\[video:[^\]]+\]/g,'').trim();
+    body.appendChild(status); body.appendChild(text);
+    btn.onclick=()=>{
+      const opening=openEl!==div;
+      document.querySelectorAll('.sec.open').forEach(x=>x.classList.remove('open'));
+      stopAll();
+      if(!opening){openEl=null;return;}
+      openEl=div; div.classList.add('open');
+      const speaker=(b.speaker==='justin'||b.speaker==='paul')?b.speaker:owner;
+      const vm=String(b.text||'').match(/\[video:([^\]]+)\]/);
+      const vid=vm?vm[1]:introVideoId;
+      if(vid&&!body.querySelector('video')){
+        const v=document.createElement('video'); v.controls=true; v.playsInline=true;
+        v.src='/relay/video/'+vid; body.insertBefore(v,text);
+        v.onended=()=>speak(b.text,speaker,status);
+        status.textContent='▶ Playing intro… section read after it';
+        v.play().catch(()=>{status.textContent='Tap video to play — section read after it';});
+      }else{
+        speak(b.text,speaker,status);
+      }
+    };
+    div.appendChild(btn); div.appendChild(body); box.appendChild(div);
+  });
+}
+let done=false;
+function connect(){
+  const ws=new WebSocket('wss://'+location.host+'/relay');
+  ws.onopen=()=>{ws.send(JSON.stringify({type:'hello',person:'paul'}));ws.send(JSON.stringify({type:'sync-request',station,afterSeq:0}));};
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type!=='sync-blocks'||m.station!==station)return;
+    done=true;
+    render((m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq));
+    ws.close();};
+  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261213-list-only';};
+}
+connect(); setTimeout(()=>{if(!done)connect();},2500);
+</script></body></html>

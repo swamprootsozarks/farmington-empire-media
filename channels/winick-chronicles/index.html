@@ -1,141 +1,98 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Justin Mark — print a wiffle ball on the Bambu Lab H2S. Models, settings, and filament. Farmington Empire Media channel, Unclassified." />
-<title>Winick Chronicles — Farmington Empire Media</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-<style>
-  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
-  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
-  a{color:var(--gold)}
-  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
-  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
-  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
-  .brand span{color:var(--clay-2)}
-  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-  nav a:hover{color:var(--gold)}
-  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
-  .btn:hover{background:var(--clay-2)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink-2)}
-  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
-  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
-  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
-  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
-  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
-  .badge.unclass{background:var(--green);color:#12210f}
-  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
-  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
-  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
-  .scheme b{color:var(--ink)}
-  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
-  .scheme .levels .on{color:var(--green)}
-  section{margin:2.6rem 0}
-  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
-  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
-  p{margin:.6rem 0}
-  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
-  li{margin:.35rem 0}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
-  .card h3{margin-top:0}
-  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
-  .unverified{color:var(--gold);font-weight:600}
-  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
-  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
-  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
-  .toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.3rem}
-  .toc a{display:block;padding:.2rem 0;text-decoration:none}
-  .checklist{list-style:none;padding-left:0}
-  .checklist li{padding-left:1.7rem;position:relative}
-  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--gold)}
-  .hidden{display:none !important}
-  input,select,textarea{font:inherit;color:var(--ink);background:#0f0e0d;border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem;width:100%}
-  textarea{min-height:110px;resize:vertical}
-  label{display:block;font-size:.92rem;color:var(--ink-2);margin:.7rem 0 .25rem}
-  .row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
-  .grow{flex:1;min-width:180px}
-  .comment{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:.7rem 0;background:var(--panel)}
-  .comment .meta{font-size:.88rem;color:var(--ink-3);margin-bottom:.3rem}
-  .comment .meta b{color:var(--gold)}
-  .comment .del{background:none;border:0;color:var(--ink-3);cursor:pointer;font-size:.85rem;text-decoration:underline;padding:0;margin-left:.6rem}
-  .small{font-size:.92rem;color:var(--ink-3)}
-  footer{border-top:1px solid var(--line)}
-  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
-section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Winick Chronicles — Farmington Empire Media</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4927186515339918" crossorigin="anonymous"></script>
-</head>
-<body>
-<div class="flags" aria-hidden="true"></div>
-<header class="site">
-  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
-  <nav>
-    <a href="/#track">The Track</a>
-    <a href="/#video">Video</a>
-    <a href="/#stations">Stations</a>
-    <a href="/#channels">Channels</a>
-    <a href="/#paper">The Paper</a>
-    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
-  </nav>
-</header><p style="max-width:1180px;margin:0 auto;padding:0 1.25rem"><a href="/relay/" style="font-weight:700">← All stations</a></p>
+<style>
+body{margin:0;background:#121110;color:#f2ede6;font-family:system-ui,sans-serif;line-height:1.6}
+main{max-width:900px;margin:0 auto;padding:1rem 1.25rem 3rem}
+a{color:#d9a441}
+#hamb{position:fixed;top:.6rem;right:.6rem;z-index:99;background:#c8451b;color:#fff;border:0;border-radius:6px;font-size:1.3rem;padding:.35rem .8rem;cursor:pointer}
+#hmenu{position:fixed;top:3.2rem;right:.6rem;z-index:99;background:#1b1917;border:1px solid #35302a;border-radius:8px;padding:.8rem 1rem;min-width:180px}
+#hmenu a{display:block;padding:.35rem 0;text-decoration:none;color:#f2ede6;font-weight:600}
+.hidden{display:none}
+#count{color:#c9c0b2;margin:.4rem 0 1rem;padding-right:3.5rem}
+.sec{background:#1b1917;border:1px solid #35302a;border-radius:8px;margin:.6rem 0;overflow:hidden}
+.sec-title{width:100%;text-align:left;background:none;border:0;color:#f2ede6;font:inherit;font-weight:700;padding:.9rem 1rem;cursor:pointer}
+.sec.open{border-color:#d9a441}
+.sec-body{display:none;padding:0 1rem 1rem;white-space:pre-wrap;color:#e8e2d6}
+.sec.open .sec-body{display:block}
+.sec-body video{width:100%;max-height:40vh;background:#000;border-radius:8px;margin:.4rem 0}
+.voice-status{color:#c9c0b2;font-size:.92rem}
+</style></head><body>
+<button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
+<nav id="hmenu" class="hidden">
+<a href="/relay/">← All stations</a>
+<a href="/">Home</a>
+<a href="/relay/">Relay</a>
+<a href="/channels/justin-mark/">Justin Mark</a>
+<a href="/channels/fir/">FIR</a>
+<a href="/channels/studio/">Studio</a>
+<a href="/upload/">Upload</a>
+<a href="/relay/">Calendar</a>
+<a href="/relay/">Tools</a>
+</nav>
 <main>
-<div class="kicker">Winick Chronicles — Channel</div>
-<h1>Winick Chronicles</h1><a href="/relay/" style="display:inline-block;padding:.5rem 1rem;background:#e67e22;color:#fff;border-radius:.5rem">▶ Tune in</a><details><summary>☰ Channel overview</summary><div><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="window.scrollTo(0,0)">Overview</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="document.querySelector('section')?.scrollIntoView()">Sections</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="document.querySelector('audio')?.play()">Voice</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Avatar: Paul set')">Avatar: Paul</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Avatar: Justin set')">Avatar: Justin</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Permissions: Unclassified')">Permissions</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="prompt('URL to add')">Add content</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="confirm('Remove section?')">Remove content</button></div></details>
-<div class="scheme"><b>Classification:</b> Unclassified (public — everyone, including Justin, sees it) · Confidential · Secret · Top Secret. Every station and channel follows these four categories.</div>
-<div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 9, 2026</span></div>
-<p class="lede">Farmington Empire Speedway, the record, and the road back — history, races, and local life in Farmington, Missouri. Genuine recordings only; no cloned voices or faces.</p>
-<section><h2>History</h2>
-<p>Farmington Empire Speedway and the road back. Court records and case documents live in the private Winick Chronicles station behind sign-in — not on this public page.</p>
-<p><a class="btn" href="/relay/">Sign in to Stations</a></p>
-</section>
-<section><h2>Music — Ed Sullivan to Joe Cocker</h2>
-<p>The sound of the era: Ed Sullivan Show performances, Joe Cocker, and the blues and soul that belong at a dirt track on a Saturday night. Licensed streams only — linked, never pirated.</p>
-<p><a class="btn" href="https://open.spotify.com/search/Joe%20Cocker" target="_blank" rel="noopener">Joe Cocker on Spotify</a>
-<a class="btn" href="https://www.youtube.com/results?search_query=Ed+Sullivan+Show+Joe+Cocker" target="_blank" rel="noopener">Ed Sullivan performances</a></p>
-<p><b>Monetization — Music title:</b> sponsor the weekly music post; affiliate links to vinyl and concert tickets; paid requests at watch parties. No unlicensed audio hosted here.</p>
-</section>
-<section><h2>Races</h2>
-<p><b>Old races:</b> archive nights, classic classes, and genuine recordings from the stands — posted with credit, dated, and labeled.</p><p>Farmington Empire Speedway is the home track story: race nights, classes, winners, and the fight to get the track back. New race content posts here as dates are confirmed — schedules, results, photos, and genuine audio from the stands. Nothing is posted as a confirmed race date until the track or sanctioning body publishes it.</p>
-<p><b>Monetization — Races title:</b> race-night sponsor, results presented by a local business, paid photo/video downloads, ticket affiliate links when the track sells online.</p></section>
-<section><h2>Local activities</h2>
-<p>Farmington and St. Francois County: track nights, winery country, red granite, Camp Hope veterans retreat, local music, and the people building things here. Send genuine photos and recordings through the upload page and they go up with credit.</p>
-<p><a class="btn" href="/upload/">Upload video</a></p><p><b>Monetization — Local title:</b> paid local listings, event promotion spots, sponsor of the weekly local roundup.</p>
-</section>
-<section><h2>Monetize it</h2>
-<p>The money plan, in order:</p>
-<p><b>1. Audience first.</b> Weekly history, race, and local posts; every station article that can be public becomes a page here. Traffic is the asset.</p>
-<p><b>2. Local sponsors.</b> Farmington businesses sponsor race coverage and local-activity posts — flat monthly spots, named on the page, no fake endorsements.</p>
-<p><b>3. Merch.</b> Farmington Empire Media shirts and hats through print-on-demand; no inventory, margin per sale.</p>
-<p><b>4. Events.</b> Paid watch parties and track-day coverage once the track story resolves; tickets through the page.</p>
-<p><b>5. Memberships.</b> A paid tier for the full archive: recordings, documents, and early race content — only material Paul has the right to publish.</p>
-<p><b>Monetization — History title:</b> paid archive membership for public history posts; court records stay private and are never sold.</p><p>Rules: genuine recordings only, allegations labeled as allegations, court facts sourced to the docket, no cloned voices or faces of real people.</p>
-</section>
-<section><h2>Ad revenue — winick-chronicles</h2>
-<p>Tracked separately for this channel. AdSense publisher account verified Dec 9, 2026; review pending. Revenue posts here monthly once ads run: impressions, clicks, earnings, sponsor spots.</p>
-<table><tr><th>Month</th><th>Impressions</th><th>Clicks</th><th>AdSense</th><th>Sponsors</th><th>Total</th></tr>
-<tr><td>Dec 2026</td><td>—</td><td>—</td><td>$0</td><td>$0</td><td>$0</td></tr></table>
-</section>
-<section><h2>Conversation recall — winick-chronicles</h2>
-<p>Every conversation on this channel is recorded in its station timeline: speaker, text, time, and hash in the audit chain. Recall replays it in order, in the speaker's cloned voice where one exists, and search finds any word ever said.</p>
-<p><a class="btn" href="/relay/">Open stations — replay and search</a></p>
-</section>
+<p id="count">The Winick Chronicles — loading sections… · build 20261213-list-only</p>
+<div id="sections"></div>
 </main>
-<footer><div class="in"><span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span><span>Channel: Winick Chronicles · Unclassified</span></div></footer>
 <script>
-document.querySelectorAll('section').forEach(sec=>{
- const wrap=document.createElement('div');wrap.style.cssText='float:right;position:relative';
- const b=document.createElement('button');b.textContent='☰';
- const menu=document.createElement('div');menu.style.cssText='display:none;position:absolute;right:0;top:1.6rem;background:#232019;border:1px solid #555;padding:.4rem;z-index:99;min-width:150px';
- menu.innerHTML=['Edit section','Add URL','Remove','Rename','Avatar: Paul','Avatar: Justin','Unclassified','Confidential','Secret','Top Secret'].map(x=>'<button style="display:block;width:100%;text-align:left;margin:.15rem 0">'+x+'</button>').join('');
- const sharedAudio=new Audio();const speak=()=>{sharedAudio.play().catch(()=>{});fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:sec.innerText.slice(0,900)})}).then(r=>r.json()).then(d=>{sharedAudio.src='data:audio/mpeg;base64,'+d.audio;sharedAudio.play().catch(e=>alert('Audio blocked: '+e.message));});};
- b.onclick=e=>{e.stopPropagation();const open=menu.style.display==='none';menu.style.display=open?'block':'none';};
- menu.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();menu.style.display='none';if(x.textContent==='Voice')speak();else if(x.textContent==='Edit section'){const n=prompt('Edit section text',sec.innerText.slice(0,500));if(n)sec.querySelector('p,ol,ul').textContent=n;}else if(x.textContent==='Remove')sec.style.display='none';else if(x.textContent==='Rename'){const n=prompt('Rename');if(n)sec.querySelector('h2,h3').textContent=n;}else if(['Unclassified','Confidential','Secret','Top Secret'].includes(x.textContent)){sec.dataset.perm=x.textContent;let t=sec.querySelector('.perm-label');if(!t){t=document.createElement('span');t.className='perm-label';sec.prepend(t);}t.textContent='Permission: '+x.textContent;}else alert(x.textContent+' set');});
- const perm=document.createElement('select');['Unclassified','Confidential','Secret','Top Secret'].forEach(x=>{const o=document.createElement('option');o.textContent=x;perm.appendChild(o);});perm.onchange=()=>{sec.dataset.perm=perm.value;};const va=document.createElement('button');va.textContent='▶';va.onclick=e=>{e.stopPropagation();speak();};wrap.append(b,menu);sec.prepend(wrap);const first=sec.querySelector('p,ol,ul');if(first){va.style.cssText='margin-right:.4rem;position:relative;z-index:5;pointer-events:auto';first.prepend(va);}
-});
+const station='winick-chronicles', owner='paul', title='The Winick Chronicles';
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const audio=new Audio(); let openEl=null, introVideoId=null;
+fetch('/relay/intro').then(r=>r.json()).then(d=>{const i=(d.intros||{})[station]; if(i&&i.videoId)introVideoId=i.videoId;}).catch(()=>{});
+function stopAll(){try{audio.pause();audio.currentTime=0;}catch(e){} document.querySelectorAll('.sec-body video').forEach(v=>{try{v.pause();}catch(e){}});}
+function speak(text,speaker,status){
+  status.textContent='▶ Reading… tap title again to stop';
+  fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:speaker,text:text.replace(/\[video:[^\]]+\]/g,' ').slice(0,900)})})
+   .then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.json();})
+   .then(d=>{audio.src='data:audio/mpeg;base64,'+d.audio;return audio.play();})
+   .catch(e=>{status.textContent='Voice did not start — section is open to read.';});
+}
+function render(blocks){
+  const box=document.getElementById('sections');
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261213-list-only';
+  if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
+  box.innerHTML='';
+  blocks.forEach((b,i)=>{
+    const lines=String(b.text||'').trim().split('\n').filter(x=>x.trim());
+    const head=(lines[0]||'Section').slice(0,120);
+    const div=document.createElement('div'); div.className='sec';
+    const btn=document.createElement('button'); btn.type='button'; btn.className='sec-title';
+    btn.textContent=(i+1)+'. '+head;
+    const body=document.createElement('div'); body.className='sec-body';
+    const status=document.createElement('div'); status.className='voice-status';
+    const text=document.createElement('div'); text.textContent=String(b.text||'').replace(/\[video:[^\]]+\]/g,'').trim();
+    body.appendChild(status); body.appendChild(text);
+    btn.onclick=()=>{
+      const opening=openEl!==div;
+      document.querySelectorAll('.sec.open').forEach(x=>x.classList.remove('open'));
+      stopAll();
+      if(!opening){openEl=null;return;}
+      openEl=div; div.classList.add('open');
+      const speaker=(b.speaker==='justin'||b.speaker==='paul')?b.speaker:owner;
+      const vm=String(b.text||'').match(/\[video:([^\]]+)\]/);
+      const vid=vm?vm[1]:introVideoId;
+      if(vid&&!body.querySelector('video')){
+        const v=document.createElement('video'); v.controls=true; v.playsInline=true;
+        v.src='/relay/video/'+vid; body.insertBefore(v,text);
+        v.onended=()=>speak(b.text,speaker,status);
+        status.textContent='▶ Playing intro… section read after it';
+        v.play().catch(()=>{status.textContent='Tap video to play — section read after it';});
+      }else{
+        speak(b.text,speaker,status);
+      }
+    };
+    div.appendChild(btn); div.appendChild(body); box.appendChild(div);
+  });
+}
+let done=false;
+function connect(){
+  const ws=new WebSocket('wss://'+location.host+'/relay');
+  ws.onopen=()=>{ws.send(JSON.stringify({type:'hello',person:'paul'}));ws.send(JSON.stringify({type:'sync-request',station,afterSeq:0}));};
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type!=='sync-blocks'||m.station!==station)return;
+    done=true;
+    render((m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq));
+    ws.close();};
+  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261213-list-only';};
+}
+connect(); setTimeout(()=>{if(!done)connect();},2500);
 </script></body></html>

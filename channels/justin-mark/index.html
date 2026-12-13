@@ -1,384 +1,98 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Justin Mark — print a wiffle ball on the Bambu Lab H2S. Models, settings, and filament. Farmington Empire Media channel, Unclassified." />
-<title>Wiffle Ball on the Bambu H2S — Justin Mark — Farmington Empire Media</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-<style>
-  :root{--bg:#121110;--panel:#1b1917;--panel-2:#232019;--ink:#f2ede6;--ink-2:#c9c0b2;--ink-3:#94897a;--clay:#c8451b;--clay-2:#e05a24;--gold:#d9a441;--line:#35302a;--green:#7fb069}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
-  h1,h2,h3,.kicker{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
-  a{color:var(--gold)}
-  .flags{height:14px;background:repeating-conic-gradient(#0d0d0d 0% 25%, #e8e2d6 0% 50%) 0 0/28px 28px;opacity:.9}
-  header.site{padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto}
-  .brand{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:.95rem}
-  .brand span{color:var(--clay-2)}
-  nav a{color:var(--ink-2);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-  nav a:hover{color:var(--gold)}
-  .btn{display:inline-block;background:var(--clay);color:#fff;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-decoration:none;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer}
-  .btn:hover{background:var(--clay-2)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink-2)}
-  main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 3rem}
-  .kicker{color:var(--gold);font-size:1rem;font-weight:600;letter-spacing:.28em}
-  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;font-weight:700;margin:.5rem 0 .8rem}
-  .badges{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
-  .badge{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:4px}
-  .badge.unclass{background:var(--green);color:#12210f}
-  .badge.date{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
-  .lede{color:var(--ink-2);font-size:1.12rem;max-width:760px}
-  .scheme{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.95rem;color:var(--ink-2)}
-  .scheme b{color:var(--ink)}
-  .scheme .levels{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
-  .scheme .levels .on{color:var(--green)}
-  section{margin:2.6rem 0}
-  h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;border-bottom:3px solid var(--clay);padding-bottom:.4rem;margin-bottom:1.1rem}
-  h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
-  p{margin:.6rem 0}
-  ul,ol{margin:.5rem 0 .8rem;padding-left:1.4rem}
-  li{margin:.35rem 0}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0}
-  .card h3{margin-top:0}
-  .warn{border-left:4px solid var(--gold);background:var(--panel-2);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
-  .unverified{color:var(--gold);font-weight:600}
-  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
-  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
-  th{background:var(--panel-2);font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
-  .toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.3rem}
-  .toc a{display:block;padding:.2rem 0;text-decoration:none}
-  .checklist{list-style:none;padding-left:0}
-  .checklist li{padding-left:1.7rem;position:relative}
-  .checklist li::before{content:"☐";position:absolute;left:0;color:var(--gold)}
-  .hidden{display:none !important}
-  input,select,textarea{font:inherit;color:var(--ink);background:#0f0e0d;border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem;width:100%}
-  textarea{min-height:110px;resize:vertical}
-  label{display:block;font-size:.92rem;color:var(--ink-2);margin:.7rem 0 .25rem}
-  .row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
-  .grow{flex:1;min-width:180px}
-  .comment{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:.7rem 0;background:var(--panel)}
-  .comment .meta{font-size:.88rem;color:var(--ink-3);margin-bottom:.3rem}
-  .comment .meta b{color:var(--gold)}
-  .comment .del{background:none;border:0;color:var(--ink-3);cursor:pointer;font-size:.85rem;text-decoration:underline;padding:0;margin-left:.6rem}
-  .small{font-size:.92rem;color:var(--ink-3)}
-  footer{border-top:1px solid var(--line)}
-  footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
-section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}
-  .sec-toggle{float:none;margin-right:.5rem;vertical-align:baseline;background:var(--panel-2);border:1px solid var(--line);color:var(--gold);border-radius:6px;cursor:pointer;font-size:1rem;padding:.15rem .6rem;margin-left:.6rem}
-  section.collapsed .sec-body{display:none}</style>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Justin Mark — Farmington Empire Media</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4927186515339918" crossorigin="anonymous"></script>
-</head>
-<body>
-<div class="flags" aria-hidden="true"></div>
-<header class="site">
-  <div class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</div>
-  <nav>
-    <a href="/#track">The Track</a>
-    <a href="/#video">Video</a>
-    <a href="/#stations">Stations</a>
-    <a href="/#channels">Channels</a>
-    <a href="/#paper">The Paper</a>
-    <a href="/relay/" class="btn" style="margin-left:.8rem">Sign in to Stations</a>
-  </nav>
-</header><p style="max-width:1180px;margin:0 auto;padding:0 1.25rem"><a href="/relay/" style="font-weight:700">← All stations</a></p>
+<style>
+body{margin:0;background:#121110;color:#f2ede6;font-family:system-ui,sans-serif;line-height:1.6}
+main{max-width:900px;margin:0 auto;padding:1rem 1.25rem 3rem}
+a{color:#d9a441}
+#hamb{position:fixed;top:.6rem;right:.6rem;z-index:99;background:#c8451b;color:#fff;border:0;border-radius:6px;font-size:1.3rem;padding:.35rem .8rem;cursor:pointer}
+#hmenu{position:fixed;top:3.2rem;right:.6rem;z-index:99;background:#1b1917;border:1px solid #35302a;border-radius:8px;padding:.8rem 1rem;min-width:180px}
+#hmenu a{display:block;padding:.35rem 0;text-decoration:none;color:#f2ede6;font-weight:600}
+.hidden{display:none}
+#count{color:#c9c0b2;margin:.4rem 0 1rem;padding-right:3.5rem}
+.sec{background:#1b1917;border:1px solid #35302a;border-radius:8px;margin:.6rem 0;overflow:hidden}
+.sec-title{width:100%;text-align:left;background:none;border:0;color:#f2ede6;font:inherit;font-weight:700;padding:.9rem 1rem;cursor:pointer}
+.sec.open{border-color:#d9a441}
+.sec-body{display:none;padding:0 1rem 1rem;white-space:pre-wrap;color:#e8e2d6}
+.sec.open .sec-body{display:block}
+.sec-body video{width:100%;max-height:40vh;background:#000;border-radius:8px;margin:.4rem 0}
+.voice-status{color:#c9c0b2;font-size:.92rem}
+</style></head><body>
+<button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
+<nav id="hmenu" class="hidden">
+<a href="/relay/">← All stations</a>
+<a href="/">Home</a>
+<a href="/relay/">Relay</a>
+<a href="/channels/justin-mark/">Justin Mark</a>
+<a href="/channels/fir/">FIR</a>
+<a href="/channels/studio/">Studio</a>
+<a href="/upload/">Upload</a>
+<a href="/relay/">Calendar</a>
+<a href="/relay/">Tools</a>
+</nav>
 <main>
-    <div class="kicker">Justin Mark — Channel</div>
-    <h1>Justin Mark</h1><a href="/relay/" style="display:inline-block;padding:.5rem 1rem;background:#e67e22;color:#fff;border-radius:.5rem">▶ Tune in</a><details><summary>☰ Channel overview</summary><div><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="window.scrollTo(0,0)">Overview</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="document.querySelector('section')?.scrollIntoView()">Sections</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="document.querySelector('audio')?.play()">Voice</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Avatar: Paul set')">Avatar: Paul</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Avatar: Justin set')">Avatar: Justin</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Permissions: Unclassified')">Permissions</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="prompt('URL to add')">Add content</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="confirm('Remove section?')">Remove content</button></div></details>
-<div class="scheme"><b>Classification:</b> Unclassified (public — everyone, including Justin, sees it) · Confidential · Secret · Top Secret. Every station and channel follows these four categories.</div><img src="justin.jpg" alt="Justin Mark" style="width:180px;height:180px;border-radius:50%;object-fit:cover;display:block;margin:1rem 0">
-    <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 6, 2026</span></div>
-    <p class="lede">Justin's channel — talk, videos, AI music, and the wiffle ball build on the Bambu Lab H2S below.</p>
-    <div class="scheme"><b>How to read this channel:</b> <span class="levels"><span class="on">Unclassified</span> · Confidential · Secret · Top Secret</span><br/>This page is public. Justin's station lives behind the sign-in at <a href="/relay/">/relay/</a>.</div>
-
-
-    <section><h2>Avatar training — Justin Mark</h2><p>Trained from Justin's uploaded video. Voice clone live; talking head waits on the HeyGen subscription.</p><p><a class="btn" href="/upload/">Upload video</a></p></section>
-<section><h2>Power on and calibrate — start here</h2><ol><li>Safety key into slot above power socket on back. No key, no power.</li><li>Power cord into back, grounded outlet, flip switch on.</li><li>Touchscreen wizard: language, WiFi, calibration — bed leveling, vibration, flow. Heatbed rises slowly, normal.</li><li>After calibration remove foam under heatbed.</li><li>Re-run anytime: Settings → Calibration.</li></ol></section>
-<section><h2>Full setup — power, network, calibration, bind</h2><ol>
-<li>Assembly first, no power: heatbed screws out, toolhead unlocked, foam/film out, spool holder on, chamber clear, build plate on, foam under heatbed stays.</li>
-<li>Safety key above power socket, cord in back, grounded outlet, switch on.</li>
-<li>Touchscreen: language, region, WiFi network + password (2.4 GHz if 5 GHz fails).</li>
-<li>Calibration wizard runs: bed leveling, vibration, flow. Heatbed rises slowly, normal. Do not bump table.</li>
-<li>Foam out from under heatbed.</li>
-<li>Bind: Bambu Handy app scan QR on screen, or Bambu Studio add printer. Same WiFi as phone/computer.</li>
-<li>AMS 2 Pro: 6-pin bus cable + PTFE tube 600mm smooth curves. TPU external spool, not AMS.</li>
-<li>Load filament PTFE tube until extruder grabs. Re-run calibration: Settings → Calibration.</li></ol></section>
-<section><h2>Articles</h2><p><b>Justin Mark channel is live</b> — talk in my voice, videos, AI music, and the wiffle ball build below the videos.</p><p><b>Wiffle ball design moved below Videos</b> — models, settings, filament, H2S setup and calibration.</p></section>
-<section><h2>Talk to Justin</h2><p></p>
-<script>document.getElementById('justin-talk').onclick=function(){var a=document.getElementById('justin-audio');a.src='justin-intro-v2.mp3';a.play();};</script></section>
-      <section><h2>Justin describes the wiffle ball — the whole build</h2>
-<p></p>
-<p>I'm Justin Mark, and this is the whole wiffle ball build, start to finish.</p><p>The design. We're printing a real wiffle ball on the Bambu Lab H2S, in one piece, that you can throw and hit. Two models on MakerWorld. First, the Wiffle Ball Turbo Grip — angled turbo slots and a grip texture on the lower half, rated 4.8, prints in about 3.6 hours and uses about 61 grams of filament. Second, the Wiffle Ball 3-in-1 set — Voronoi, striped, and holed styles in one download, about 4.4 hours and about 60 grams. Pick one, open it in Bambu Studio, and the print profile loads with the H2S already selected.</p><p>The settings. Layer height 0.2 millimeters. Three walls. Fifteen percent infill. Supports from the build plate, tree style. That's the profile that ships with both models — don't freestyle it on the first print.</p><p>The filament — the one thing that matters. TPU 95A if the ball is going to be hit. TPU flexes when the bat connects. PLA is stiff and shatters — that's the designer's own warning, and people who printed it in PLA report it cracking within a few hits. PLA is fine only if the ball is for show. And feed the TPU from the external spool holder, not the AMS — soft filament jams in the AMS. The H2S is the single-nozzle printer in the H2 line, build volume 340 by 320 by 340 millimeters, so a full-size ball fits with room to spare.</p><p>Physical setup. Do not plug in the power until assembly is complete. The printer weighs 30 kilograms, 66 pounds — two people to lift it onto a stable surface. Unbox it, remove the straps and clip fasteners, take out the accessory box, foam, and moisture bag. Unlock the heatbed: with the Allen key, remove the four red-marked screws and the heatbed fixtures, lift the build plate, remove its protective foam, set the plate back. Leave the foam under the heatbed in place — it comes out after calibration. Unlock the toolhead: cut the zip ties near it — do not cut the belt — pull it toward the front door, remove all foam and protective film, close the top cover glass. Install the external spool holder on the printer's corner. Install the safety key from the rear panel into the slot above the power socket — the printer will not power on without it. Then the power cord, grounded outlet, flip the switch on.</p><p>First calibration. Follow the on-screen wizard: initial settings, bed leveling, vibration, flow. Order matters, and the heatbed rises slowly during this — that is normal. A ball printed on an uncalibrated machine comes out lopsided and won't fly right. After calibration, remove the foam pieces under the heatbed.</p><p>Load filament. PTFE tube from the spool holder coupler to the printer coupler, pushed in until it stops. Push the TPU into the tube until it enters the extruder and can't move forward. Bind the printer in the Bambu Handy app by scanning the QR code, or in Bambu Studio.</p><p>The print. Slice it with the settings above, send it to the H2S, and let it finish without opening the door — about 3.6 hours for the Turbo Grip. When it's done, pop it off the plate, clean the support marks, check the holes are clean, and throw it. If it cracks, your filament or settings are wrong, not the design.</p><p>That's the whole build. Models, settings, TPU, setup, calibration, print. I'm Justin Mark — now go make one.</p></section>
-<h2>Wiffle ball design</h2><h3>The models</h3>
-      <div class="card">
-        <h3>Wiffle Ball Turbo Grip</h3>
-        <p>Angled turbo slots and a grip texture on the lower half. Rated 4.8 on MakerWorld. Prints in about <b>3.6 hours</b>, about <b>61 g</b> of filament.</p>
-        <p><a href="https://makerworld.com/en/models/487847-wiffle-ball-turbo-grip" target="_blank" rel="noopener">Open on MakerWorld</a></p>
-      </div>
-      <div class="card">
-        <h3>Wiffle Ball — 3-in-1 set</h3>
-        <p>Three styles in one: Voronoi, striped, and holed. Prints in about <b>4.4 hours</b>, about <b>60 g</b> of filament.</p>
-        <p><a href="https://makerworld.com/en/models/532170-wiffle-ball-airless-baseball" target="_blank" rel="noopener">Open on MakerWorld</a></p>
-      </div>
-    </section>
-
-    <section>
-      <h2>The settings</h2>
-      <p>Both models ship with a print profile for the H2S. Open the model, tap <b>Open in Bambu Studio</b>, and the profile loads with the H2S already selected.</p>
-      <table>
-        <tr><th>Setting</th><th>Value</th></tr>
-        <tr><td>Layer height</td><td>0.2 mm</td></tr>
-        <tr><td>Walls</td><td>3</td></tr>
-        <tr><td>Infill</td><td>15%</td></tr>
-        <tr><td>Supports</td><td>From the build plate (tree)</td></tr>
-        <tr><td>Print time</td><td>~3.6 hours (Turbo Grip)</td></tr>
-      </table>
-    </section>
-
-    <section>
-      <h2>Filament — the one thing that matters</h2>
-      <div class="warn"><b>Use TPU 95A if the ball is going to be hit.</b> PLA shatters — the designer's own warning, and people who printed it in PLA report it cracking within a few hits. PLA is fine only if the ball is for show.</div>
-      <p>Feed TPU from the <b>external spool holder</b>, not the AMS — soft filament jams in the AMS.</p>
-      <p>Printer note: the H2S is the <b>single-nozzle</b> printer in the H2 line (the H2D is the dual-nozzle one). Build volume is 340 × 320 × 340 mm, so a full-size ball fits with room to spare.</p>
-    </section>
-
-    <section>
-      <h2>Physical setup — power cord and first run</h2>
-      <p>From Bambu's official H2S unboxing guide. Full guide with video: <a href="https://wiki.bambulab.com/en/h2s/manual/unboxing-h2s" target="_blank" rel="noopener">Bambu Lab Wiki — H2S Unboxing</a>.</p>
-      <div class="warn"><b>Do not plug in the power until the assembly is complete.</b> The printer weighs 30 kg (66 lbs) — two people to lift it onto a stable surface.</div>
-      <ol>
-        <li><b>Unbox.</b> Remove the outer box straps and the 4 clip fasteners on the bottom, lift the outer box off. Take out the accessory box, tear off the tapes, remove the foam pieces and air cushion, and peel off the moisture-proof bag.</li>
-        <li><b>Unlock the heatbed.</b> With the H2.0 Allen key, remove the 4 red-marked screws and take out the heatbed fixtures. Lift the build plate, remove its protective foam, and set the plate back. <b>Leave the foam under the heatbed in place</b> — it comes out after calibration.</li>
-        <li><b>Unlock the toolhead.</b> Cut the zip ties near the toolhead — <b>do not cut the belt</b>. Pull the toolhead toward the front door and remove all foam and protective film inside the chamber. Close the top cover glass.</li>
-        <li><b>Install the external spool holder.</b> Slide it down onto the connector on the printer's corner.</li>
-        <li><b>Install the safety key.</b> Take it off the rear panel and insert it into the slot <b>above the power socket</b>. The printer will not power on without it.</li>
-        <li><b>Power cord.</b> Plug the cord into the power socket on the <b>back</b> of the printer, then flip the power switch on. US power is 100–120 V, grounded outlet — the printer draws up to about 1,170 W at 110 V.</li>
-        <li><b>First calibration.</b> Follow the on-screen prompts for initial settings and the first calibration (bed leveling, vibration, flow). The heatbed rises slowly during this — that is normal.</li>
-        <li><b>After calibration,</b> remove the foam pieces under the heatbed.</li>
-        <li><b>Load filament.</b> Connect one end of the PTFE tube to the spool holder's coupler and the other to the printer's coupler, pushing in until it stops. Push the filament into the tube until it enters the extruder and cannot move forward.</li>
-        <li><b>Bind the printer</b> in the Bambu Handy app (scan the QR code on the screen) or in Bambu Studio, then print.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>First calibration</h2>
-      <p>Calibration runs from the touchscreen wizard the first time the printer powers on. Order matters:</p>
-      <ol>
-        <li><b>Chamber clear first</b> — pull out any plastic or foam still inside.</li>
-        <li><b>Build plate on</b>, and leave the foam under the heatbed in place — it comes out after calibration.</li>
-        <li><b>Safety key</b> into the slot above the power socket on the back. No key, no power.</li>
-        <li><b>Plug in, flip the power switch.</b> The screen walks through language and WiFi, then starts calibration on its own — bed leveling, vibration, flow.</li>
-        <li><b>Let it run.</b> It takes a while and the heatbed rises slowly — that is normal. Do not bump the table while it is going.</li>
-        <li><b>When it finishes,</b> pull the foam pieces out from under the heatbed.</li>
-        <li>Then bind the printer in Bambu Handy with the QR code on screen, load filament, and print.</li>
-      </ol>
-      <p>Already powered on once and skipped the wizard? Re-run it anytime: <b>Settings → Calibration</b> on the touchscreen.</p>
-    </section>
-
-    <section>
-      <h2>AMS 2 Pro hookup (AMS Combo)</h2>
-      <p>The AMS 2 Pro sits on top of the printer. Two connections on the back:</p>
-      <ol>
-        <li><b>6-pin Bambu Bus cable</b> — plug one end into the AMS, the other into the Bambu Bus port on the back of the printer. It fits either way round.</li>
-        <li><b>PTFE tube</b> — from the AMS filament outlet to the printer's filament inlet. Use a tube at least 600 mm (about 24 in) long, routed in smooth curves with no sharp bends.</li>
-        <li><b>Load filament.</b> Open the AMS lid, put a spool in a slot, and push the filament in until the AMS grabs it and feeds it. Close the lid.</li>
-      </ol>
-      <p>For TPU 95A, skip the AMS — load it on the external spool holder instead (soft filament jams in the AMS). That is how the wiffle ball prints.</p>
-    </section>
-
-    <section>
-      <h2>Steps</h2>
-      <ol>
-        <li>Open the model on MakerWorld and tap <b>Open in Bambu Studio</b>.</li>
-        <li>Confirm the printer is the <b>H2S</b>.</li>
-        <li>Load <b>TPU 95A</b> on the external spool holder.</li>
-        <li>Slice, then print. About 3.6 hours.</li>
-        <li>Pull the supports off carefully and play.</li>
-      </ol>
-      <p style="margin-top:1rem"><a class="btn" href="/relay/">Sign in to Stations</a></p>
-    </section>
-
-    <section>
-      <h2>Video</h2>
-      <p>Bambu's official H2S unboxing and setup walkthrough:</p>
-      <iframe title="Bambu Lab H2S Unboxing Guide" src="https://www.youtube.com/embed/FFbXfV4GrKU" width="100%" height="480" style="border:0;border-radius:8px" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
-      <p>Send a video from the build and it goes up here on the channel.</p>
-    </section>
-<section>
-      <h2>Photos from the setup</h2>
-      <p><img src="photos/01-front.jpg" alt="H2S front panel" style="max-width:100%;border-radius:8px" /></p>
-      <p><img src="photos/02-ams-top.jpg" alt="AMS 2 Pro on top of the printer" style="max-width:100%;border-radius:8px" /></p>
-      <p><img src="photos/03-cables-tube.jpg" alt="PTFE tube and cables on top" style="max-width:100%;border-radius:8px" /></p>
-      <p><img src="photos/04-ams-front.jpg" alt="AMS 2 Pro from the front" style="max-width:100%;border-radius:8px" /></p>
-      <p><img src="photos/05-chamber.jpg" alt="Inside the print chamber" style="max-width:100%;border-radius:8px" /></p>
-    </section>
-
-<section><h2>Studio — make music &amp; video</h2><p>Music box and MTV video creation moved to the Studio channel. Make it there, publish it to Justin Mark or any station.</p><p><a class="btn" href="/channels/studio/">Open Studio</a></p></section>
-<section><h2>Published station</h2><p>Songs and 8-second video commercials published here play for anyone who tunes in.</p><div id="published-list"></div></section>    <section>
-      <h2>Build log</h2>
-      <p>A running timeline of this channel — newest first.</p>
-      <table>
-        <tr><th>Date</th><th>Update</th></tr>
-        <tr><td>Dec 9, 2026</td><td>Music box added — Justin makes AI music: prompt box on this channel, Google Lyria through the relay, full song or 30-second clip, plays here with MP3 download. Goes live once the Gemini API key is set on the relay.</td></tr>
-        <tr><td>Dec 8, 2026</td><td>First calibration steps published — chamber clear, foam stays in until after, safety key, touchscreen wizard runs bed leveling / vibration / flow, foam out when done. Re-run anytime under Settings → Calibration.</td></tr>
-        <tr><td>Dec 6, 2026</td><td>Video and photos posted — Bambu's official H2S unboxing video embedded, plus the setup photos from tonight.</td></tr>
-        <tr><td>Dec 6, 2026</td><td>AMS question answered — the AMS 2 Pro just sits on top and lifts straight off (unplug the 6-pin cable and PTFE tube first). The spool holder slides onto the corner connector; the build plate slides forward off the bed.</td></tr>
-        <tr><td>Dec 6, 2026</td><td>AMS 2 Pro hookup added — 6-pin Bambu Bus cable and PTFE tube routing, plus the TPU note (external spool holder, not the AMS).</td></tr>
-        <tr><td>Dec 6, 2026</td><td>Physical setup published — power cord on the back, safety key above the socket, heatbed screws out, first calibration, foam out after.</td></tr>
-        <tr><td>Dec 6, 2026</td><td>H2S AMS Combo unboxed and set up on the table; AMS 2 Pro mounted on top. Wiffle ball picked: Turbo Grip in TPU 95A, plus the 3-in-1 set.</td></tr>
-      </table>
-    </section>
-<section><h2>Videos</h2><div id="videos"><p>Loading videos…</p></div>
-<p><a class="btn" href="/upload/">Upload a video</a></p>
-<script>fetch('/relay/video/list').then(r=>r.json()).then(d=>{const el=document.getElementById('videos');if(!d.videos.length){el.innerHTML='<p>No videos yet.</p>';return;}el.innerHTML=d.videos.map(v=>'<div style="margin:1rem 0"><video controls style="width:100%" src="/relay/video/'+v.id+'"></video><p>'+v.name.replace(/[<>&]/g,'')+'</p></div>').join('');}).catch(()=>{document.getElementById('videos').innerHTML='<p>Videos unavailable.</p>';});</script></section>
-    <section>
-  <section><h2>Ad revenue — justin-mark</h2>
-<p>Tracked separately for this channel. AdSense publisher account verified Dec 9, 2026; review pending. Revenue posts here monthly once ads run: impressions, clicks, earnings, sponsor spots.</p>
-<table><tr><th>Month</th><th>Impressions</th><th>Clicks</th><th>AdSense</th><th>Sponsors</th><th>Total</th></tr>
-<tr><td>Dec 2026</td><td>—</td><td>—</td><td>$0</td><td>$0</td><td>$0</td></tr></table>
-</section>
-<section><h2>Conversation recall — justin-mark</h2>
-<p>Every conversation on this channel is recorded in its station timeline: speaker, text, time, and hash in the audit chain. Recall replays it in order, in the speaker's cloned voice where one exists, and search finds any word ever said.</p>
-<p><a class="btn" href="/relay/">Open stations — replay and search</a></p>
-</section>
+<p id="count">Justin Mark — loading sections… · build 20261213-list-only</p>
+<div id="sections"></div>
 </main>
-
-<footer>
-  <div class="in">
-    <span class="brand">FARMINGTON <span>EMPIRE</span> MEDIA</span>
-    <span>Channel: Justin Mark · Unclassified</span>
-  </div>
-</footer>
 <script>
-(function () {
-  var CHANNEL = 'justin-mark';
-  var NAMES = { justin: 'Justin Mark', guest: 'Guest' };
-  var KEY = 'empire-identity';
-  var me = null;
-  try { me = localStorage.getItem(KEY); } catch (e) {}
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function showSignedIn() {
-    $('signin').classList.add('hidden');
-    $('signedin').classList.remove('hidden');
-    $('content').classList.remove('hidden');
-    $('who').textContent = 'Signed in as ' + (NAMES[me] || me);
-    loadComments();
-  }
-  function showGate() {
-    $('signin').classList.remove('hidden');
-    $('signedin').classList.add('hidden');
-    $('content').classList.add('hidden');
-  }
-  $('attach').onclick = function () {
-    me = $('identity').value;
-    try { localStorage.setItem(KEY, me); } catch (e) {}
-    showSignedIn();
-  };
-  $('switch').onclick = function () {
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    me = null;
-    showGate();
-  };
-  async function loadComments() {
-    var box = $('comment-list');
-    try {
-      var r = await fetch('/relay/comments?channel=' + encodeURIComponent(CHANNEL));
-      var j = await r.json();
-      var list = j.comments || [];
-      if (!list.length) { box.innerHTML = '<p class="small">No comments yet — be the first to add one.</p>'; return; }
-      box.innerHTML = list.map(function (c) {
-        var canDel = (me === c.person || me === 'paul');
-        var del = canDel ? '<button class="del" data-id="' + esc(c.id) + '">Remove</button>' : '';
-        return '<div class="comment"><div class="meta"><b>' + esc(c.name) + '</b> · ' + esc(c.person) + ' · ' + new Date(c.ts).toLocaleString() + del + '</div><div>' + esc(c.text) + '</div></div>';
-      }).join('');
-      box.querySelectorAll('.del').forEach(function (b) {
-        b.onclick = async function () {
-          if (!confirm('Remove this comment?')) return;
-          var rr = await fetch('/relay/comments?channel=' + encodeURIComponent(CHANNEL) + '&id=' + encodeURIComponent(b.dataset.id) + '&person=' + encodeURIComponent(me), { method: 'DELETE' });
-          if (rr.ok) loadComments(); else alert('Could not remove that comment.');
-        };
-      });
-    } catch (e) { box.innerHTML = '<p class="small">Comments could not be loaded. Try reloading the page.</p>'; }
-  }
-  $('cpost').onclick = async function () {
-    var name = $('cname').value.trim();
-    var text = $('ctext').value.trim();
-    var st = $('cstatus');
-    if (!name || !text) { st.textContent = 'Name and comment are both required.'; return; }
-    st.textContent = 'Posting…';
-    try {
-      var r = await fetch('/relay/comments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ channel: CHANNEL, person: me, name: name, text: text }) });
-      if (!r.ok) { st.textContent = 'Could not post — please try again.'; return; }
-      $('ctext').value = '';
-      st.textContent = 'Posted.';
-      loadComments();
-    } catch (e) { st.textContent = 'Could not post — please try again.'; }
-  };
-  if (me && NAMES[me]) showSignedIn(); else showGate();
-})();
-</script>
-<script>
-document.querySelectorAll('section').forEach(sec=>{
- const wrap=document.createElement('div');wrap.style.cssText='float:right;position:relative';
- const b=document.createElement('button');b.textContent='☰';
- const menu=document.createElement('div');menu.style.cssText='display:none;position:absolute;right:0;top:1.6rem;background:#232019;border:1px solid #555;padding:.4rem;z-index:99;min-width:150px';
- menu.innerHTML=['Edit section','Add URL','Remove','Rename','Avatar: Paul','Avatar: Justin','Unclassified','Confidential','Secret','Top Secret'].map(x=>'<button style="display:block;width:100%;text-align:left;margin:.15rem 0">'+x+'</button>').join('');
- const sharedAudio=new Audio();const speak=()=>{sharedAudio.play().catch(()=>{});fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:sec.innerText.slice(0,900)})}).then(r=>r.json()).then(d=>{sharedAudio.src='data:audio/mpeg;base64,'+d.audio;sharedAudio.play().catch(e=>alert('Audio blocked: '+e.message));});};
- b.onclick=e=>{e.stopPropagation();const open=menu.style.display==='none';menu.style.display=open?'block':'none';};
- menu.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();menu.style.display='none';if(x.textContent==='Voice')speak();else if(x.textContent==='Edit section'){const n=prompt('Edit section text',sec.innerText.slice(0,500));if(n)sec.querySelector('p,ol,ul').textContent=n;}else if(x.textContent==='Remove')sec.style.display='none';else if(x.textContent==='Rename'){const n=prompt('Rename');if(n)sec.querySelector('h2,h3').textContent=n;}else if(['Unclassified','Confidential','Secret','Top Secret'].includes(x.textContent)){sec.dataset.perm=x.textContent;let t=sec.querySelector('.perm-label');if(!t){t=document.createElement('span');t.className='perm-label';sec.prepend(t);}t.textContent='Permission: '+x.textContent;}else alert(x.textContent+' set');});
- const perm=document.createElement('select');['Unclassified','Confidential','Secret','Top Secret'].forEach(x=>{const o=document.createElement('option');o.textContent=x;perm.appendChild(o);});perm.onchange=()=>{sec.dataset.perm=perm.value;};const va=document.createElement('button');va.textContent='▶';va.onclick=e=>{e.stopPropagation();speak();};wrap.append(b,menu);sec.prepend(wrap);const first=sec.querySelector('p,ol,ul');if(first){va.style.cssText='margin-right:.4rem;position:relative;z-index:5;pointer-events:auto';first.prepend(va);}
-});
-</script><script>
-(function(){
-  var sections=[].slice.call(document.querySelectorAll('main section')).filter(function(sec){return sec.querySelector(':scope > h2');});
-  if(!sections.length)return;
-  var audio=new Audio(), current=null;
-  function stopVoice(){try{audio.pause();audio.currentTime=0;}catch(e){} try{speechSynthesis.cancel();}catch(e){}}
-  function read(sec){
-    stopVoice();
-    var st=sec.querySelector('.sec-voice'); if(st)st.textContent='\u25b6 Reading\u2026';
-    var body=sec.querySelector('.sec-body');
-    var text=((sec.querySelector(':scope > h2').textContent||'')+'. '+((body&&body.innerText)||'')).replace(/\s+/g,' ').trim().slice(0,900);
-    fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:text})})
-      .then(function(r){if(!r.ok)throw new Error('voice '+r.status);return r.json();})
-      .then(function(d){audio.src='data:audio/mpeg;base64,'+d.audio;return audio.play();})
-      .then(function(){if(st&&st.isConnected)st.textContent='\u25b6 Reading\u2026 tap \u25be to stop';})
-      .catch(function(e){if(st&&st.isConnected)st.textContent='Voice did not start ('+(e.message||'error')+') \u2014 section is open to read.';});
-  }
-  var bar=document.createElement('div');bar.className='item-search';
-  bar.innerHTML='<input type="text" placeholder="Search items in this channel\u2026" style="width:100%;padding:.6rem .8rem;border-radius:6px;border:1px solid var(--line);background:var(--panel-2,#232019);color:inherit" /><div class="small item-none" style="display:none;margin:.6rem 0">No items match that search.</div>';
-  sections[0].parentNode.insertBefore(bar,sections[0]);
-  var input=bar.querySelector('input'), none=bar.querySelector('.item-none');
-  input.addEventListener('input',function(){
-    var q=input.value.trim().toLowerCase(), shown=0;
-    sections.forEach(function(sec){var hit=!q||sec.innerText.toLowerCase().indexOf(q)>=0;sec.style.display=hit?'':'none';if(hit)shown++;});
-    none.style.display=(q&&!shown)?'block':'none';
+const station='justin-mark-6', owner='justin', title='Justin Mark';
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const audio=new Audio(); let openEl=null, introVideoId=null;
+fetch('/relay/intro').then(r=>r.json()).then(d=>{const i=(d.intros||{})[station]; if(i&&i.videoId)introVideoId=i.videoId;}).catch(()=>{});
+function stopAll(){try{audio.pause();audio.currentTime=0;}catch(e){} document.querySelectorAll('.sec-body video').forEach(v=>{try{v.pause();}catch(e){}});}
+function speak(text,speaker,status){
+  status.textContent='▶ Reading… tap title again to stop';
+  fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:speaker,text:text.replace(/\[video:[^\]]+\]/g,' ').slice(0,900)})})
+   .then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.json();})
+   .then(d=>{audio.src='data:audio/mpeg;base64,'+d.audio;return audio.play();})
+   .catch(e=>{status.textContent='Voice did not start — section is open to read.';});
+}
+function render(blocks){
+  const box=document.getElementById('sections');
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261213-list-only';
+  if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
+  box.innerHTML='';
+  blocks.forEach((b,i)=>{
+    const lines=String(b.text||'').trim().split('\n').filter(x=>x.trim());
+    const head=(lines[0]||'Section').slice(0,120);
+    const div=document.createElement('div'); div.className='sec';
+    const btn=document.createElement('button'); btn.type='button'; btn.className='sec-title';
+    btn.textContent=(i+1)+'. '+head;
+    const body=document.createElement('div'); body.className='sec-body';
+    const status=document.createElement('div'); status.className='voice-status';
+    const text=document.createElement('div'); text.textContent=String(b.text||'').replace(/\[video:[^\]]+\]/g,'').trim();
+    body.appendChild(status); body.appendChild(text);
+    btn.onclick=()=>{
+      const opening=openEl!==div;
+      document.querySelectorAll('.sec.open').forEach(x=>x.classList.remove('open'));
+      stopAll();
+      if(!opening){openEl=null;return;}
+      openEl=div; div.classList.add('open');
+      const speaker=(b.speaker==='justin'||b.speaker==='paul')?b.speaker:owner;
+      const vm=String(b.text||'').match(/\[video:([^\]]+)\]/);
+      const vid=vm?vm[1]:introVideoId;
+      if(vid&&!body.querySelector('video')){
+        const v=document.createElement('video'); v.controls=true; v.playsInline=true;
+        v.src='/relay/video/'+vid; body.insertBefore(v,text);
+        v.onended=()=>speak(b.text,speaker,status);
+        status.textContent='▶ Playing intro… section read after it';
+        v.play().catch(()=>{status.textContent='Tap video to play — section read after it';});
+      }else{
+        speak(b.text,speaker,status);
+      }
+    };
+    div.appendChild(btn); div.appendChild(body); box.appendChild(div);
   });
-  sections.forEach(function(sec){
-    var h=sec.querySelector(':scope > h2');
-    var body=document.createElement('div');body.className='sec-body';
-    while(h.nextSibling)body.appendChild(h.nextSibling);
-    var st=document.createElement('div');st.className='sec-voice small';body.appendChild(st);
-    sec.appendChild(body); sec.classList.add('collapsed');
-    var b=document.createElement('button');b.className='sec-toggle';b.type='button';b.textContent='\u25b8';
-    b.setAttribute('aria-label','Expand or collapse item');
-    h.insertBefore(b,h.firstChild); h.style.cursor='pointer';
-    function toggle(){
-      var opening=sec.classList.contains('collapsed');
-      sections.forEach(function(x){x.classList.add('collapsed');var t=x.querySelector(':scope > h2 .sec-toggle');if(t)t.textContent='\u25b8';});
-      if(!opening){current=null;stopVoice();return;}
-      sec.classList.remove('collapsed');b.textContent='\u25be';current=sec;read(sec);
-    }
-    b.onclick=function(e){e.stopPropagation();toggle();};
-    h.onclick=function(e){if(e.target.closest('a,button')&&e.target!==b)return;toggle();};
-  });
-})();
-</script>
-</body>
-</html>
-
-</html>
+}
+let done=false;
+function connect(){
+  const ws=new WebSocket('wss://'+location.host+'/relay');
+  ws.onopen=()=>{ws.send(JSON.stringify({type:'hello',person:'paul'}));ws.send(JSON.stringify({type:'sync-request',station,afterSeq:0}));};
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type!=='sync-blocks'||m.station!==station)return;
+    done=true;
+    render((m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq));
+    ws.close();};
+  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261213-list-only';};
+}
+connect(); setTimeout(()=>{if(!done)connect();},2500);
+</script></body></html>
