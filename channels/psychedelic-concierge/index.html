@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychedelic Concierge — Farmington Empire Media</title><style>
+body{margin:0;background:#121110;color:#f2ede6;font-family:system-ui,sans-serif;line-height:1.6}
+main{max-width:900px;margin:0 auto;padding:1.5rem 1.25rem 3rem}a{color:#d9a441}
+.btn{display:inline-block;background:#c8451b;color:#fff;padding:.6rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:700}
+.sec{background:#1b1917;border:1px solid #35302a;border-radius:8px;padding:1rem;margin:.7rem 0;white-space:pre-wrap}
+h1{text-transform:uppercase;letter-spacing:.04em}.sub{color:#c9c0b2}</style></head><body><main>
+<p><a class="btn" href="/relay/">← All stations</a></p>
+<h1>Psychedelic Concierge</h1><p class="sub">Psychedelic Concierge channel.</p>
+<h2>Sections</h2><div id="sections"><p class="sub">Loading sections…</p></div>
+<p><a href="/relay/">← All stations — discussion in relay</a></p>
+<script>
+const station='psychedelic-concierge';
+const ws=new WebSocket('wss://'+location.host+'/relay');
+ws.onopen=()=>{ws.send(JSON.stringify({type:'hello',person:'paul'}));ws.send(JSON.stringify({type:'sync-request',station,afterSeq:0}));};
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type!=='sync-blocks'||m.station!==station)return;
+const blocks=(m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq);
+document.getElementById('sections').innerHTML=blocks.length?blocks.map((b,i)=>'<div class="sec"><strong>'+(i+1)+'.</strong> '+b.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>').join(''):'<p class="sub">No sections yet.</p>';
+ws.close();};
+ws.onerror=()=>{document.getElementById('sections').innerHTML='<p class="sub">Sections load in the relay — <a href="/relay/">open stations</a>.</p>';};
+</script></main></body></html>
