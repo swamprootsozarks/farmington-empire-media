@@ -247,12 +247,28 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
 <tr><td>Already spec'd visor</td><td>Waveshare AMOLED-1.43 $31.64 + ESP32-C5-DevKitC-1 $15–19.20 + Waveshare 2.9in e-paper $21.95 + 915 whip $12.97 + lens/strap/hardware $15–25</td><td>$95–115</td></tr></table>
 <p><b>Total buy beyond owned T-Beam/T-Deck: about $170–215</b> before shipping/tax (hybrid add-on ~$75–100 + visor $95–115). Nothing purchased.</p>
 </section>
+<section><h2>Whole build — camera + jaw bone conduction (Dec 15, Paul station)</h2>
+<p><b>Complete visor:</b> T-Beam + 915 whip right temple, ESP32-C5 left temple 2.4+5 GHz detection, AMOLED flip-down one eye, e-paper avatar outward, Pi Zero 2W + Vosk offline rear pod, 4x18650, front camera, jaw/temple bone-conduction sound (ears open), T-Deck in hand talks LoRa/BLE. Talk into visor mic, bitmap over LoRa, no phone.</p>
+<h3>Added parts</h3><table><tr><th>Part</th><th>Exact</th><th>Price est.</th><th>Mount/wire</th></tr>
+<tr><td>Camera</td><td>Raspberry Pi Camera Module 3 Wide, 12MP autofocus, CSI ribbon to Pi Zero 2W (Zero CSI cable)</td><td>$35 camera + $5 cable</td><td>Center brow mount, slight down tilt, privacy LED + hardware switch; Pi records/detects, snapshots to T-Deck/LoRa thumbnail</td></tr>
+<tr><td>Bone conduction</td><td>Pair 8 ohm bone-conduction transducers (temple/jaw pads) + MAX98357A I2S amp breakout</td><td>$18-28 pair + $6 amp</td><td>Pads on temple arms ahead of ears, spring pressure; Pi I2S BCLK GPIO18, LRCLK GPIO19, DIN GPIO21; alerts/avatar voice, ears stay open</td></tr>
+<tr><td>Mic/PTT</td><td>INMP441 I2S mic + 16mm momentary PTT</td><td>$4.95 + $3</td><td>Mic cheek boom; Pi I2S in (shared clocks where possible), PTT GPIO17 pull-up</td></tr></table>
+<p><b>New total beyond owned T-Beam/T-Deck: about $240-290</b> (prior $170-215 + camera/bone ~$70). Nothing purchased. Power: camera/bone intermittent, ~1-1.5 days active, ~2 idle. Weight ~500-600g, top strap required.</p>
+<h3>Wiring summary</h3><ul>
+<li>Pi rear: CSI camera, I2S mic in, I2S amp out bone pads, UART TX/RX to T-Beam, SPI e-paper, 5.1V/3A rail, safe shutdown.</li>
+<li>T-Beam: 915 SMA whip (never TX without), GPS, LoRa to T-Deck/mesh, BLE/UART AMOLED + C5 hits.</li>
+<li>C5: 2.4+5 scan only, hits BLE/UART T-Beam. AMOLED own ESP32-S3 QSPI, alerts/avatar BLE/UART.</li>
+<li>Common ground, separate 3.3V ESP rails, fuse/BMS 1S4P, no Walmart cells.</li></ul>
+<h3>Firmware flow</h3><ol><li>Boot: T-Beam/C5 detection + LoRa always on; Pi Vosk service idle.</li><li>PTT hold record, release Vosk text, bitmap encode, UART T-Beam, LoRa chunk ACK.</li><li>Reply: AMOLED text/avatar, e-paper outward status, bone-conduction voice.</li><li>Camera button: snapshot/video Pi SD, thumbnail bitmap/LoRa on request, LED on recording.</li></ol>
+<h3>Print — Bambu H2S load these</h3>
+<p>PETG/ASA (not PLA truck heat), 0.2mm layer, 4 walls, 25% gyroid, supports only hinge/bezel overhangs, brim pods. Print brow+bezel first fit, then pods. Files: <a href="/channels/visor/files/visor-parametric.scad">SCAD parametric</a> · <a href="/channels/visor/files/visor-brow.stl">brow</a> · <a href="/channels/visor/files/visor-amoled-bezel.stl">bezel</a> · <a href="/channels/visor/files/visor-hinge-arm.stl">hinge</a> · <a href="/channels/visor/files/visor-tbeam-pod.stl">T-Beam pod</a> · <a href="/channels/visor/files/visor-c5-pod.stl">C5 pod</a> · <a href="/channels/visor/files/visor-epaper-frame.stl">e-paper</a> · <a href="/channels/visor/files/visor-rear-pod.stl">rear pod v1 re-render SCAD v2</a> · <a href="/channels/visor/files/visor-strap-slider.stl">strap slider x2</a> · <a href="/channels/visor/files/visor-camera-mount.stl">camera mount</a> · <a href="/channels/visor/files/visor-bone-pad.stl">bone pad x2</a>. Adjustable strap 520-640mm.</p>
+</section>
 <section>
     <h2>Build log</h2>
     <p>A running timeline of this channel — newest first.</p>
     <table>
       <tr><th>Date</th><th>Update</th></tr>
-      <tr><td>Dec 15, 2026</td><td>Hybrid picked: Pi Zero 2W + Vosk offline in rear pod, 4×18650, ~2 days idle. Nothing purchased.</td></tr>
+      <tr><td>Dec 15, 2026</td><td>Whole build published Paul station: camera + bone conduction added, total $240-290, STL/SCAD downloads.</td></tr><tr><td>Dec 15, 2026</td><td>Hybrid picked: Pi Zero 2W + Vosk offline in rear pod, 4×18650, ~2 days idle. Nothing purchased.</td></tr>
       <tr><td>Dec 15, 2026</td><td>T-Beam-in-visor build: AMOLED flip-down monocle with lens, ESP32-C5 5 GHz pod, e-paper outward, adjustable strap, parametric SCAD + STLs. Nothing purchased.</td></tr>
       <tr><td>Dec 9, 2026</td><td>Eye-tracked laser pointer added — IR pupil tracking (Pi Version B), MG90S pan/tilt servo gimbal, Class 2 laser under 1 mW, fires only on bitmap command, flip-up interlock.</td></tr>
       <tr><td>Dec 8, 2026</td><td>Version B added at Paul's request — Pi Zero 2 W passthrough: 720p30 see-through video, overlays composited, ~$110–160, +60–80 g vs the ESP32 version.</td></tr>

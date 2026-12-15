@@ -8,7 +8,7 @@ strap_w=25; slot_w=27; slot_t=4;
 amoled_d=46; bezel_od=54; bezel_id=47; bezel_depth=10;
 eye_relief=58;          // lens/display ~58mm from eye, glance-down monocle
 hinge_pin=3.2;          // M3 screw/pin
-part="all";             // brow|bezel|hinge_arm|tbeam_pod|c5_pod|epaper_frame|rear_pod|slider
+part="all";             // brow|bezel|hinge_arm|tbeam_pod|c5_pod|epaper_frame|rear_pod|slider|camera_mount|bone_pad
 
 module box_at(x,y,z,sx,sy,sz){translate([x,y,z])cube([sx,sy,sz],center=true);}
 module slot_cut(x,y,z){box_at(x,y,z,slot_w,slot_t,10);} // through strap tab (rotate part as needed)
@@ -94,11 +94,26 @@ module slider(){ // adjustable strap slider/buckle, 25mm webbing, head 520-640
     cube([8,26,8],center=true);
   }
 }
+
+module camera_mount(){ // Pi Camera Module 3 Wide 25x24 board, center brow, down tilt, LED hole
+  difference(){cube([34,10,34],center=true);
+    translate([0,2,0])cube([26,8,26],center=true);
+    translate([0,5,0])rotate([90,0,0])cylinder(h=6,d=14,center=true);
+    translate([12,5,12])rotate([90,0,0])cylinder(h=6,d=3,center=true);
+    translate([0,-5,-18])cube([16,4,8],center=true);} // CSI cable exit
+}
+module bone_pad(){ // bone transducer cup D30, temple arm spring mount, print 2 mirror
+  difference(){cylinder(h=10,d=36,center=true);
+    translate([0,0,2])cylinder(h=8,d=30,center=true);
+    translate([0,0,-5])cube([27,4,4],center=true);} // strap slot
+  translate([24,0,0])cube([18,8,6],center=true); // arm tab
+}
 if(part=="brow")brow(); else if(part=="bezel")bezel();
 else if(part=="hinge_arm")hinge_arm(); else if(part=="tbeam_pod")tbeam_pod();
 else if(part=="c5_pod")c5_pod(); else if(part=="epaper_frame")epaper_frame();
 else if(part=="rear_pod")rear_pod(); else if(part=="slider")slider();
+else if(part=="camera_mount")camera_mount(); else if(part=="bone_pad")bone_pad();
 else { brow(); translate([0,150,0])bezel(); translate([-80,150,0])hinge_arm();
   translate([0,-90,0])tbeam_pod(); translate([0,-150,0])c5_pod();
   translate([130,40,0])epaper_frame(); translate([130,-60,0])rear_pod();
-  translate([-130,-60,0])slider(); }
+  translate([-130,-60,0])slider(); translate([130,110,0])camera_mount(); translate([-130,110,0])bone_pad(); }
