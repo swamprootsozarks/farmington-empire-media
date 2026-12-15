@@ -41,12 +41,12 @@ a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
 body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,body.sections-only #showsec{display:none}
 </style></head><body>
 <button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
-<nav id="hmenu" class="hidden"><a href="/relay/?v=20261215-enter-autoplay">← All stations</a><a href="/">Home</a><a href="/channels/fir/">FIR</a><a href="/channels/studio/">Studio</a><a href="/upload/">Upload</a></nav>
+<nav id="hmenu" class="hidden"><a href="/relay/?v=20261215-unmuted-tunein">← All stations</a><a href="/">Home</a><a href="/channels/fir/">FIR</a><a href="/channels/studio/">Studio</a><a href="/upload/">Upload</a></nav>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-enter-autoplay · avatar autoplays, tap video for sound</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-unmuted-tunein · avatar autoplays with sound</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" autoplay muted src="/channels/justin-mark/justin-avatar.mp4?v=20261215-enter-autoplay" poster="/channels/justin-mark/justin.jpg" playsinline webkit-playsinline preload="auto"></video><div id="overlay">🔊 Tap for sound</div>
+<video id="bar" src="/channels/justin-mark/justin-avatar.mp4?v=20261215-unmuted-tunein" poster="/channels/justin-mark/justin.jpg" playsinline webkit-playsinline preload="auto"></video><div id="overlay" style="display:none">🔊 Tap for sound</div>
 </div>
 <div id="fly"></div>
 <button id="showsec" class="barbtn" type="button">Sections ↓</button>
@@ -61,7 +61,7 @@ var person='paul'; try{person=(JSON.parse(localStorage.getItem('relay-identity')
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
 function head(b){return String(b.text||'').trim().split('\n').filter(function(x){return x.trim();})[0]||'Section';}
-function detail(b){var t=String(b.text||'').toLowerCase();if(/wiffle|h2s|printer/.test(t))return['/channels/wiffle-ball/','Open whole wiffle ball build →'];return['/channels/justin-mark/?v=20261215-enter-autoplay&section='+b.seq,'Open section detail →'];}
+function detail(b){var t=String(b.text||'').toLowerCase();if(/wiffle|h2s|printer/.test(t))return['/channels/wiffle-ball/','Open whole wiffle ball build →'];return['/channels/justin-mark/?v=20261215-unmuted-tunein&section='+b.seq,'Open section detail →'];}
 function fetchVoice(text){var clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);if(!voiceCache[clean])voiceCache[clean]=fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:clean})}).then(function(r){if(!r.ok)throw 0;return r.json();});return voiceCache[clean];}
 function typed(el,text){el.classList.add('typed');el.innerHTML='';var spans=[];String(text).split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))el.appendChild(document.createTextNode(' '));else{var s=document.createElement('span');s.className='w';s.textContent=p;el.appendChild(s);spans.push(s);}});return spans;}
 function reveal(spans,f){var n=Math.ceil(f*spans.length);spans.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n-1);});var c=spans[n-1];if(c&&n%6===0)try{c.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
@@ -82,7 +82,7 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-enter-autoplay · avatar autoplays, tap video for sound';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-unmuted-tunein · avatar autoplays with sound';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
@@ -128,12 +128,14 @@ function playAvatar(){
  function advance(){if(advanced||tk!==token)return;advanced=true;barbtn.textContent='▶ Replay avatar — hear current sections';started=false;
   Promise.race([freshP,new Promise(function(r){setTimeout(function(){r(null);},2500);})]).then(function(list){if(list){blocks=list;render();}fly(tk);});}
  bar.onended=advance;bar.onerror=advance;
- bar.muted=true;bar.setAttribute('muted','');bar.autoplay=true;
- var ov=document.getElementById('overlay');if(ov)ov.style.display='block';
+ bar.muted=false;bar.removeAttribute('muted');try{bar.volume=1;}catch(e){}
+ var ov=document.getElementById('overlay');if(ov)ov.style.display='none';
  try{bar.currentTime=0;}catch(e){}
- var pp;try{pp=bar.play();}catch(e){pp=null;}
- if(pp&&pp.catch)pp.catch(function(){var retry=function(){bar.muted=true;bar.play().catch(function(){});};
-   bar.addEventListener('canplay',retry,{once:true});setTimeout(retry,800);});
+ var pp;try{pp=bar.play();}catch(e){pp=Promise.reject(e);}
+ if(pp&&pp.catch)pp.catch(function(){ // browser blocked unmuted: muted fallback + tap-for-sound only
+   bar.muted=true;if(ov)ov.style.display='block';
+   var retry=function(){bar.play().catch(function(){});};
+   retry();bar.addEventListener('canplay',retry,{once:true});setTimeout(retry,800);});
  setTimeout(advance,11000); /* sections fly automatically even if autoplay is blocked */
 }
 function unmute(){var ov=document.getElementById('overlay');bar.muted=false;try{bar.volume=1;}catch(e){}
@@ -142,5 +144,5 @@ function unmute(){var ov=document.getElementById('overlay');bar.muted=false;try{
 bar.addEventListener('click',function(){if(bar.muted)unmute();});
 var _ov=document.getElementById('overlay');if(_ov){_ov.style.pointerEvents='auto';_ov.style.cursor='pointer';_ov.addEventListener('click',unmute);}
 barbtn.addEventListener('click',playAvatar);
-render();if(new URLSearchParams(location.search).get('section')){fresh().then(function(list){if(list){blocks=list;render();}});}else{playAvatar();} /* ENTER: avatar autoplays muted, tap for sound, sections fly automatically */
+render();if(new URLSearchParams(location.search).get('section')){fresh().then(function(list){if(list){blocks=list;render();}});}else{playAvatar();} /* ENTER: avatar tries UNMUTED autoplay (muted+tap-for-sound only if browser blocks), sections fly automatically */
 </script></body></html>
