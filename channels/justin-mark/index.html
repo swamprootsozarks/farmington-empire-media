@@ -36,10 +36,10 @@ a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
 .crud{display:none;gap:.35rem;padding:0 1rem .7rem}.sec.menu-open .crud{display:flex}
 .crud button{background:#232019;border:1px solid #35302a;color:#f2ede6;border-radius:6px;padding:.25rem .65rem;cursor:pointer;font:inherit}
 .crud button:hover{color:#ff7a1a}
-.typed .w{opacity:0;transition:opacity .12s}.typed .w.on{opacity:1}.typed .w.cur{color:#ff7a1a;font-weight:800}
+.typed .w{opacity:0;transition:opacity .12s}.typed .w.on{opacity:1}.typed .w.cur{color:#ffb020;font-weight:800}
 /* Detail read (Paul Dec 15): ALL text visible, only current word orange */
 .sec-body .typed .w{opacity:1}
-.sec-body .typed .w.cur{color:#ff7a1a;font-weight:800;background:rgba(255,122,26,.16);border-radius:3px}
+.sec-body .typed .w.cur{color:#ffb020;font-weight:800;background:rgba(255,176,32,.20);border-radius:3px}
 body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,body.sections-only #showsec{display:none}
 #justintime{text-align:center;padding:1rem 0 .4rem}
 #justintime img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid #d9a441}
@@ -47,10 +47,10 @@ body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,
 #justintime p{color:#c9c0b2;margin:.2rem 0 .6rem}
 </style></head><body>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-single-voice · avatar autoplays</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-every-word · avatar autoplays</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-single-voice" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-every-word" autoplay muted playsinline webkit-playsinline preload="auto"></video>
 </div>
 <div id="fly"></div>
 <div id="justintime" class="hidden"><img src="/channels/justin-mark/justin.jpg" alt="Justin Mark"><h1>JustInTime</h1><p id="jit-sub">Justin Mark</p><button id="jit-replay" class="barbtn" type="button">▶ Replay avatar</button></div>
@@ -72,24 +72,34 @@ function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" 
 function head(b){return String(b.text||'').trim().split('\n').filter(function(x){return x.trim();})[0]||'Section';}
 function fetchVoice(text){var clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);if(!voiceCache[clean])voiceCache[clean]=fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:clean})}).then(function(r){if(!r.ok)throw 0;return r.json();});return voiceCache[clean];}
 function typed(el,text){el.classList.add('typed');el.innerHTML='';var spans=[];String(text).split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))el.appendChild(document.createTextNode(' '));else{var s=document.createElement('span');s.className='w';s.textContent=p;el.appendChild(s);spans.push(s);}});return spans;}
-var lastRevealScroll=0;
-function reveal(spans,f){var n=Math.max(1,Math.ceil(f*spans.length));spans.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n-1);});var c=spans[n-1];if(!c)return;var now=Date.now();if(now-lastRevealScroll<450)return;try{var r=c.getBoundingClientRect(),vh=window.innerHeight||600;if(r.top<vh*0.28||r.bottom>vh*0.72){lastRevealScroll=now;c.scrollIntoView({block:'center',behavior:'smooth'});}}catch(e){}}
-function speak(text,tk,el){var clean=cleanText(text);var spans=el?typed(el,clean):null;
+/* Every word, in order, orange (Paul Dec 15): weighted timing, toggle
+   only prev/current, advance max 1 word/frame so none is skipped. */
+function wordWeights(spans){var cum=[],t=0;spans.forEach(function(sp){var w=sp.textContent||'';t+=3+Math.min(10,w.length)+(/[.!?]$/.test(w)?7:/[,;:]$/.test(w)?3:0);cum.push(t);});return{cum:cum,total:t||1};}
+function makeRevealer(spans){var w=wordWeights(spans),shown=-1,lastScroll=0;
+ function setIndex(n){n=Math.max(0,Math.min(spans.length-1,n));if(shown>=0&&n>shown+1)n=shown+1;if(n===shown)return;
+  if(shown>=0&&spans[shown]){spans[shown].classList.remove('cur');spans[shown].classList.add('on');}
+  shown=n;var c=spans[n];if(!c)return;c.classList.add('on');c.classList.add('cur');
+  var now=Date.now();if(now-lastScroll<600)return;
+  try{var r=c.getBoundingClientRect(),vh=window.innerHeight||600;if(r.top<vh*0.28||r.bottom>vh*0.72){lastScroll=now;c.scrollIntoView({block:'center',behavior:'auto'});}}catch(e){}}
+ return{setIndex:setIndex,atFrac:function(f){var target=Math.max(0,Math.min(1,f))*w.total,k=0;while(k<w.cum.length-1&&w.cum[k]<=target)k++;setIndex(k);},
+  finish:function(){if(shown>=0&&spans[shown])spans[shown].classList.remove('cur');spans.forEach(function(sp){sp.classList.add('on');});}};}
+function speak(text,tk,el){var clean=cleanText(text);var spans=el?typed(el,clean):null;var revealer=spans?makeRevealer(spans):null;
  var words=clean.split(/\s+/).filter(Boolean),chunks=[],cur='';
  clean.split(/(?<=[.!?])\s+/).forEach(function(sent){if((cur+' '+sent).trim().length>700&&cur){chunks.push(cur.trim());cur=sent;}else cur=(cur+' '+sent).trim();});
  if(cur)chunks.push(cur.trim());if(!chunks.length)chunks=[clean];
  var doneWords=0;
- function chunk(i){if(tk!==token||i>=chunks.length){if(spans)reveal(spans,1);return Promise.resolve();}
+ function chunk(i){if(tk!==token||i>=chunks.length){if(revealer)revealer.finish();return Promise.resolve();}
+  if(chunks[i+1])fetchVoice(chunks[i+1]).catch(function(){});
   var c=chunks[i],cw=c.split(/\s+/).filter(Boolean).length,base=doneWords;
-  function frac(f){if(spans)reveal(spans,Math.min(1,(base+cw*f)/Math.max(1,words.length)));}
+  function frac(f){if(!revealer)return;var cs=spans.slice(base,base+cw),w=wordWeights(cs),target=f*w.total,k=0;while(k<w.cum.length-1&&w.cum[k]<=target)k++;revealer.setIndex(base+k);}
   return fetchVoice(c).then(function(d){return new Promise(function(res){if(tk!==token)return res();
-   audio.src='data:audio/mpeg;base64,'+d.audio;try{audio.playbackRate=1.12;}catch(e){}
+   audio.src='data:audio/mpeg;base64,'+d.audio;try{audio.playbackRate=1;}catch(e){}
    var done=false;function fin(){if(!done){done=true;frac(1);res();}}
    audio.onended=fin;audio.onerror=fin;
    function tick(){if(done||tk!==token)return;if(isFinite(audio.duration)&&audio.duration>0)frac(audio.currentTime/audio.duration);requestAnimationFrame(tick);}
    audio.play().then(function(){tick();setTimeout(fin,Math.min((isFinite(audio.duration)&&audio.duration>0?audio.duration*1000+800:20000),90000));}).catch(function(){est();});
-   function est(){var t0=Date.now(),e=Math.max(1500,cw*300);var iv=setInterval(function(){frac((Date.now()-t0)/e);if(Date.now()-t0>=e){clearInterval(iv);fin();}},90);}
-  });}).catch(function(){return new Promise(function(res){if(tk!==token)return res();var t0=Date.now(),e=Math.max(1500,cw*300);
+   function est(){var t0=Date.now(),e=Math.max(1500,cw*420);var iv=setInterval(function(){frac((Date.now()-t0)/e);if(Date.now()-t0>=e){clearInterval(iv);fin();}},90);}
+  });}).catch(function(){return new Promise(function(res){if(tk!==token)return res();var t0=Date.now(),e=Math.max(1500,cw*420);
    try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(c));}catch(err){}
    var iv=setInterval(function(){frac((Date.now()-t0)/e);if(Date.now()-t0>=e){clearInterval(iv);frac(1);res();}},90);});})
   .then(function(){doneWords+=cw;return chunk(i+1);});}
@@ -102,7 +112,7 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-single-voice · avatar autoplays';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-every-word · avatar autoplays';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
