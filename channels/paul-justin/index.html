@@ -58,8 +58,8 @@ a:hover,.sec-title:hover,.bar:hover,.crud button:hover,.sec-menu-btn:hover,.fly-
 <a href="/relay/">Tools</a>
 </nav>
 <main>
-<p id="count">Paul and Justin — loading sections… · build 20261215-fast-flyin</p>
-<button id="introbar" class="bar" type="button">▶ Hear sections — fast fly-in</button>
+<p id="count">Paul and Justin — loading sections… · build 20261215-bar-avatar-current</p>
+<button id="introbar" class="bar" type="button">▶ Play avatar — hear current sections</button>
 <div id="stage"></div>
 <button id="showsec" class="bar" type="button">Show sections</button>
 <div id="sections" class="hidden"></div>
@@ -90,7 +90,7 @@ const audio=new Audio(); let openEl=null, blocks=[], seqToken=0, playing=false, 
 const voiceCache=new Map();
 function fetchVoice(text,speaker){const clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);const key=speaker+'|'+clean;if(!voiceCache.has(key))voiceCache.set(key,fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:speaker,text:clean})}).then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.json();}));return voiceCache.get(key);}
 const wantSection=new URLSearchParams(location.search).get('section');
-function stopAll(){seqToken++;playing=false;try{audio.pause();audio.currentTime=0;}catch(e){}try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});const _f=document.getElementById('flymount');if(_f)_f.innerHTML='';document.querySelectorAll('.sec.current').forEach(x=>x.classList.remove('current'));}
+function stopAll(){seqToken++;playing=false;try{audio.pause();audio.currentTime=0;}catch(e){}try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('video:not(#avatarvideo)').forEach(v=>{try{v.pause();}catch(e){}});const _av=document.getElementById('avatarvideo');if(_av)try{_av.pause();}catch(e){}const _f=document.getElementById('flymount');if(_f)_f.innerHTML='';document.querySelectorAll('.sec.current').forEach(x=>x.classList.remove('current'));}
 function speakWait(text,speaker,token){
   return fetchVoice(text,speaker)
    .then(d=>new Promise(resolve=>{
@@ -105,7 +105,7 @@ function speakWait(text,speaker,token){
      try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text).slice(0,900));u.onend=resolve;u.onerror=resolve;speechSynthesis.speak(u);setTimeout(resolve,Math.max(1800,String(text).split(/\s+/).length*450));}catch(e){resolve();}
    }));
 }
-function ensureStage(){const st=document.getElementById('stage');const a=document.getElementById('avatarmount');if(a)a.remove();if(!document.getElementById('flymount')){const f=document.createElement('div');f.id='flymount';st.appendChild(f);}return st;}
+function ensureStage(){const st=document.getElementById('stage');if(!document.getElementById('avatarmount')){const a=document.createElement('div');a.id='avatarmount';st.appendChild(a);}if(!document.getElementById('flymount')){const f=document.createElement('div');f.id='flymount';st.appendChild(f);}return st;}
 async function flySections(token){
   ensureStage();const stage=document.getElementById('flymount');
   blocks.forEach(b=>{const h=String(b.text||'').trim().split('\n').filter(x=>x.trim())[0];if(h)fetchVoice(h,owner).catch(()=>{});}); // prefetch: fast, fresh titles
@@ -141,14 +141,31 @@ async function flySections(token){
   playing=false;
 }
 document.getElementById('showsec').onclick=()=>{const sec=document.getElementById('sections'),add=document.getElementById('addsec');const show=sec.classList.contains('hidden');sec.classList.toggle('hidden',!show);add.classList.toggle('hidden',!show);document.getElementById('showsec').textContent=show?'Hide sections':'Show sections';};
-function startIntro(){
-  if(playing){stopAll();document.getElementById('introbar').textContent='▶ Hear sections — fast fly-in';return;}
+async function playAvatar(token){
+  ensureStage();const mount=document.getElementById('avatarmount');
+  let intro=null;
+  try{const r=await fetch('/relay/intro',{cache:'no-store'});const d=await r.json();intro=(d.intros||{})[station];}catch(e){}
+  if(token!==seqToken||!intro||!intro.videoId)return;
+  let v=document.getElementById('avatarvideo');
+  if(!v||v.dataset.vid!==intro.videoId){mount.innerHTML='';v=document.createElement('video');v.id='avatarvideo';v.dataset.vid=intro.videoId;v.controls=true;v.playsInline=true;v.preload='auto';v.src='/relay/video/'+intro.videoId;v.style.cssText='width:100%;max-height:50vh;background:#000;border-radius:8px;margin:.4rem 0';mount.appendChild(v);}
+  await new Promise(resolve=>{let done=false;const fin=()=>{if(!done){done=true;resolve();}};v.onended=fin;v.onerror=fin;try{v.currentTime=0;}catch(e){}v.play().then(()=>setTimeout(fin,Math.min(isFinite(v.duration)&&v.duration>0?v.duration*1000+800:12000,30000))).catch(fin);const iv=setInterval(()=>{if(token!==seqToken){clearInterval(iv);fin();}},250);setTimeout(()=>clearInterval(iv),31000);});
+  // avatar stays up after playing
+}
+async function startIntro(){
+  const bar=document.getElementById('introbar');
+  if(playing){stopAll();bar.textContent='▶ Play avatar — hear current sections';return;}
   stopAll(); playing=true; const token=seqToken;
   document.getElementById('sections').classList.add('hidden');document.getElementById('addsec').classList.add('hidden');document.getElementById('showsec').textContent='Show sections';
-  document.getElementById('introbar').textContent='■ Stop';
-  ensureStage(); window.scrollTo(0,0);
-  // Dec 15 Paul: NO avatar show/play on enter — sections fly in fast, spoken.
-  flySections(token).then(()=>{if(token===seqToken){playing=false;document.getElementById('introbar').textContent='▶ Hear sections — fast fly-in';}});
+  bar.textContent='■ Stop'; ensureStage(); window.scrollTo(0,0);
+  document.getElementById('count').textContent=title+' — loading current sections… · build 20261215-bar-avatar-current';
+  const fresh=await connectFresh(); // fresh sync BEFORE avatar/sections: deleted never fly
+  if(token!==seqToken)return;
+  if(!fresh){playing=false;bar.textContent='▶ Play avatar — hear current sections';document.getElementById('count').textContent=title+' — could not load current sections, tap bar again · build 20261215-bar-avatar-current';return;}
+  render(fresh);
+  await playAvatar(token); // bar click: avatar plays first, stays up
+  if(token!==seqToken)return;
+  await flySections(token); // then CURRENT sections fly in spoken
+  if(token===seqToken){playing=false;bar.textContent='▶ Play avatar — hear current sections';}
 }
 document.getElementById('introbar').onclick=()=>startIntro();
 async function crud(action,b){
@@ -164,13 +181,13 @@ async function crud(action,b){
   const r=await fetch('/relay/section',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,station,id:b?b.id:undefined,title:t,text,person})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok){alert('Section '+action+' failed: '+(d.error||r.status));return;}
-  stopAll(); done=false; lastSyncKey=''; autoStarted=false; connect();
+  stopAll(); if(action==='delete'&&b){blocks=blocks.filter(x=>x.id!==b.id);render(blocks);} const fresh=await connectFresh(); if(fresh)render(fresh);
 }
 document.getElementById('addsec').onclick=()=>crud('add',null);
 function render(list){
   blocks=list;
   const box=document.getElementById('sections');
-  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-fast-flyin';
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-bar-avatar-current';
   if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
   box.innerHTML='';
   blocks.forEach((b,i)=>{
@@ -224,25 +241,24 @@ function render(list){
   if(wantSection){
     const el=box.querySelector('.sec[data-seq="'+CSS.escape(wantSection)+'"]');
     if(el){document.getElementById('sections').classList.remove('hidden');document.getElementById('addsec').classList.remove('hidden');document.getElementById('showsec').textContent='Hide sections';el.classList.add('selected');el.scrollIntoView({block:'center'});}
-  }else if(!autoStarted){
-    autoStarted=true;
-    if(!playing)startIntro(); // fresh sync just landed: fly in fast, no avatar
-  }
+  } // enter: no avatar, nothing plays until bar click
 }
 let done=false,lastSyncKey='';
-function connect(){
-  const ws=new WebSocket('wss://'+location.host+'/relay');
-  ws.onopen=()=>{ws.send(JSON.stringify({type:'hello',person}));ws.send(JSON.stringify({type:'sync-request',station,afterSeq:0}));};
-  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type!=='sync-blocks'||m.station!==station)return;
-    const list=(m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq);
-    const key=list.map(b=>b.id+'|'+String(b.text||'').length).join(',');
-    if(done&&key===lastSyncKey){ws.close();return;}
-    const changed=done&&key!==lastSyncKey;
-    done=true;lastSyncKey=key;
-    if(changed&&playing){stopAll();playing=false;autoStarted=false;}
-    render(list);
-    ws.close();};
-  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-fast-flyin';};
+function connectFresh(){
+  return new Promise(resolve=>{
+    let settled=false;const fin=v=>{if(!settled){settled=true;resolve(v);}};
+    const ws=new WebSocket('wss://'+location.host+'/relay');
+    const timer=setTimeout(()=>{try{ws.close();}catch(e){}fin(null);},5000);
+    ws.onopen=()=>{ws.send(JSON.stringify({type:'hello',person}));ws.send(JSON.stringify({type:'sync-request',station,afterSeq:0}));};
+    ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type!=='sync-blocks'||m.station!==station)return;
+      clearTimeout(timer);
+      const deleted=new Set(m.deletedIds||[]);
+      const list=(m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()&&!deleted.has(b.id)&&!String(b.kind||'').startsWith('section-')).sort((a,b)=>a.seq-b.seq);
+      done=true;lastSyncKey=list.map(b=>b.id).join(',');
+      try{ws.close();}catch(err){}
+      fin(list);};
+    ws.onerror=()=>{clearTimeout(timer);fin(null);};
+  });
 }
-connect(); setTimeout(connect,1800); setTimeout(()=>{if(!done)connect();},5000); // second fresh sync heals any stale first response
+connectFresh().then(list=>{if(list)render(list);else document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-bar-avatar-current';}); // enter: list only, no avatar/play
 </script></body></html>
