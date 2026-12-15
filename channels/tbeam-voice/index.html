@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="T-Beam voice handheld: wireless detection, LoRa 915, push-to-talk voice to text to bitmap, e-paper avatar. Parts, wiring, firmware. Unclassified.">
+<title>T-Beam Voice + Bitmap + E-Paper Avatar — Farmington Empire Media</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4927186515339918" crossorigin="anonymous"></script>
+<style>body{margin:0;background:#121110;color:#f2ede6;font-family:system-ui,sans-serif;line-height:1.6}main{max-width:920px;margin:0 auto;padding:1rem 1.25rem 3rem}a{color:#d9a441}h1,h2{line-height:1.2}table{width:100%;border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #35302a;padding:.5rem;text-align:left;vertical-align:top}.card{background:#1b1917;border:1px solid #35302a;border-radius:10px;padding:1rem;margin:1rem 0}code{color:#ffd98a}.warn{border-color:#c8451b}</style></head><body><main>
+<p><a href="/relay/">← All stations</a> · <a href="/channels/esp32/">ESP32</a> · <a href="/channels/paul-justin/">Paul and Justin</a> · Unclassified</p>
+<h1>T-Beam Voice Handheld</h1>
+<p><b>One device:</b> wireless detection (Wi-Fi/BLE) + LoRa 915 MHz + push-button voice → speech-to-text → bitmap scheme → LoRa → e-paper avatar speaks/shows it at the other end.</p>
+
+<div class="card warn"><h2>Honest limit first</h2>
+<p>The classic T-Beam ESP32 cannot run Whisper-class speech-to-text on-device, and it has very few free pins. Design v1 therefore: the T-Beam records and streams audio over Wi-Fi/BLE to Paul's phone or the relay gateway, which does speech-to-text and bitmap encoding, returns the tiny bitmap packet, and the T-Beam sends that over LoRa. Offline fallback: preset bitmap phrases picked with the button. A future ESP32-S3 board (T-Beam 1W class) can do limited on-device command words, still not free dictation.</p></div>
+
+<h2>How it works</h2>
+<ol>
+<li><b>Hold button</b> (onboard GPIO38 or big external button): e-paper avatar shows LISTENING, INMP441 mic records 16 kHz mono.</li>
+<li><b>Release:</b> audio streams to phone/gateway → speech-to-text → text shown on e-paper for confirm (tap = send, hold = redo).</li>
+<li><b>Bitmap encode:</b> 4-nibble CODE header (Kind/Category/Item/Modifier, 2 bytes) for canned messages, or dictionary-index encoding for free text — shared dictionary, version hash in header, unknown words escaped literally. A short sentence is tens of bytes, not kilobytes.</li>
+<li><b>LoRa send</b> 915 MHz, chunked ≤180 bytes with sequence + ACK/retry for missing chunks. Receiver decodes exact text.</li>
+<li><b>Receiver:</b> e-paper avatar (1-bit dithered face, pre-rendered mouth frames, partial refresh) shows the message; optional speaker/TTS at gateway or phone reads it in owner voice.</li>
+<li><b>Detection mode</b> (idle): alternate Wi-Fi promiscuous scan (2.4 GHz only) and BLE scan; log MAC/RSSI/channel/time/GPS to microSD; alert on new/rogue AP, deauth flood, unknown BLE tracker. LoRa alert packet, bitmap-coded.</li>
+</ol>
+
+<h2>Parts — Walmart vs maker-direct</h2>
+<p>Walmart checked Dec 15, 2026 for St. Charles 63303: almost everything is marketplace shipping, not same-day pickup; only microSD showed local delivery. Maker-direct (LilyGO/Waveshare/Amazon) is faster and cheaper for the radio/mic/display parts. No purchase made.</p>
+<table><tr><th>Part</th><th>Walmart</th><th>Maker-direct (approx)</th><th>Pick</th></tr>
+<tr><td>LilyGO T-Beam 915 MHz (SX1276, GPS, 18650 holder)</td><td>—</td><td>~$35–45 LilyGO</td><td>Maker. Confirm 915 variant, not 433/868.</td></tr>
+<tr><td>915 MHz LoRa antenna, SMA (separate from Wi-Fi antenna!)</td><td>Wi-Fi antenna $7.99 — wrong band, do not use on LoRa port</td><td>~$5–10</td><td>Maker. Never transmit LoRa without it.</td></tr>
+<tr><td>INMP441 I2S MEMS microphone</td><td>marketplace only</td><td>~$3–10</td><td>Maker/Amazon.</td></tr>
+<tr><td>2.9" e-paper, SPI, partial refresh (296×128)</td><td>—</td><td>~$20–35 Waveshare</td><td>Maker. 2.13" ~$15–25 if smaller.</td></tr>
+<tr><td>PCF8574 I2C GPIO expander</td><td>—</td><td>~$2–4</td><td>Maker. Solves pin shortage.</td></tr>
+<tr><td>microSD card 32 GB + SPI TF module</td><td>PNY 32 GB $11.74 local delivery; module $11.99 ship</td><td>~$6–10</td><td>Walmart card OK.</td></tr>
+<tr><td>18650 cell + charger</td><td>charger $6.99 ship; cells SKIP — fake 9900 mAh claims</td><td>real Samsung/Panasonic/Molicel ~$6–9</td><td>Reputable cell only, max real ~3500 mAh.</td></tr>
+<tr><td>Big push button, enclosure IP65, solar 5V</td><td>box $6.85, solar $11.49 ship</td><td>similar</td><td>Either. Solar needs charge control, never raw panel to cell.</td></tr>
+<tr><td>ESP32-S3 dev board (gateway/test, optional)</td><td>$10.95 ship</td><td>~$8–12</td><td>Optional bench unit.</td></tr></table>
+<p><b>Estimated add-on total beyond T-Beam itself: ~$55–85 maker-direct.</b></p>
+
+<h2>Wiring (classic T-Beam v1.1/v1.2)</h2>
+<p>Onboard already: LoRa SPI SCK5/MISO19/MOSI27/CS18/RST23/DIO0 26; GPS UART 34/12; I2C SDA21/SCL22 (AXP power chip + OLED header); user button GPIO38. Free pins are scarce, so e-paper shares the LoRa SPI bus and its control lines go through the PCF8574 expander.</p>
+<table><tr><th>Module</th><th>Connect</th></tr>
+<tr><td>E-paper SPI</td><td>CLK→GPIO5, DIN→GPIO27, BUSY→GPIO36 (input-only OK), VCC→3V3, GND→GND; CS/DC/RST→PCF8574 P0/P1/P2</td></tr>
+<tr><td>PCF8574</td><td>SDA→GPIO21, SCL→GPIO22, VCC→3V3 (addr 0x20)</td></tr>
+<tr><td>INMP441 mic I2S</td><td>SCK/BCK→GPIO14, WS→GPIO13, SD→GPIO39 (input), L/R→GND, VDD→3V3</td></tr>
+<tr><td>microSD SPI module</td><td>SCK→GPIO5, MOSI→GPIO27, MISO→GPIO19, CS→GPIO25, VCC→3V3 (check module regulator)</td></tr>
+<tr><td>External PTT button</td><td>GPIO2→button→GND, 10k pull-down (GPIO2 is strapping: must be low/floating at boot — button released = OK). Or just use onboard GPIO38 button.</td></tr>
+<tr><td>915 antenna</td><td>SMA on LoRa port only. Wi-Fi/BLE use onboard antenna.</td></tr></table>
+<p>Bus rule: LoRa, e-paper, SD share SPI — firmware takes a mutex, one CS active at a time, different SPI speeds per device.</p>
+
+<h2>Firmware flow</h2>
+<ol>
+<li>Boot: AXP rail on (LoRa+GPS power), e-paper avatar idle face + battery/GPS/LoRa status.</li>
+<li>Idle loop: detection scans (Wi-Fi promiscuous bursts, BLE scan windows — not both at once), SD log, LoRa receive listen.</li>
+<li>PTT press: stop scans, record I2S 16 kHz/16-bit mono in chunks, stream to phone/gateway (Wi-Fi first, BLE fallback).</li>
+<li>Gateway: STT → text → bitmap encode → return packet + text. Device shows text on e-paper, tap confirm.</li>
+<li>LoRa TX bitmap packet(s), wait ACK, retry missing. Avatar shows SENT.</li>
+<li>RX bitmap: decode, e-paper avatar + message, mouth-frame partial-refresh animation; gateway/phone TTS in owner voice if in range.</li>
+<li>Sleep: e-paper keeps last image at zero power; wake on button or LoRa DIO0.</li>
+</ol>
+<p>Stack: ESP-IDF or Arduino-ESP32, RadioLib (SX1276), GxEPD2 (e-paper), ESP32 I2S driver, MeshCore-compatible LoRa settings where possible so it can join the existing handheld mesh.</p>
+
+<h2>Avatar on e-paper</h2>
+<p>Paul/Justin face converted to 1-bit dithered bitmap, stored in flash: idle, listening, speaking (3–4 mouth frames), alert. Full refresh on state change (~2 s), partial refresh for mouth/text (~0.3 s). It will look like a newspaper photo that talks in steps — honest e-paper, not video. Sunlight-readable, zero power holding image: right trade for a field handheld.</p>
+
+<h2>Build order</h2>
+<ol><li>Bench: T-Beam + 915 antenna + MeshCore ping test.</li>
+<li>Add e-paper + expander, avatar frames.</li>
+<li>Add mic + button, stream to phone, STT + bitmap round-trip.</li>
+<li>LoRa bitmap send/receive two units, ACK test.</li>
+<li>Detection mode + SD logging.</li>
+<li>Enclosure, battery, solar.</li></ol>
+<p>Design only — nothing purchased. Prices checked Dec 15, 2026, maker prices approximate.</p>
+</main></body></html>
