@@ -61,6 +61,26 @@
 <p>Paul/Justin face converted to 1-bit dithered bitmap, stored in flash: idle, listening, speaking (3–4 mouth frames), alert. Full refresh on state change (~2 s), partial refresh for mouth/text (~0.3 s). It will look like a newspaper photo that talks in steps — honest e-paper, not video. Sunlight-readable, zero power holding image: right trade for a field handheld.</p>
 
 <div class="card"><h2>Visor variant — Dec 15</h2><p>T-Beam + 915 antenna moves into the printed visor (right temple pod), T-Deck talks to it over LoRa/BLE. AMOLED flip-down monocle over one eye (Waveshare ESP32-S3-Touch-AMOLED-1.43, $31.64), ESP32-C5-DevKitC-1 ($15–19.20) left temple pod for 2.4+5 GHz detection, Waveshare 2.9in B/W e-paper ($21.95) outward on the brow, adjustable 25 mm rear strap (head ~520–640 mm). Full buy list, printable dimensions, SCAD + STL downloads: <a href="/channels/visor/">ESP32 Head Visor</a>. Nothing purchased.</p></div>
+<section><h2>Hybrid pick — Pi Zero 2W + Vosk offline (Dec 15)</h2>
+<p><b>Paul picked hybrid.</b> Yes: Pi Zero 2W in the <b>rear pod</b> as counterweight, 4×18650 below it, foam/thermal divider between cells and Pi, vents top/sides, USB-C charge port out the back. T-Beam stays right temple with 915 whip, ESP32-C5 left temple, AMOLED flips down one eye, e-paper avatar outward brow, T-Deck in hand talks LoRa/BLE. No phone needed for speech.</p>
+<ol><li>Hold PTT (visor button or T-Deck): INMP441 mic near mouth/cheek records 16 kHz.</li>
+<li>Pi Zero 2W runs <b>Vosk small English offline</b>, near realtime. Not Whisper tiny: 15–40 sec per sentence on Pi Zero, too slow.</li>
+<li>Pi text → bitmap/dictionary packet → UART/BLE to T-Beam → LoRa 915 → T-Deck/mesh. T-Deck replies same path; AMOLED/e-paper show avatar+text.</li>
+<li>C5 scans 2.4+5 GHz → T-Beam logs/alerts LoRa. T-Beam always-on detection/LoRa; Pi idle-on for voice (Linux boot too slow per press).</li></ol>
+<h3>Power — 4 cells</h3>
+<p>4× Samsung 35E 18650 3500 mAh in parallel (1S4P, ~50 Wh nameplate, ~42 Wh usable). Hybrid idle ~0.7 W (Pi ~0.5 W + T-Beam/C5/displays): <b>~2 days idle, ~1–1.5 days active voice/detection</b>. Boost/buck to clean 5.1 V/3 A for Pi, separate 3.3/5 V rails ESP32s, 1S protection/BMS + USB-C charge, low-voltage Pi safe-shutdown signal before cutoff. Never Walmart fake-capacity cells. Solar only with charge controller.</p>
+<div class="warn"><b>Weight honest:</b> rear pod ~260–300 g (4 cells ~190 g + Pi/board/holder/shell), whole visor ~450–550 g. Needs top strap + wide rear pad, not brow-only. Print rear pod v2 104×42×88 mm, cells vertical 2×2 lower, Pi horizontal upper shelf 70×36 mm, divider + vents. SCAD rear_pod updated; STL rear pod is old v1, re-render before print.</div>
+<h3>Exact buy list — hybrid add-on</h3>
+<table><tr><th>Part</th><th>Exact</th><th>Price checked Dec 15</th></tr>
+<tr><td>Pi</td><td>Raspberry Pi Zero 2 W (header version Zero 2 WH easier), 65×30 mm, 512 MB</td><td>List $15; Adafruit $19.05/$19.80 header out of stock, SparkFun $19/$20.70 header, Vilros $17.43 out of stock — wait list price, skip $40–70 kits</td></tr>
+<tr><td>Mic</td><td>INMP441 I2S breakout, presoldered</td><td>$4.95 Vetco available; $9.99 ShillehTek/DIYables</td></tr>
+<tr><td>Cells ×4</td><td>Samsung INR18650-35E 3500 mAh flat-top, matched set reputable seller</td><td>~$5–7 each, $20–28 set</td></tr>
+<tr><td>Power</td><td>4-cell 1S holder + protection/BMS + 5.1 V/3 A boost + USB-C charge board (or quality 4×18650 power-bank board, always-on/HOLD mode, no auto-off)</td><td>~$10–22 board/holder est.; verify always-on before buy</td></tr>
+<tr><td>Storage</td><td>32 GB microSD A1/UHS-I (Pi OS + Vosk model) + 32 GB card T-Deck/T-Beam log</td><td>Walmart PNY 32 GB $11.74 local delivery each</td></tr>
+<tr><td>PTT + wire</td><td>16 mm momentary button, silicone wire, JST/PH connectors, heat-shrink</td><td>~$8–12 est.</td></tr>
+<tr><td>Already spec'd visor</td><td>Waveshare AMOLED-1.43 $31.64 + ESP32-C5-DevKitC-1 $15–19.20 + Waveshare 2.9in e-paper $21.95 + 915 whip $12.97 + lens/strap/hardware $15–25</td><td>$95–115</td></tr></table>
+<p><b>Total buy beyond owned T-Beam/T-Deck: about $170–215</b> before shipping/tax (hybrid add-on ~$75–100 + visor $95–115). Nothing purchased.</p>
+</section>
 <h2>Build order</h2>
 <ol><li>Bench: T-Beam + 915 antenna + MeshCore ping test.</li>
 <li>Add e-paper + expander, avatar frames.</li>

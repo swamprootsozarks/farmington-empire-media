@@ -80,11 +80,13 @@ module epaper_frame(){ // Waveshare 2.9 B/W 89.5x38, active 66.89x29.05, outward
     translate([44,0,-14])cube([10,9,8],center=true);   // cable exit
   }
 }
-module rear_pod(){ // counterweight: 2x18650 / LiPo + charger, strap passes through
-  difference(){pod(88,30,48);
-    for(s=[-1,1]) translate([s*30,0,-24])cube([slot_w,slot_t,8],center=true);
-    translate([0,15,10])cube([16,4,8],center=true); // USB-C
+module rear_pod(){ // HYBRID v2: Pi Zero 2W upper shelf 70x36, 4x18650 vertical 2x2 lower, divider+vents, strap slots
+  difference(){pod(104,42,88);
+    for(s=[-1,1]) translate([s*36,0,-44])cube([slot_w,slot_t,8],center=true);
+    translate([0,21,28])cube([16,4,8],center=true); // USB-C charge rear
+    for(x=[-36,-18,0,18,36]) translate([x,0,44])cube([8,24,6],center=true); // top vents
   }
+  translate([0,0,18])cube([96,34,2.4],center=true); // divider shelf Pi above cells
 }
 module slider(){ // adjustable strap slider/buckle, 25mm webbing, head 520-640
   difference(){cube([64,36,6],center=true);
