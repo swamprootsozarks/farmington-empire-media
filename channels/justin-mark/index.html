@@ -44,13 +44,11 @@ body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,
 #justintime h1{margin:.4rem 0 0;font-size:2.2rem;letter-spacing:.02em}
 #justintime p{color:#c9c0b2;margin:.2rem 0 .6rem}
 </style></head><body>
-<button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
-<nav id="hmenu" class="hidden"><a href="/relay/?v=20261215-justintime">← All stations</a><a href="/">Home</a><a href="/channels/fir/">FIR</a><a href="/channels/studio/">Studio</a><a href="/upload/">Upload</a></nav>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-justintime · avatar autoplays — tap video for sound</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-justin-only · avatar autoplays — tap video for sound</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" src="/channels/justin-mark/justin-avatar.mp4?v=20261215-justintime" poster="/channels/justin-mark/justin.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video><div id="overlay">🔊 Tap for sound</div>
+<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-justin-only" poster="/channels/justin-mark/justin.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video><div id="overlay">🔊 Tap for sound</div>
 </div>
 <div id="fly"></div>
 <div id="justintime" class="hidden"><img src="/channels/justin-mark/justin.jpg" alt="Justin Mark"><h1>JustInTime</h1><p id="jit-sub">Justin Mark</p><button id="jit-replay" class="barbtn" type="button">▶ Replay avatar</button></div>
@@ -60,25 +58,39 @@ body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,
 </main>
 <script>
 var FALLBACK=[{"id": "justin-mark-6:2:28482aac1593", "seq": 2, "speaker": "justin", "text": "Justin Mark channel is live: talk in my voice, videos, AI music, and the wiffle ball build below the videos. https://farmingtonempiremedia.com/channels/justin-mark/"}, {"id": "justin-mark-6:4:5259d5369c4f", "seq": 4, "speaker": "justin", "text": "The whole wiffle ball build, written and read aloud by me: https://farmingtonempiremedia.com/channels/justin-mark/"}, {"id": "justin-mark-6:5:b670fe238ee0", "seq": 5, "speaker": "justin", "text": "Full H2S setup restored: assembly no power, safety key, cord switch, language region WiFi network, calibration bed leveling vibration flow, foam out, bind Bambu Handy QR or Studio same WiFi, AMS bus cable PTFE, TPU external spool. https://farmingtonempiremedia.com/channels/justin-mark/"}, {"id": "justin-mark-6:6:33e1233b8cc1", "seq": 6, "speaker": "justin", "text": "Printer setup calibration network restored: safety key, power cord switch, WiFi, bed leveling vibration flow, foam out, Bambu Handy bind, AMS, TPU external. Full page https://farmingtonempiremedia.com/channels/justin-mark/"}];
+var WIFFLE_FULL="I'm Justin Mark, and this is the whole wiffle ball build, start to finish. The design: we're printing a real wiffle ball on the Bambu Lab H2S, in one piece, that you can throw and hit. Two models on MakerWorld. First, the Wiffle Ball Turbo Grip: angled turbo slots and a grip texture on the lower half, rated 4.8, prints in about 3.6 hours and uses about 61 grams of filament. Second, the Wiffle Ball 3-in-1 set: Voronoi, striped, and holed styles in one download, about 4.4 hours and about 60 grams. Pick one, open it in Bambu Studio, and the print profile loads with the H2S already selected. The settings: layer height 0.2 millimeters, walls 3, infill 15 percent, supports from the build plate, tree style. That's the profile that ships with both models. Don't freestyle it on the first print. The filament is the one thing that matters. TPU 95A if the ball is going to be hit. TPU flexes when the bat connects. PLA is stiff and shatters, the designer's own warning. PLA is fine only if the ball is for show. Feed the TPU from the external spool holder, not the AMS. Soft filament jams in the AMS. The H2S build volume is 340 by 320 by 340 millimeters, so a full-size ball fits with room to spare. Physical setup: do not plug in the power until assembly is complete. The printer weighs 30 kilograms, 66 pounds. Two people to lift it onto a stable surface. Unbox, remove straps and clip fasteners, accessory box, foam, and moisture bag. Unlock the heatbed: remove the four red-marked screws and fixtures, lift the build plate, remove its protective foam, set the plate back. Leave the foam under the heatbed. It comes out after calibration. Unlock the toolhead: cut zip ties near it, do not cut the belt, pull it toward the front door, remove foam and protective film, close the top cover glass. Install the external spool holder on the printer's corner. Install the safety key from the rear panel into the slot above the power socket. The printer will not power on without it. Power cord into a grounded outlet, flip the switch on. First calibration: follow the on-screen wizard. Initial settings, bed leveling, vibration, flow. Order matters, and the heatbed rises slowly. That is normal. After calibration, remove the foam pieces under the heatbed. Load filament: PTFE tube from the spool holder coupler to the printer coupler, pushed in until it stops. Push the TPU into the tube until it enters the extruder and can't move forward. Bind the printer in Bambu Handy by scanning the QR code, or in Bambu Studio. The print: slice it with the settings above, send it to the H2S, and let it finish without opening the door, about 3.6 hours for the Turbo Grip. Pop it off the plate, clean the support marks, check the holes are clean, and throw it. If it cracks, your filament or settings are wrong, not the design. That's the whole build. Models, settings, TPU, setup, calibration, print. I'm Justin Mark. Now go make one.";
+function isBuild(b){return /wiffle|h2s|printer/i.test(String(b.text||''));}
+function cleanText(t){return String(t||'').replace(/\[video:[^\]]+\]/g,'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();}
+function expandText(b){return isBuild(b)?WIFFLE_FULL:cleanText(b.text);}
 var blocks=FALLBACK.slice(), token=0, started=false, openEl=null;
 var audio=new Audio(), voiceCache={};
 var person='paul'; try{person=(JSON.parse(localStorage.getItem('relay-identity')||'null')||{}).person||'paul';}catch(e){}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
 function head(b){return String(b.text||'').trim().split('\n').filter(function(x){return x.trim();})[0]||'Section';}
-function detail(b){var t=String(b.text||'').toLowerCase();if(/wiffle|h2s|printer/.test(t))return['/channels/wiffle-ball/','Open whole wiffle ball build →'];return['/channels/justin-mark/?v=20261215-justintime&section='+b.seq,'Open section detail →'];}
 function fetchVoice(text){var clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);if(!voiceCache[clean])voiceCache[clean]=fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:clean})}).then(function(r){if(!r.ok)throw 0;return r.json();});return voiceCache[clean];}
 function typed(el,text){el.classList.add('typed');el.innerHTML='';var spans=[];String(text).split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))el.appendChild(document.createTextNode(' '));else{var s=document.createElement('span');s.className='w';s.textContent=p;el.appendChild(s);spans.push(s);}});return spans;}
 function reveal(spans,f){var n=Math.ceil(f*spans.length);spans.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n-1);});var c=spans[n-1];if(c&&n%6===0)try{c.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
-function speak(text,tk,el){var clean=String(text).replace(/\[video:[^\]]+\]/g,'').trim();var spans=el?typed(el,clean):null;
- return fetchVoice(clean).then(function(d){return new Promise(function(res){if(tk!==token)return res();audio.src='data:audio/mpeg;base64,'+d.audio;try{audio.playbackRate=1.12;}catch(e){}
-  var done=false;function fin(){if(!done){done=true;if(spans)reveal(spans,1);res();}}
-  audio.onended=fin;audio.onerror=fin;
-  function tick(){if(done||tk!==token)return;if(spans&&isFinite(audio.duration)&&audio.duration>0)reveal(spans,audio.currentTime/audio.duration);requestAnimationFrame(tick);}
-  audio.play().then(function(){tick();setTimeout(fin,Math.min((isFinite(audio.duration)&&audio.duration>0?audio.duration*1000+600:9000),60000));}).catch(function(){fallback();});
-  function fallback(){var t0=Date.now(),est=Math.max(1800,clean.split(/\s+/).length*300);var iv=setInterval(function(){if(spans)reveal(spans,(Date.now()-t0)/est);if(Date.now()-t0>=est){clearInterval(iv);fin();}},90);}
- });}).catch(function(){return new Promise(function(res){var t0=Date.now(),est=Math.max(1800,clean.split(/\s+/).length*300);var iv=setInterval(function(){if(spans)reveal(spans,(Date.now()-t0)/est);if(Date.now()-t0>=est){clearInterval(iv);if(spans)reveal(spans,1);res();}},90);
-  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(clean.slice(0,900));speechSynthesis.speak(u);}catch(e){}});});}
+function speak(text,tk,el){var clean=cleanText(text);var spans=el?typed(el,clean):null;
+ var words=clean.split(/\s+/).filter(Boolean),chunks=[],cur='';
+ clean.split(/(?<=[.!?])\s+/).forEach(function(sent){if((cur+' '+sent).trim().length>700&&cur){chunks.push(cur.trim());cur=sent;}else cur=(cur+' '+sent).trim();});
+ if(cur)chunks.push(cur.trim());if(!chunks.length)chunks=[clean];
+ var doneWords=0;
+ function chunk(i){if(tk!==token||i>=chunks.length){if(spans)reveal(spans,1);return Promise.resolve();}
+  var c=chunks[i],cw=c.split(/\s+/).filter(Boolean).length,base=doneWords;
+  function frac(f){if(spans)reveal(spans,Math.min(1,(base+cw*f)/Math.max(1,words.length)));}
+  return fetchVoice(c).then(function(d){return new Promise(function(res){if(tk!==token)return res();
+   audio.src='data:audio/mpeg;base64,'+d.audio;try{audio.playbackRate=1.12;}catch(e){}
+   var done=false;function fin(){if(!done){done=true;frac(1);res();}}
+   audio.onended=fin;audio.onerror=fin;
+   function tick(){if(done||tk!==token)return;if(isFinite(audio.duration)&&audio.duration>0)frac(audio.currentTime/audio.duration);requestAnimationFrame(tick);}
+   audio.play().then(function(){tick();setTimeout(fin,Math.min((isFinite(audio.duration)&&audio.duration>0?audio.duration*1000+800:20000),90000));}).catch(function(){est();});
+   function est(){var t0=Date.now(),e=Math.max(1500,cw*300);var iv=setInterval(function(){frac((Date.now()-t0)/e);if(Date.now()-t0>=e){clearInterval(iv);fin();}},90);}
+  });}).catch(function(){return new Promise(function(res){var t0=Date.now(),e=Math.max(1500,cw*300);
+   try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(c));}catch(err){}
+   var iv=setInterval(function(){frac((Date.now()-t0)/e);if(Date.now()-t0>=e){clearInterval(iv);frac(1);res();}},90);});})
+  .then(function(){doneWords+=cw;return chunk(i+1);});}
+ return chunk(0);}
 function fresh(){return new Promise(function(res){var done=false;function fin(v){if(!done){done=true;res(v);}}
  try{var ws=new WebSocket('wss://'+location.host+'/relay');var t=setTimeout(function(){try{ws.close();}catch(e){}fin(null);},5000);
  ws.onopen=function(){ws.send(JSON.stringify({type:'hello',person:person}));ws.send(JSON.stringify({type:'sync-request',station:'justin-mark-6',afterSeq:0}));};
@@ -87,23 +99,22 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-justintime · avatar autoplays — tap video for sound';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-justin-only · avatar autoplays — tap video for sound';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
   var btn=document.createElement('button');btn.type='button';btn.className='sec-title';btn.textContent=(i+1)+'. '+head(b).split(':')[0].slice(0,70);
   var mb=document.createElement('button');mb.type='button';mb.className='sec-menu-btn';mb.textContent='☰';mb.onclick=function(e){e.stopPropagation();div.classList.toggle('menu-open');};
   hr.appendChild(btn);hr.appendChild(mb);
-  var sum=document.createElement('div');sum.className='sec-summary';sum.textContent=(lines.join(' ').replace(/https?:\/\/\S+/g,'').trim()).slice(0,180)+'… tap to expand';sum.onclick=function(){btn.onclick();};
-  var det=detail(b);var dr=document.createElement('div');dr.className='sec-detail';var da=document.createElement('a');da.href=det[0];da.textContent=det[1];dr.appendChild(da);
+  var sum=document.createElement('div');sum.className='sec-summary';sum.textContent=isBuild(b)?'Tap to expand — the whole build, read aloud word by word.':(lines.join(' ').replace(/https?:\/\/\S+/g,'').trim()).slice(0,180)+'… tap to expand';sum.onclick=function(){btn.onclick();};
   var cr=document.createElement('div');cr.className='crud';
   [['Edit','update'],['Delete','delete'],['+ Add','add']].forEach(function(pair){var bb=document.createElement('button');bb.type='button';bb.textContent=pair[0];bb.onclick=function(e){e.stopPropagation();crud(pair[1],pair[1]==='add'?null:b);};cr.appendChild(bb);});
-  var body=document.createElement('div');body.className='sec-body';var text=document.createElement('div');text.innerHTML=linkify(String(b.text||'').replace(/\[video:[^\]]+\]/g,'').trim());body.appendChild(text);
+  var body=document.createElement('div');body.className='sec-body';var text=document.createElement('div');text.textContent=expandText(b);body.appendChild(text);
   btn.onclick=function(){document.querySelectorAll('.sec.selected').forEach(function(x){x.classList.remove('selected');});div.classList.add('selected');
    var opening=openEl!==div;document.querySelectorAll('.sec.open').forEach(function(x){x.classList.remove('open');});token++;try{audio.pause();speechSynthesis.cancel();}catch(e){}
    if(!opening){openEl=null;return;}openEl=div;div.classList.add('open');div.scrollIntoView({block:'start',behavior:'smooth'});
-   var tk=token;speak(b.text,tk,text).then(function(){text.innerHTML=linkify(String(b.text||'').replace(/\[video:[^\]]+\]/g,'').trim());});};
-  div.appendChild(hr);div.appendChild(sum);div.appendChild(dr);div.appendChild(cr);div.appendChild(body);box.appendChild(div);});
+   var tk=token;speak(expandText(b),tk,text).then(function(){text.textContent=expandText(b);});};
+  div.appendChild(hr);div.appendChild(sum);div.appendChild(cr);div.appendChild(body);box.appendChild(div);});
  var want=new URLSearchParams(location.search).get('section');
  if(want){var el=box.querySelector('.sec[data-seq="'+want+'"]');if(el){showSectionsOnly();el.classList.add('selected');el.scrollIntoView({block:'center'});}}}
 function showSectionsOnly(){document.body.classList.add('sections-only');var jt=document.getElementById('justintime');jt.classList.remove('hidden');document.getElementById('jit-sub').textContent='Justin Mark · '+blocks.length+' sections';document.getElementById('sections').classList.remove('hidden');document.getElementById('addsec').classList.remove('hidden');window.scrollTo(0,0);}
@@ -120,18 +131,18 @@ document.getElementById('addsec').onclick=function(){crud('add',null);};
 function fly(tk){var stage=document.getElementById('fly');var i=0;
  blocks.forEach(function(b){fetchVoice(head(b)).catch(function(){});});
  function next(){if(tk!==token)return;if(i>=blocks.length){stage.innerHTML='';showSectionsOnly();return;}
-  var b=blocks[i++];stage.innerHTML='<div class="fly-stage"><div class="fly-card fly-in"><span>'+i+'. </span><span class="ft"></span><a class="fly-detail"></a></div></div>';
-  var card=stage.querySelector('.fly-card'),ft=stage.querySelector('.ft'),dl=stage.querySelector('.fly-detail');var det=detail(b);dl.href=det[0];dl.textContent=det[1];
+  var b=blocks[i++];stage.innerHTML='<div class="fly-stage"><div class="fly-card fly-in"><span>'+i+'. </span><span class="ft"></span></div></div>';
+  var card=stage.querySelector('.fly-card'),ft=stage.querySelector('.ft');
   card.scrollIntoView({block:'center',behavior:'smooth'});
-  speak(head(b).slice(0,120),tk,ft).then(function(){if(tk!==token)return;dl.classList.add('show');setTimeout(function(){card.classList.remove('fly-in');card.classList.add('fly-out');setTimeout(next,260);},650);});}
+  speak(cleanText(head(b)).slice(0,120),tk,ft).then(function(){if(tk!==token)return;setTimeout(function(){card.classList.remove('fly-in');card.classList.add('fly-out');setTimeout(next,260);},350);});}
  next();}
 var bar=document.getElementById('bar'),barbtn=document.getElementById('barbtn');
 function playAvatar(unmuted){
  if(started)return; started=true;var tk=++token;barbtn.textContent='▶ Playing avatar…';
  document.body.classList.remove('sections-only');document.getElementById('justintime').classList.add('hidden');document.getElementById('sections').classList.add('hidden');
- var freshP=fresh();var advanced=false;
+ var freshP=null;var advanced=false;
  function advance(){if(advanced||tk!==token)return;advanced=true;barbtn.textContent='▶ Replay avatar — hear current sections';started=false;
-  Promise.race([freshP,new Promise(function(r){setTimeout(function(){r(null);},2500);})]).then(function(list){if(list){blocks=list;render();}fly(tk);});}
+  Promise.race([freshP||fresh(),new Promise(function(r){setTimeout(function(){r(null);},2500);})]).then(function(list){if(list){blocks=list;render();}fly(tk);});}
  bar.onended=advance;bar.onerror=advance;
  var ov=document.getElementById('overlay');
  /* Cold enter: muted autoplay is the only kind browsers allow without
@@ -139,8 +150,9 @@ function playAvatar(unmuted){
   * Replay/Tune-in tap is a gesture: play UNMUTED. */
  bar.muted=!unmuted;if(unmuted)bar.removeAttribute('muted');try{bar.volume=1;}catch(e){}
  if(ov)ov.style.display=unmuted?'none':'block';
- try{bar.currentTime=0;}catch(e){}
- var pp;try{pp=bar.play();}catch(e){pp=Promise.reject(e);}
+ if(unmuted){try{bar.currentTime=0;}catch(e){}}
+ var pp;try{pp=bar.play();}catch(e){pp=Promise.reject(e);} /* BAR CLICK = play NOW, synchronously, unmuted, no second click */
+ freshP=fresh();
  if(pp&&pp.catch)pp.catch(function(){
    bar.muted=true;if(ov)ov.style.display='block';
    var retry=function(){bar.play().catch(function(){});};
@@ -150,7 +162,7 @@ function playAvatar(unmuted){
 function unmute(){var ov=document.getElementById('overlay');bar.muted=false;try{bar.volume=1;}catch(e){}
  if(ov)ov.style.display='none';if(bar.paused&&!document.body.classList.contains('sections-only'))bar.play().catch(function(){bar.muted=true;if(ov)ov.style.display='block';});
  try{if(audio.src&&audio.paused)audio.play().catch(function(){});}catch(e){}}
-bar.addEventListener('click',function(){if(bar.muted)unmute();});
+bar.addEventListener('click',function(){bar.muted=false;bar.removeAttribute('muted');try{bar.volume=1;}catch(e){}var ov=document.getElementById('overlay');if(ov)ov.style.display='none';if(bar.paused)bar.play().catch(function(){bar.muted=true;if(ov)ov.style.display='block';bar.play().catch(function(){});});});
 var _ov=document.getElementById('overlay');if(_ov){_ov.style.pointerEvents='auto';_ov.style.cursor='pointer';_ov.addEventListener('click',unmute);}
 barbtn.addEventListener('click',function(){playAvatar(true);});
 document.getElementById('jit-replay').addEventListener('click',function(){playAvatar(true);});
