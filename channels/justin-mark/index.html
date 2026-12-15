@@ -47,10 +47,10 @@ body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,
 #justintime p{color:#c9c0b2;margin:.2rem 0 .6rem}
 </style></head><body>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-orange-read · avatar autoplays</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-single-voice · avatar autoplays</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-orange-read" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-single-voice" autoplay muted playsinline webkit-playsinline preload="auto"></video>
 </div>
 <div id="fly"></div>
 <div id="justintime" class="hidden"><img src="/channels/justin-mark/justin.jpg" alt="Justin Mark"><h1>JustInTime</h1><p id="jit-sub">Justin Mark</p><button id="jit-replay" class="barbtn" type="button">▶ Replay avatar</button></div>
@@ -89,7 +89,7 @@ function speak(text,tk,el){var clean=cleanText(text);var spans=el?typed(el,clean
    function tick(){if(done||tk!==token)return;if(isFinite(audio.duration)&&audio.duration>0)frac(audio.currentTime/audio.duration);requestAnimationFrame(tick);}
    audio.play().then(function(){tick();setTimeout(fin,Math.min((isFinite(audio.duration)&&audio.duration>0?audio.duration*1000+800:20000),90000));}).catch(function(){est();});
    function est(){var t0=Date.now(),e=Math.max(1500,cw*300);var iv=setInterval(function(){frac((Date.now()-t0)/e);if(Date.now()-t0>=e){clearInterval(iv);fin();}},90);}
-  });}).catch(function(){return new Promise(function(res){var t0=Date.now(),e=Math.max(1500,cw*300);
+  });}).catch(function(){return new Promise(function(res){if(tk!==token)return res();var t0=Date.now(),e=Math.max(1500,cw*300);
    try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(c));}catch(err){}
    var iv=setInterval(function(){frac((Date.now()-t0)/e);if(Date.now()-t0>=e){clearInterval(iv);frac(1);res();}},90);});})
   .then(function(){doneWords+=cw;return chunk(i+1);});}
@@ -102,7 +102,7 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-orange-read · avatar autoplays';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-single-voice · avatar autoplays';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
@@ -115,7 +115,7 @@ function render(){var box=document.getElementById('sections');box.innerHTML='';
   [['Edit','update'],['Delete','delete'],['+ Add','add']].forEach(function(pair){var bb=document.createElement('button');bb.type='button';bb.textContent=pair[0];bb.onclick=function(e){e.stopPropagation();crud(pair[1],pair[1]==='add'?null:b);};cr.appendChild(bb);});
   var body=document.createElement('div');body.className='sec-body';var text=document.createElement('div');text.textContent=expandText(b);body.appendChild(text);
   btn.onclick=function(){document.querySelectorAll('.sec.selected').forEach(function(x){x.classList.remove('selected');});div.classList.add('selected');
-   var opening=openEl!==div;document.querySelectorAll('.sec.open').forEach(function(x){x.classList.remove('open');});token++;try{audio.pause();speechSynthesis.cancel();}catch(e){}
+   var opening=openEl!==div;document.querySelectorAll('.sec.open').forEach(function(x){x.classList.remove('open');});haltIntro(); /* stop avatar+fly: section voice is the only voice */
    if(!opening){openEl=null;return;}openEl=div;div.classList.add('open');div.scrollIntoView({block:'start',behavior:'smooth'});
    var tk=token;speak(expandText(b),tk,text).then(function(){text.textContent=expandText(b);});};
   div.appendChild(hr);div.appendChild(sum);div.appendChild(det);div.appendChild(cr);div.appendChild(body);box.appendChild(div);});
@@ -132,6 +132,7 @@ function crud(action,b){var t='',text='';
  .then(function(){return fresh();}).then(function(list){if(list){blocks=list;render();showSectionsOnly();}})
  .catch(function(e){alert('Section '+action+' failed: '+e.message);});}
 document.getElementById('addsec').onclick=function(){crud('add',null);};
+function haltIntro(){token++;try{audio.pause();speechSynthesis.cancel();}catch(e){}try{bar.pause();}catch(e){}started=false;document.getElementById('fly').innerHTML='';try{barbtn.textContent='\u25b6 Replay avatar \u2014 hear current sections';}catch(e){}showSectionsOnly();}
 function fly(tk){var stage=document.getElementById('fly');var i=0;
  blocks.forEach(function(b){fetchVoice(head(b)).catch(function(){});});
  function next(){if(tk!==token)return;if(i>=blocks.length){stage.innerHTML='';showSectionsOnly();return;}
