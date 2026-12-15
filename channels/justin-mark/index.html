@@ -13,7 +13,6 @@ a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
 #videowrap{position:relative}
 #bar{display:block;width:100%;max-height:52vh;object-fit:contain;background:#000;border:2px solid #35302a;border-radius:10px;cursor:pointer}
 #bar:hover{border-color:#ff7a1a;outline:2px solid #ff7a1a}
-#overlay{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(200,69,27,.95);color:#fff;border-radius:999px;padding:.6rem 1.2rem;font-weight:800;pointer-events:none;white-space:nowrap}
 .barbtn{width:100%;background:#232019;border:1px solid #35302a;color:#f2ede6;border-radius:8px;padding:.8rem 1rem;font:inherit;font-weight:700;cursor:pointer;margin:.5rem 0}
 .barbtn:hover{color:#ff7a1a;border-color:#ff7a1a;outline:2px solid #ff7a1a}
 .fly-stage{min-height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:.6rem}
@@ -45,10 +44,10 @@ body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,
 #justintime p{color:#c9c0b2;margin:.2rem 0 .6rem}
 </style></head><body>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-justin-only · avatar autoplays — tap video for sound</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-one-click · avatar autoplays</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-justin-only" poster="/channels/justin-mark/justin.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video><div id="overlay">🔊 Tap for sound</div>
+<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-one-click" autoplay muted playsinline webkit-playsinline preload="auto"></video>
 </div>
 <div id="fly"></div>
 <div id="justintime" class="hidden"><img src="/channels/justin-mark/justin.jpg" alt="Justin Mark"><h1>JustInTime</h1><p id="jit-sub">Justin Mark</p><button id="jit-replay" class="barbtn" type="button">▶ Replay avatar</button></div>
@@ -99,7 +98,7 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-justin-only · avatar autoplays — tap video for sound';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-one-click · avatar autoplays';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
@@ -144,34 +143,27 @@ function playAvatar(unmuted){
  function advance(){if(advanced||tk!==token)return;advanced=true;barbtn.textContent='▶ Replay avatar — hear current sections';started=false;
   Promise.race([freshP||fresh(),new Promise(function(r){setTimeout(function(){r(null);},2500);})]).then(function(list){if(list){blocks=list;render();}fly(tk);});}
  bar.onended=advance;bar.onerror=advance;
- var ov=document.getElementById('overlay');
- /* Cold enter: muted autoplay is the only kind browsers allow without
-  * a tap — start MUTED so it actually moves, tap video for sound.
+  /* Cold enter: muted autoplay is the only kind browsers allow without
+  * a tap — start MUTED so it actually moves, one tap anywhere plays with sound.
   * Replay/Tune-in tap is a gesture: play UNMUTED. */
  bar.muted=!unmuted;if(unmuted)bar.removeAttribute('muted');try{bar.volume=1;}catch(e){}
- if(ov)ov.style.display=unmuted?'none':'block';
  if(unmuted){try{bar.currentTime=0;}catch(e){}}
  var pp;try{pp=bar.play();}catch(e){pp=Promise.reject(e);} /* BAR CLICK = play NOW, synchronously, unmuted, no second click */
  freshP=fresh();
  if(pp&&pp.catch)pp.catch(function(){
-   bar.muted=true;if(ov)ov.style.display='block';
+   bar.muted=true;
    var retry=function(){bar.play().catch(function(){});};
    retry();bar.addEventListener('canplay',retry,{once:true});setTimeout(retry,800);});
  setTimeout(advance,11000); /* sections fly automatically even if autoplay is blocked */
 }
-function unmute(){var ov=document.getElementById('overlay');bar.muted=false;try{bar.volume=1;}catch(e){}
- if(ov)ov.style.display='none';if(bar.paused&&!document.body.classList.contains('sections-only'))bar.play().catch(function(){bar.muted=true;if(ov)ov.style.display='block';});
- try{if(audio.src&&audio.paused)audio.play().catch(function(){});}catch(e){}}
-bar.addEventListener('click',function(){bar.muted=false;bar.removeAttribute('muted');try{bar.volume=1;}catch(e){}var ov=document.getElementById('overlay');if(ov)ov.style.display='none';if(bar.paused)bar.play().catch(function(){bar.muted=true;if(ov)ov.style.display='block';bar.play().catch(function(){});});});
-var _ov=document.getElementById('overlay');if(_ov){_ov.style.pointerEvents='auto';_ov.style.cursor='pointer';_ov.addEventListener('click',unmute);}
+bar.addEventListener('click',barClick);
 function barClick(){ /* ONE bar click: play UNMUTED now, no second click */
  if(started){bar.muted=false;bar.removeAttribute('muted');try{bar.volume=1;}catch(e){}
-  var ov=document.getElementById('overlay');if(ov)ov.style.display='none';
   if(bar.paused)bar.play().catch(function(){});
   try{if(audio.src&&audio.paused)audio.play().catch(function(){});}catch(e){}
   return;}
  playAvatar(true);}
 barbtn.addEventListener('click',barClick);
 document.getElementById('jit-replay').addEventListener('click',barClick);
-render();if(new URLSearchParams(location.search).get('section')){fresh().then(function(list){if(list){blocks=list;render();}});}else{playAvatar(false);} /* ENTER: muted autoplay (browser rule cold), tap for sound; sections fly, land JustInTime */
+render();if(new URLSearchParams(location.search).get('section')){fresh().then(function(list){if(list){blocks=list;render();}});}else{playAvatar(false);} /* ENTER: muted autoplay (browser rule cold),  sections fly, land JustInTime */
 </script></body></html>
