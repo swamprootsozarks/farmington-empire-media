@@ -33,7 +33,7 @@ th{background:#232019}
 <div class="backrow"><a href="/channels/justin-mark/">← Justin Mark sections</a><a href="/relay/">← All stations</a><a href="/channels/paul-justin/">Paul and Justin</a></div>
 <h1>Justin describes the wiffle ball — the whole build</h1>
 <button id="readbtn" type="button">▶ Read prose to me — tables skipped, word turns orange as Justin speaks</button>
-<p class="small no-read" style="color:#c9c0b2">Reading is prose only: tables, headings, and cards are for looking at and are not read or highlighted. Build 20261215-prose-sync.</p>
+<p class="small no-read" style="color:#c9c0b2">Reading is prose only: tables, headings, and cards are for looking at and are not read or highlighted. Build 20261215-prose-sync2.</p>
 <p>I'm Justin Mark, and this is the whole wiffle ball build, start to finish.</p>
 <h2>The design</h2>
 <p>We're printing a real wiffle ball on the Bambu Lab H2S, in one piece, that you can throw and hit. Two models on MakerWorld. First, the Wiffle Ball Turbo Grip — angled turbo slots and a grip texture on the lower half, rated 4.8, prints in about 3.6 hours and uses about 61 grams of filament. Second, the Wiffle Ball 3-in-1 set — Voronoi, striped, and holed styles in one download, about 4.4 hours and about 60 grams. Pick one, open it in Bambu Studio, and the print profile loads with the H2S already selected.</p>
@@ -140,7 +140,8 @@ function wordIndexAtTime(words,t){
   while(lo<=hi){var mid=(lo+hi)>>1;if(words[mid].start<=t+0.02){ans=mid;lo=mid+1;}else hi=mid-1;}
   return ans;
 }
-var token=0,audio=new Audio(),cache={},current=null,lastScroll=0;
+var token=0,audio=new Audio(),cache={},current=null,lastScroll=0,pending=null,blobUrl=null;
+audio.preload='auto';try{audio.playsInline=true;}catch(e){}
 function clearCur(){if(current){current.classList.remove('cur');current=null;}}
 function setCur(sp){
   if(!sp||sp===current)return;
@@ -155,18 +156,37 @@ function fetchVoice(text){
   return cache[text];
 }
 function stop(){
-  token++;try{audio.pause();}catch(e){}clearCur();
+  token++;pending=null;try{audio.pause();}catch(e){}clearCur();
   btn.textContent='▶ Read prose to me — tables skipped, word turns orange as Justin speaks';
+}
+function blobFromB64(b64){
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  if(blobUrl)try{URL.revokeObjectURL(blobUrl);}catch(e){}
+  blobUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+  return blobUrl;
+}
+function unlockAudio(){
+  /* Must run inside the tap: Android Chrome rejects play() after an
+     async fetch otherwise, which skipped every chunk silently. */
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){if(!unlockAudio.ctx)unlockAudio.ctx=new AC();unlockAudio.ctx.resume();}
+  }catch(e){}
+  try{audio.muted=false;audio.volume=1;}catch(e){}
 }
 function playChunk(i,tk){
   if(tk!==token)return;
   if(i>=chunks.length){stop();return;}
   var ch=chunks[i];
   if(chunks[i+1])fetchVoice(chunks[i+1].text).catch(function(){});
+  btn.textContent='■ Loading Justin voice… tap to stop';
+  setCur(ch.spans[0]); /* orange immediately, before fetch/play */
   fetchVoice(ch.text).then(function(d){
     if(tk!==token)return;
+    if(!d||!d.audio)throw new Error('empty voice');
     var words=alignmentWords(d.alignment);
-    audio.src='data:audio/mpeg;base64,'+d.audio;
+    audio.src=blobFromB64(d.audio);audio.load();
     try{audio.playbackRate=1;}catch(e){}
     var done=false;
     function fin(){if(done)return;done=true;playChunk(i+1,tk);}
@@ -182,13 +202,30 @@ function playChunk(i,tk){
       }
       requestAnimationFrame(tick);
     }
-    audio.play().then(function(){tick();}).catch(function(){fin();});
-  }).catch(function(){if(tk===token)playChunk(i+1,tk);});
+    btn.textContent='■ Reading prose… tap to stop (tables skipped)';
+    tick(); /* highlight even while play() is pending */
+    var pr=audio.play();
+    if(pr&&pr.catch)pr.catch(function(err){
+      if(done||tk!==token)return;
+      done=true;pending={i:i,tk:tk};
+      btn.textContent='▶ Tap again to start Justin voice';
+    });
+  }).catch(function(err){
+    if(tk!==token)return;
+    pending={i:i,tk:tk};
+    btn.textContent='▶ Voice failed ('+((err&&err.message)||'error')+') — tap to retry';
+  });
 }
+function prefetchFirst(){if(chunks[0])fetchVoice(chunks[0].text).catch(function(){});}
+btn.addEventListener('pointerdown',prefetchFirst);
+btn.addEventListener('touchstart',prefetchFirst,{passive:true});
 btn.onclick=function(){
+  unlockAudio();
+  if(pending){var p=pending;pending=null;playChunk(p.i,p.tk);return;}
   if(btn.textContent.indexOf('■')===0){stop();return;}
   var tk=++token;clearCur();
-  btn.textContent='■ Reading prose… tap to stop (tables skipped)';
+  if(chunks[0])setCur(chunks[0].spans[0]);
+  btn.textContent='■ Loading Justin voice… tap to stop';
   playChunk(0,tk);
 };
 })();
