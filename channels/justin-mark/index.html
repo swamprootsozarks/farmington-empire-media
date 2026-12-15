@@ -31,7 +31,7 @@ a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
 .sec.open .sec-summary{display:none}
 .sec-body{display:none;padding:0 1rem 1rem;white-space:pre-wrap}
 .sec.open .sec-body{display:block}
-.sec-detail{display:none;padding:0 1rem .8rem;font-weight:800}
+.sec-detail{display:block;padding:0 1rem .8rem;font-weight:800}
 .sec.selected .sec-detail,.sec.open .sec-detail{display:block}
 .crud{display:none;gap:.35rem;padding:0 1rem .7rem}.sec.menu-open .crud{display:flex}
 .crud button{background:#232019;border:1px solid #35302a;color:#f2ede6;border-radius:6px;padding:.25rem .65rem;cursor:pointer;font:inherit}
@@ -44,10 +44,10 @@ body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,
 #justintime p{color:#c9c0b2;margin:.2rem 0 .6rem}
 </style></head><body>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-one-click · avatar autoplays</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-summary-detail · avatar autoplays</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-one-click" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-summary-detail" autoplay muted playsinline webkit-playsinline preload="auto"></video>
 </div>
 <div id="fly"></div>
 <div id="justintime" class="hidden"><img src="/channels/justin-mark/justin.jpg" alt="Justin Mark"><h1>JustInTime</h1><p id="jit-sub">Justin Mark</p><button id="jit-replay" class="barbtn" type="button">▶ Replay avatar</button></div>
@@ -98,14 +98,15 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-one-click · avatar autoplays';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-summary-detail · avatar autoplays';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
   var btn=document.createElement('button');btn.type='button';btn.className='sec-title';btn.textContent=(i+1)+'. '+head(b).split(':')[0].slice(0,70);
   var mb=document.createElement('button');mb.type='button';mb.className='sec-menu-btn';mb.textContent='☰';mb.onclick=function(e){e.stopPropagation();div.classList.toggle('menu-open');};
   hr.appendChild(btn);hr.appendChild(mb);
-  var sum=document.createElement('div');sum.className='sec-summary';sum.textContent=isBuild(b)?'Tap to expand — the whole build, read aloud word by word.':(lines.join(' ').replace(/https?:\/\/\S+/g,'').trim()).slice(0,180)+'… tap to expand';sum.onclick=function(){btn.onclick();};
+  var sum=document.createElement('div');sum.className='sec-summary';var sumTxt=lines.join(' ').replace(/https?:\/\/\S+/g,'').trim();if(/whole wiffle/i.test(sumTxt))sumTxt='The whole wiffle ball build: Turbo Grip and 3-in-1 models, H2S settings (0.2 mm, 3 walls, 15% infill), TPU 95A on the external spool, physical setup, calibration, load filament, and the print — formatted with cards, table, and steps on the detail page.';sum.textContent=sumTxt.slice(0,320)+(sumTxt.length>320?'…':'')+' Tap to expand.';sum.onclick=function(){btn.onclick();};
+  var det=document.createElement('div');det.className='sec-detail';var da=document.createElement('a');da.href=isBuild(b)?'/channels/wiffle-ball/':('/channels/justin-mark/?section='+encodeURIComponent(b.seq));da.textContent=isBuild(b)?'Open whole wiffle ball build →':'Open section detail →';det.appendChild(da);
   var cr=document.createElement('div');cr.className='crud';
   [['Edit','update'],['Delete','delete'],['+ Add','add']].forEach(function(pair){var bb=document.createElement('button');bb.type='button';bb.textContent=pair[0];bb.onclick=function(e){e.stopPropagation();crud(pair[1],pair[1]==='add'?null:b);};cr.appendChild(bb);});
   var body=document.createElement('div');body.className='sec-body';var text=document.createElement('div');text.textContent=expandText(b);body.appendChild(text);
@@ -113,7 +114,7 @@ function render(){var box=document.getElementById('sections');box.innerHTML='';
    var opening=openEl!==div;document.querySelectorAll('.sec.open').forEach(function(x){x.classList.remove('open');});token++;try{audio.pause();speechSynthesis.cancel();}catch(e){}
    if(!opening){openEl=null;return;}openEl=div;div.classList.add('open');div.scrollIntoView({block:'start',behavior:'smooth'});
    var tk=token;speak(expandText(b),tk,text).then(function(){text.textContent=expandText(b);});};
-  div.appendChild(hr);div.appendChild(sum);div.appendChild(cr);div.appendChild(body);box.appendChild(div);});
+  div.appendChild(hr);div.appendChild(sum);div.appendChild(det);div.appendChild(cr);div.appendChild(body);box.appendChild(div);});
  var want=new URLSearchParams(location.search).get('section');
  if(want){var el=box.querySelector('.sec[data-seq="'+want+'"]');if(el){showSectionsOnly();el.classList.add('selected');el.scrollIntoView({block:'center'});}}}
 function showSectionsOnly(){document.body.classList.add('sections-only');var jt=document.getElementById('justintime');jt.classList.remove('hidden');document.getElementById('jit-sub').textContent='Justin Mark · '+blocks.length+' sections';document.getElementById('sections').classList.remove('hidden');document.getElementById('addsec').classList.remove('hidden');window.scrollTo(0,0);}
@@ -130,7 +131,7 @@ document.getElementById('addsec').onclick=function(){crud('add',null);};
 function fly(tk){var stage=document.getElementById('fly');var i=0;
  blocks.forEach(function(b){fetchVoice(head(b)).catch(function(){});});
  function next(){if(tk!==token)return;if(i>=blocks.length){stage.innerHTML='';showSectionsOnly();return;}
-  var b=blocks[i++];stage.innerHTML='<div class="fly-stage"><div class="fly-card fly-in"><span>'+i+'. </span><span class="ft"></span></div></div>';
+  var b=blocks[i++];stage.innerHTML='<div class="fly-stage"><div class="fly-card fly-in"><span>'+i+'. </span><span class="ft"></span><a class="fly-detail show" href="'+(isBuild(b)?'/channels/wiffle-ball/':('/channels/justin-mark/?section='+encodeURIComponent(b.seq)))+'">'+(isBuild(b)?'Open whole wiffle ball build →':'Open section detail →')+'</a></div></div>';
   var card=stage.querySelector('.fly-card'),ft=stage.querySelector('.ft');
   card.scrollIntoView({block:'center',behavior:'smooth'});
   speak(cleanText(head(b)).slice(0,120),tk,ft).then(function(){if(tk!==token)return;setTimeout(function(){card.classList.remove('fly-in');card.classList.add('fly-out');setTimeout(next,260);},350);});}
