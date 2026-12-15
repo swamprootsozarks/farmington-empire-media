@@ -37,6 +37,9 @@ a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
 .crud button{background:#232019;border:1px solid #35302a;color:#f2ede6;border-radius:6px;padding:.25rem .65rem;cursor:pointer;font:inherit}
 .crud button:hover{color:#ff7a1a}
 .typed .w{opacity:0;transition:opacity .12s}.typed .w.on{opacity:1}.typed .w.cur{color:#ff7a1a;font-weight:800}
+/* Detail read (Paul Dec 15): ALL text visible, only current word orange */
+.sec-body .typed .w{opacity:1}
+.sec-body .typed .w.cur{color:#ff7a1a;font-weight:800;background:rgba(255,122,26,.16);border-radius:3px}
 body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,body.sections-only #showsec{display:none}
 #justintime{text-align:center;padding:1rem 0 .4rem}
 #justintime img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid #d9a441}
@@ -44,10 +47,10 @@ body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,
 #justintime p{color:#c9c0b2;margin:.2rem 0 .6rem}
 </style></head><body>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-summary-detail · avatar autoplays</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-orange-read · avatar autoplays</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-summary-detail" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-orange-read" autoplay muted playsinline webkit-playsinline preload="auto"></video>
 </div>
 <div id="fly"></div>
 <div id="justintime" class="hidden"><img src="/channels/justin-mark/justin.jpg" alt="Justin Mark"><h1>JustInTime</h1><p id="jit-sub">Justin Mark</p><button id="jit-replay" class="barbtn" type="button">▶ Replay avatar</button></div>
@@ -69,7 +72,8 @@ function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" 
 function head(b){return String(b.text||'').trim().split('\n').filter(function(x){return x.trim();})[0]||'Section';}
 function fetchVoice(text){var clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);if(!voiceCache[clean])voiceCache[clean]=fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:clean})}).then(function(r){if(!r.ok)throw 0;return r.json();});return voiceCache[clean];}
 function typed(el,text){el.classList.add('typed');el.innerHTML='';var spans=[];String(text).split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))el.appendChild(document.createTextNode(' '));else{var s=document.createElement('span');s.className='w';s.textContent=p;el.appendChild(s);spans.push(s);}});return spans;}
-function reveal(spans,f){var n=Math.ceil(f*spans.length);spans.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n-1);});var c=spans[n-1];if(c&&n%6===0)try{c.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
+var lastRevealScroll=0;
+function reveal(spans,f){var n=Math.max(1,Math.ceil(f*spans.length));spans.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n-1);});var c=spans[n-1];if(!c)return;var now=Date.now();if(now-lastRevealScroll<450)return;try{var r=c.getBoundingClientRect(),vh=window.innerHeight||600;if(r.top<vh*0.28||r.bottom>vh*0.72){lastRevealScroll=now;c.scrollIntoView({block:'center',behavior:'smooth'});}}catch(e){}}
 function speak(text,tk,el){var clean=cleanText(text);var spans=el?typed(el,clean):null;
  var words=clean.split(/\s+/).filter(Boolean),chunks=[],cur='';
  clean.split(/(?<=[.!?])\s+/).forEach(function(sent){if((cur+' '+sent).trim().length>700&&cur){chunks.push(cur.trim());cur=sent;}else cur=(cur+' '+sent).trim();});
@@ -98,7 +102,7 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-summary-detail · avatar autoplays';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-orange-read · avatar autoplays';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
