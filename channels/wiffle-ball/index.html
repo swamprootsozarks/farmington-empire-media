@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Whole Wiffle Ball Build — Justin Mark — Farmington Empire Media</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4927186515339918" crossorigin="anonymous"></script>
+<style>
+body{margin:0;background:#121110;color:#f2ede6;font-family:system-ui,sans-serif;line-height:1.65}
+main{max-width:900px;margin:0 auto;padding:1rem 1.25rem 3rem}
+a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
+#hamb{position:fixed;top:.6rem;right:.6rem;z-index:99;background:#c8451b;color:#fff;border:0;border-radius:6px;font-size:1.3rem;padding:.35rem .8rem;cursor:pointer}
+#hmenu{position:fixed;top:3.2rem;right:.6rem;z-index:99;background:#1b1917;border:1px solid #35302a;border-radius:8px;padding:.8rem 1rem;min-width:200px}
+#hmenu a{display:block;padding:.35rem 0;text-decoration:none;color:#f2ede6;font-weight:600}
+#hmenu a:hover{color:#ff7a1a}.hidden{display:none}
+h1{line-height:1.1}h2{border-bottom:3px solid #c8451b;padding-bottom:.35rem;margin-top:2.2rem}
+.card{background:#1b1917;border:1px solid #35302a;border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+.warn{border-left:4px solid #d9a441;background:#232019;padding:.8rem 1rem;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #35302a;padding:.55rem .7rem;text-align:left}
+audio{width:100%}
+</style></head><body>
+<button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
+<nav id="hmenu" class="hidden">
+<a href="/relay/">← All stations</a>
+<a href="/channels/justin-mark/">Justin Mark</a>
+<a href="/channels/paul-justin/">Paul and Justin</a>
+<a href="/">Home</a>
+</nav>
+<main>
+<p><a href="/channels/justin-mark/">← Justin Mark</a> · <a href="/channels/paul-justin/">Paul and Justin</a></p>
+<h1>Justin describes the wiffle ball — the whole build</h1>
+<p><audio controls src="../justin-mark/justin-wiffle-full.mp3"></audio></p>
+<p>I'm Justin Mark, and this is the whole wiffle ball build, start to finish.</p>
+<h2>The design</h2>
+<p>We're printing a real wiffle ball on the Bambu Lab H2S, in one piece, that you can throw and hit. Two models on MakerWorld. First, the Wiffle Ball Turbo Grip — angled turbo slots and a grip texture on the lower half, rated 4.8, prints in about 3.6 hours and uses about 61 grams of filament. Second, the Wiffle Ball 3-in-1 set — Voronoi, striped, and holed styles in one download, about 4.4 hours and about 60 grams. Pick one, open it in Bambu Studio, and the print profile loads with the H2S already selected.</p>
+<div class="card"><h3>Wiffle Ball Turbo Grip</h3><p>About <b>3.6 hours</b>, about <b>61 g</b>.</p><p><a href="https://makerworld.com/en/models/487847-wiffle-ball-turbo-grip" target="_blank" rel="noopener">Open on MakerWorld</a></p></div>
+<div class="card"><h3>Wiffle Ball — 3-in-1 set</h3><p>Voronoi, striped, and holed. About <b>4.4 hours</b>, about <b>60 g</b>.</p><p><a href="https://makerworld.com/en/models/532170-wiffle-ball-airless-baseball" target="_blank" rel="noopener">Open on MakerWorld</a></p></div>
+<h2>The settings</h2>
+<table><tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Layer height</td><td>0.2 mm</td></tr><tr><td>Walls</td><td>3</td></tr>
+<tr><td>Infill</td><td>15%</td></tr><tr><td>Supports</td><td>From the build plate, tree style</td></tr></table>
+<p>That's the profile that ships with both models — don't freestyle it on the first print.</p>
+<h2>The filament — the one thing that matters</h2>
+<div class="warn"><b>TPU 95A if the ball is going to be hit.</b> TPU flexes when the bat connects. PLA is stiff and shatters — the designer's own warning. PLA is fine only if the ball is for show.</div>
+<p>Feed the TPU from the <b>external spool holder</b>, not the AMS — soft filament jams in the AMS. The H2S is the single-nozzle printer in the H2 line, build volume 340 × 320 × 340 mm, so a full-size ball fits with room to spare.</p>
+<h2>Physical setup</h2>
+<ol>
+<li>Do not plug in the power until assembly is complete. The printer weighs 30 kg (66 lbs) — two people to lift it onto a stable surface.</li>
+<li>Unbox, remove straps and clip fasteners, accessory box, foam, and moisture bag.</li>
+<li>Unlock the heatbed: remove the four red-marked screws and fixtures, lift the build plate, remove its protective foam, set the plate back. Leave the foam under the heatbed — it comes out after calibration.</li>
+<li>Unlock the toolhead: cut zip ties near it — do not cut the belt — pull it toward the front door, remove foam and protective film, close the top cover glass.</li>
+<li>Install the external spool holder on the printer's corner.</li>
+<li>Install the safety key from the rear panel into the slot above the power socket — the printer will not power on without it.</li>
+<li>Power cord into a grounded outlet, flip the switch on.</li>
+</ol>
+<h2>First calibration</h2>
+<p>Follow the on-screen wizard: initial settings, bed leveling, vibration, flow. Order matters, and the heatbed rises slowly — that is normal. After calibration, remove the foam pieces under the heatbed.</p>
+<h2>Load filament</h2>
+<p>PTFE tube from the spool holder coupler to the printer coupler, pushed in until it stops. Push the TPU into the tube until it enters the extruder and can't move forward. Bind the printer in Bambu Handy by scanning the QR code, or in Bambu Studio.</p>
+<h2>The print</h2>
+<p>Slice it with the settings above, send it to the H2S, and let it finish without opening the door — about 3.6 hours for the Turbo Grip. Pop it off the plate, clean the support marks, check the holes are clean, and throw it. If it cracks, your filament or settings are wrong, not the design.</p>
+<p>That's the whole build. Models, settings, TPU, setup, calibration, print. I'm Justin Mark — now go make one.</p>
+</main></body></html>
