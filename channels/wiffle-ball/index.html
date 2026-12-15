@@ -33,7 +33,7 @@ th{background:#232019}
 <div class="backrow"><a href="/channels/justin-mark/">← Justin Mark sections</a><a href="/relay/">← All stations</a><a href="/channels/paul-justin/">Paul and Justin</a></div>
 <h1>Justin describes the wiffle ball — the whole build</h1>
 <button id="readbtn" type="button">▶ Read prose to me — tables skipped, word turns orange as Justin speaks</button>
-<p class="small no-read" style="color:#c9c0b2">Reading is prose only: tables, headings, and cards are for looking at and are not read or highlighted. Build 20261215-prose-sync2.</p>
+<p class="small no-read" style="color:#c9c0b2">Reading is prose only: tables, headings, and cards are for looking at and are not read or highlighted. Build 20261215-prose-sync3.</p>
 <p>I'm Justin Mark, and this is the whole wiffle ball build, start to finish.</p>
 <h2>The design</h2>
 <p>We're printing a real wiffle ball on the Bambu Lab H2S, in one piece, that you can throw and hit. Two models on MakerWorld. First, the Wiffle Ball Turbo Grip — angled turbo slots and a grip texture on the lower half, rated 4.8, prints in about 3.6 hours and uses about 61 grams of filament. Second, the Wiffle Ball 3-in-1 set — Voronoi, striped, and holed styles in one download, about 4.4 hours and about 60 grams. Pick one, open it in Bambu Studio, and the print profile loads with the H2S already selected.</p>
@@ -173,7 +173,9 @@ function unlockAudio(){
     var AC=window.AudioContext||window.webkitAudioContext;
     if(AC){if(!unlockAudio.ctx)unlockAudio.ctx=new AC();unlockAudio.ctx.resume();}
   }catch(e){}
-  try{audio.muted=false;audio.volume=1;}catch(e){}
+  try{audio.muted=false;audio.volume=1;
+    if(audio.paused&&!pending){audio.src='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';var p=audio.play();if(p&&p.catch)p.catch(function(){});}
+  }catch(e){}
 }
 function playChunk(i,tk){
   if(tk!==token)return;
