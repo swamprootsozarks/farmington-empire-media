@@ -39,8 +39,8 @@ a:hover,.sec-title:hover,.bar:hover,.crud button:hover,.sec-menu-btn:hover,.fly-
 #addsec{margin:.6rem 0}
 .fly-stage{min-height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:.6rem}
 .fly-card{background:#232019;border:2px solid #d9a441;border-radius:12px;padding:1.1rem 1.3rem;font-weight:800;font-size:1.25rem;text-align:center;max-width:92%;overflow-wrap:anywhere;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.fly-in{animation:flyIn .55s cubic-bezier(.2,.9,.25,1.2) both}
-.fly-out{animation:flyOut .45s ease-in both}
+.fly-in{animation:flyIn .28s cubic-bezier(.2,.9,.25,1.2) both}
+.fly-out{animation:flyOut .24s ease-in both}
 @keyframes flyIn{from{transform:translateX(110%) rotate(2deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
 @keyframes flyOut{from{transform:translateX(0);opacity:1}to{transform:translateX(-110%) rotate(-2deg);opacity:0}}
 .sec.current{border-color:#d9a441;background:rgba(217,164,65,.12)}
@@ -58,8 +58,8 @@ a:hover,.sec-title:hover,.bar:hover,.crud button:hover,.sec-menu-btn:hover,.fly-
 <a href="/relay/">Tools</a>
 </nav>
 <main>
-<p id="count">ESP32 — loading sections… · build 20261215-autoplay-detail</p>
-<button id="introbar" class="bar" type="button">▶ Play intro — hear sections</button>
+<p id="count">ESP32 — loading sections… · build 20261215-fast-flyin</p>
+<button id="introbar" class="bar" type="button">▶ Hear sections — fast fly-in</button>
 <div id="stage"></div>
 <button id="showsec" class="bar" type="button">Show sections</button>
 <div id="sections" class="hidden"></div>
@@ -86,16 +86,16 @@ function detailFor(b,head){
   }
   return{href:location.pathname+'?section='+encodeURIComponent(b&&b.seq!=null?b.seq:''),label:'Open section detail →'};
 }
-const audio=new Audio(); let openEl=null, introVideoId=null, blocks=[], seqToken=0, playing=false, autoStarted=false;
-const introReady=fetch('/relay/intro').then(r=>r.json()).then(d=>{const i=(d.intros||{})[station]; if(i&&i.videoId)introVideoId=i.videoId;}).catch(()=>{});
+const audio=new Audio(); let openEl=null, blocks=[], seqToken=0, playing=false, autoStarted=false;
+const voiceCache=new Map();
+function fetchVoice(text,speaker){const clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);const key=speaker+'|'+clean;if(!voiceCache.has(key))voiceCache.set(key,fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:speaker,text:clean})}).then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.json();}));return voiceCache.get(key);}
 const wantSection=new URLSearchParams(location.search).get('section');
 function stopAll(){seqToken++;playing=false;try{audio.pause();audio.currentTime=0;}catch(e){}try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});const _f=document.getElementById('flymount');if(_f)_f.innerHTML='';document.querySelectorAll('.sec.current').forEach(x=>x.classList.remove('current'));}
 function speakWait(text,speaker,token){
-  return fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:speaker,text:String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900)})})
-   .then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.json();})
+  return fetchVoice(text,speaker)
    .then(d=>new Promise(resolve=>{
      if(token!==seqToken)return resolve();
-     audio.src='data:audio/mpeg;base64,'+d.audio;
+     audio.src='data:audio/mpeg;base64,'+d.audio;try{audio.playbackRate=1.12;}catch(e){}
      let done=false; const fin=()=>{if(!done){done=true;resolve();}};
      audio.onended=fin; audio.onerror=fin;
      audio.play().then(()=>{const dur=isFinite(audio.duration)&&audio.duration>0?audio.duration*1000+600:8000;setTimeout(fin,Math.min(dur,30000));}).catch(()=>setTimeout(fin,Math.max(1800,String(text).split(/\s+/).length*450)));
@@ -105,9 +105,10 @@ function speakWait(text,speaker,token){
      try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text).slice(0,900));u.onend=resolve;u.onerror=resolve;speechSynthesis.speak(u);setTimeout(resolve,Math.max(1800,String(text).split(/\s+/).length*450));}catch(e){resolve();}
    }));
 }
-function ensureStage(){const st=document.getElementById('stage');if(!document.getElementById('avatarmount')){const a=document.createElement('div');a.id='avatarmount';st.appendChild(a);}if(!document.getElementById('flymount')){const f=document.createElement('div');f.id='flymount';st.appendChild(f);}return st;}
+function ensureStage(){const st=document.getElementById('stage');const a=document.getElementById('avatarmount');if(a)a.remove();if(!document.getElementById('flymount')){const f=document.createElement('div');f.id='flymount';st.appendChild(f);}return st;}
 async function flySections(token){
   ensureStage();const stage=document.getElementById('flymount');
+  blocks.forEach(b=>{const h=String(b.text||'').trim().split('\n').filter(x=>x.trim())[0];if(h)fetchVoice(h,owner).catch(()=>{});}); // prefetch: fast, fresh titles
   const secs=[...document.querySelectorAll('.sec')];
   for(let i=0;i<blocks.length;i++){
     if(token!==seqToken)return;
@@ -129,10 +130,10 @@ async function flySections(token){
     await speakWait(head,owner,token);
     if(token!==seqToken)return;
     dl.classList.add('show');
-    await new Promise(r=>setTimeout(r,1400));
+    await new Promise(r=>setTimeout(r,550));
     if(token!==seqToken)return;
     card.classList.remove('fly-in');card.classList.add('fly-out');
-    await new Promise(r=>setTimeout(r,470));
+    await new Promise(r=>setTimeout(r,260));
     if(token!==seqToken)return;
     stage.innerHTML='';
   }
@@ -141,20 +142,13 @@ async function flySections(token){
 }
 document.getElementById('showsec').onclick=()=>{const sec=document.getElementById('sections'),add=document.getElementById('addsec');const show=sec.classList.contains('hidden');sec.classList.toggle('hidden',!show);add.classList.toggle('hidden',!show);document.getElementById('showsec').textContent=show?'Hide sections':'Show sections';};
 function startIntro(){
-  if(playing){stopAll();document.getElementById('introbar').textContent='▶ Play intro — hear sections';return;}
+  if(playing){stopAll();document.getElementById('introbar').textContent='▶ Hear sections — fast fly-in';return;}
   stopAll(); playing=true; const token=seqToken;
   document.getElementById('sections').classList.add('hidden');document.getElementById('addsec').classList.add('hidden');document.getElementById('showsec').textContent='Show sections';
   document.getElementById('introbar').textContent='■ Stop';
   ensureStage(); window.scrollTo(0,0);
-  const thenFly=()=>{if(token===seqToken)flySections(token).then(()=>{if(token===seqToken)document.getElementById('introbar').textContent='▶ Play intro — hear sections';});};
-  if(introVideoId){
-    let v=document.getElementById('avatarvideo');
-    if(!v){v=document.createElement('video');v.id='avatarvideo';v.controls=true;v.playsInline=true;v.autoplay=true;v.style.cssText='width:100%;max-height:52vh;background:#000;border-radius:8px';v.src='/relay/video/'+introVideoId;document.getElementById('avatarmount').appendChild(v);}
-    let done=false; const fin=()=>{if(!done&&token===seqToken){done=true;thenFly();}};
-    v.onended=fin; v.onerror=fin; try{v.currentTime=0;}catch(e){}
-    v.muted=false;
-    v.play().catch(()=>{v.muted=true;document.getElementById('introbar').textContent='■ Stop — tap video for sound';v.play().catch(()=>{});const un=()=>{v.muted=false;document.removeEventListener('pointerdown',un);};document.addEventListener('pointerdown',un);});
-  }else thenFly();
+  // Dec 15 Paul: NO avatar show/play on enter — sections fly in fast, spoken.
+  flySections(token).then(()=>{if(token===seqToken){playing=false;document.getElementById('introbar').textContent='▶ Hear sections — fast fly-in';}});
 }
 document.getElementById('introbar').onclick=()=>startIntro();
 async function crud(action,b){
@@ -170,14 +164,14 @@ async function crud(action,b){
   const r=await fetch('/relay/section',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,station,id:b?b.id:undefined,title:t,text,person})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok){alert('Section '+action+' failed: '+(d.error||r.status));return;}
-  stopAll(); done=false; connect();
+  stopAll(); done=false; lastSyncKey=''; autoStarted=false; connect();
 }
 document.getElementById('addsec').onclick=()=>crud('add',null);
 function render(list){
   blocks=list;
   const box=document.getElementById('sections');
-  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-autoplay-detail';
-  if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';if(!wantSection&&!autoStarted){autoStarted=true;Promise.race([introReady,new Promise(r=>setTimeout(r,1500))]).then(()=>{if(!playing)startIntro();});}return;}
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-fast-flyin';
+  if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
   box.innerHTML='';
   blocks.forEach((b,i)=>{
     const lines=String(b.text||'').trim().split('\n').filter(x=>x.trim());
@@ -232,18 +226,23 @@ function render(list){
     if(el){document.getElementById('sections').classList.remove('hidden');document.getElementById('addsec').classList.remove('hidden');document.getElementById('showsec').textContent='Hide sections';el.classList.add('selected');el.scrollIntoView({block:'center'});}
   }else if(!autoStarted){
     autoStarted=true;
-    Promise.race([introReady,new Promise(r=>setTimeout(r,1500))]).then(()=>{if(!playing)startIntro();});
+    if(!playing)startIntro(); // fresh sync just landed: fly in fast, no avatar
   }
 }
-let done=false;
+let done=false,lastSyncKey='';
 function connect(){
   const ws=new WebSocket('wss://'+location.host+'/relay');
   ws.onopen=()=>{ws.send(JSON.stringify({type:'hello',person}));ws.send(JSON.stringify({type:'sync-request',station,afterSeq:0}));};
   ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type!=='sync-blocks'||m.station!==station)return;
-    done=true;
-    render((m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq));
+    const list=(m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq);
+    const key=list.map(b=>b.id+'|'+String(b.text||'').length).join(',');
+    if(done&&key===lastSyncKey){ws.close();return;}
+    const changed=done&&key!==lastSyncKey;
+    done=true;lastSyncKey=key;
+    if(changed&&playing){stopAll();playing=false;autoStarted=false;}
+    render(list);
     ws.close();};
-  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-autoplay-detail';};
+  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-fast-flyin';};
 }
-connect(); setTimeout(()=>{if(!done)connect();},2500); setTimeout(()=>{if(!done)connect();},6000);
+connect(); setTimeout(connect,1800); setTimeout(()=>{if(!done)connect();},5000); // second fresh sync heals any stale first response
 </script></body></html>
