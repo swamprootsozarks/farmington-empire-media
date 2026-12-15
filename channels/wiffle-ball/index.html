@@ -4,16 +4,23 @@
 <style>
 body{margin:0;background:#121110;color:#f2ede6;font-family:system-ui,sans-serif;line-height:1.65}
 main{max-width:900px;margin:0 auto;padding:1rem 1.25rem 3rem}
-a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
+a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ffb020}
 #hamb{position:fixed;top:.6rem;right:.6rem;z-index:99;background:#c8451b;color:#fff;border:0;border-radius:6px;font-size:1.3rem;padding:.35rem .8rem;cursor:pointer}
 #hmenu{position:fixed;top:3.2rem;right:.6rem;z-index:99;background:#1b1917;border:1px solid #35302a;border-radius:8px;padding:.8rem 1rem;min-width:200px}
 #hmenu a{display:block;padding:.35rem 0;text-decoration:none;color:#f2ede6;font-weight:600}
-#hmenu a:hover{color:#ff7a1a}.hidden{display:none}
+#hmenu a:hover{color:#ffb020}.hidden{display:none}
 h1{line-height:1.1}h2{border-bottom:3px solid #c8451b;padding-bottom:.35rem;margin-top:2.2rem}
 .card{background:#1b1917;border:1px solid #35302a;border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
 .warn{border-left:4px solid #d9a441;background:#232019;padding:.8rem 1rem;border-radius:0 8px 8px 0}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #35302a;padding:.55rem .7rem;text-align:left}
 audio{width:100%}
+th{background:#232019}
+.backrow{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.backrow a{background:#232019;border:2px solid #d9a441;border-radius:8px;padding:.55rem .9rem;font-weight:800;text-decoration:none}
+.backrow a:hover{color:#ffb020;border-color:#ffb020;outline:2px solid #ffb020}
+#readbtn{width:100%;background:#232019;border:2px solid #d9a441;color:#f2ede6;border-radius:10px;padding:.85rem 1rem;font:inherit;font-weight:800;cursor:pointer;margin:.6rem 0}
+#readbtn:hover{color:#ffb020;border-color:#ffb020;outline:2px solid #ffb020}
+.w.cur{color:#ffb020;font-weight:800;background:rgba(255,176,32,.20);border-radius:3px}
 </style></head><body>
 <button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
 <nav id="hmenu" class="hidden">
@@ -23,12 +30,16 @@ audio{width:100%}
 <a href="/">Home</a>
 </nav>
 <main>
-<p><a href="/channels/justin-mark/">← Justin Mark</a> · <a href="/channels/paul-justin/">Paul and Justin</a></p>
+<div class="backrow"><a href="/channels/justin-mark/">← Justin Mark sections</a><a href="/relay/">← All stations</a><a href="/channels/paul-justin/">Paul and Justin</a></div>
 <h1>Justin describes the wiffle ball — the whole build</h1>
-<p><audio controls src="../justin-mark/justin-wiffle-full.mp3"></audio></p>
+<button id="readbtn" type="button">▶ Read to me — word turns orange as Justin speaks</button>
+<p><audio id="voice" controls preload="metadata" src="../justin-mark/justin-wiffle-full.mp3"></audio></p>
 <p>I'm Justin Mark, and this is the whole wiffle ball build, start to finish.</p>
 <h2>The design</h2>
 <p>We're printing a real wiffle ball on the Bambu Lab H2S, in one piece, that you can throw and hit. Two models on MakerWorld. First, the Wiffle Ball Turbo Grip — angled turbo slots and a grip texture on the lower half, rated 4.8, prints in about 3.6 hours and uses about 61 grams of filament. Second, the Wiffle Ball 3-in-1 set — Voronoi, striped, and holed styles in one download, about 4.4 hours and about 60 grams. Pick one, open it in Bambu Studio, and the print profile loads with the H2S already selected.</p>
+<table><tr><th>Model</th><th>Style</th><th>Print time</th><th>Filament</th></tr>
+<tr><td>Wiffle Ball Turbo Grip</td><td>Angled turbo slots, grip texture, rated 4.8</td><td>About 3.6 hours</td><td>About 61 g</td></tr>
+<tr><td>Wiffle Ball 3-in-1 set</td><td>Voronoi, striped, holed</td><td>About 4.4 hours</td><td>About 60 g</td></tr></table>
 <div class="card"><h3>Wiffle Ball Turbo Grip</h3><p>About <b>3.6 hours</b>, about <b>61 g</b>.</p><p><a href="https://makerworld.com/en/models/487847-wiffle-ball-turbo-grip" target="_blank" rel="noopener">Open on MakerWorld</a></p></div>
 <div class="card"><h3>Wiffle Ball — 3-in-1 set</h3><p>Voronoi, striped, and holed. About <b>4.4 hours</b>, about <b>60 g</b>.</p><p><a href="https://makerworld.com/en/models/532170-wiffle-ball-airless-baseball" target="_blank" rel="noopener">Open on MakerWorld</a></p></div>
 <h2>The settings</h2>
@@ -38,6 +49,9 @@ audio{width:100%}
 <p>That's the profile that ships with both models — don't freestyle it on the first print.</p>
 <h2>The filament — the one thing that matters</h2>
 <div class="warn"><b>TPU 95A if the ball is going to be hit.</b> TPU flexes when the bat connects. PLA is stiff and shatters — the designer's own warning. PLA is fine only if the ball is for show.</div>
+<table><tr><th>Filament</th><th>Use</th><th>Feed from</th></tr>
+<tr><td>TPU 95A</td><td>Ball will be hit — flexes on bat contact</td><td>External spool holder</td></tr>
+<tr><td>PLA</td><td>Display only — stiff, shatters</td><td>—</td></tr></table>
 <p>Feed the TPU from the <b>external spool holder</b>, not the AMS — soft filament jams in the AMS. The H2S is the single-nozzle printer in the H2 line, build volume 340 × 320 × 340 mm, so a full-size ball fits with room to spare.</p>
 <h2>Physical setup</h2>
 <ol>
@@ -56,4 +70,54 @@ audio{width:100%}
 <h2>The print</h2>
 <p>Slice it with the settings above, send it to the H2S, and let it finish without opening the door — about 3.6 hours for the Turbo Grip. Pop it off the plate, clean the support marks, check the holes are clean, and throw it. If it cracks, your filament or settings are wrong, not the design.</p>
 <p>That's the whole build. Models, settings, TPU, setup, calibration, print. I'm Justin Mark — now go make one.</p>
-</main></body></html>
+</main>
+<script>
+/* Orange reading (Paul Dec 15): every word, in order, current word
+   orange #ffb020 synced to Justin's audio; tables/cards stay formatted.
+   Weighted timing (length + punctuation), advance max 1 word/frame. */
+(function(){
+var spans=[];
+function wrap(node){
+  if(node.nodeType===3){
+    if(!node.textContent.trim())return;
+    var frag=document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach(function(part){
+      if(!part)return;
+      if(/^\s+$/.test(part))frag.appendChild(document.createTextNode(' '));
+      else{var sp=document.createElement('span');sp.className='w';sp.textContent=part;frag.appendChild(sp);spans.push(sp);}
+    });
+    node.parentNode.replaceChild(frag,node);return;
+  }
+  if(node.nodeType!==1)return;
+  if(/^(A|BUTTON|AUDIO|SCRIPT|STYLE|NAV)$/.test(node.tagName))return;
+  Array.prototype.slice.call(node.childNodes).forEach(wrap);
+}
+wrap(document.querySelector('main'));
+var cum=[],total=0;
+spans.forEach(function(sp){var w=sp.textContent||'';total+=3+Math.min(10,w.length)+(/[.!?]$/.test(w)?7:/[,;:]$/.test(w)?3:0);cum.push(total);});
+var shown=-1,lastScroll=0,audio=document.getElementById('voice'),btn=document.getElementById('readbtn');
+function setIndex(n){
+  n=Math.max(0,Math.min(spans.length-1,n));
+  if(shown>=0&&n>shown+1)n=shown+1; /* never skip a word */
+  if(n===shown)return;
+  if(shown>=0&&spans[shown])spans[shown].classList.remove('cur');
+  shown=n;var c=spans[n];if(!c)return;c.classList.add('cur');
+  var now=Date.now();if(now-lastScroll<600)return;
+  try{var r=c.getBoundingClientRect(),vh=window.innerHeight||600;
+    if(r.top<vh*0.28||r.bottom>vh*0.72){lastScroll=now;c.scrollIntoView({block:'center',behavior:'auto'});}}catch(e){}
+}
+function tick(){
+  if(!audio.paused&&isFinite(audio.duration)&&audio.duration>0){
+    var target=(audio.currentTime/audio.duration)*total,k=0;
+    while(k<cum.length-1&&cum[k]<=target)k++;
+    setIndex(k);
+  }
+  if(!audio.paused&&!audio.ended)requestAnimationFrame(tick);
+}
+audio.addEventListener('play',function(){btn.textContent='■ Reading… tap to stop';requestAnimationFrame(tick);});
+audio.addEventListener('pause',function(){btn.textContent='▶ Read to me — word turns orange as Justin speaks';});
+audio.addEventListener('ended',function(){if(shown>=0&&spans[shown])spans[shown].classList.remove('cur');shown=-1;});
+btn.onclick=function(){if(audio.paused){audio.play().catch(function(){});}else audio.pause();};
+})();
+</script>
+</body></html>
