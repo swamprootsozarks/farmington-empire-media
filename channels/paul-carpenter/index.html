@@ -46,6 +46,8 @@ a:hover,.sec-title:hover,.bar:hover,.crud button:hover,.sec-menu-btn:hover,.fly-
 .sec.current{border-color:#d9a441;background:rgba(217,164,65,.12)}
 #stage,#avatarmount,#sections{scroll-margin-top:12px}
 #avatarvideo{display:block;object-fit:contain}
+#avatarwrap{position:relative}
+#unmute{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(200,69,27,.94);color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;z-index:5}
 </style></head><body>
 <button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
 <nav id="hmenu" class="hidden">
@@ -60,7 +62,7 @@ a:hover,.sec-title:hover,.bar:hover,.crud button:hover,.sec-menu-btn:hover,.fly-
 <a href="/relay/">Tools</a>
 </nav>
 <main>
-<p id="count">Paul and Carpenter — loading sections… · build 20261215-tap-autoplay</p>
+<p id="count">Paul and Carpenter — loading sections… · build 20261215-muted-autoplay</p>
 <button id="introbar" class="bar" type="button">▶ Play avatar — hear current sections</button>
 <div id="stage"></div>
 <button id="showsec" class="bar" type="button">Show sections</button>
@@ -149,23 +151,38 @@ let avatarIntroVid=null;
 function makeAvatarVideo(vid){
   ensureStage();const mount=document.getElementById('avatarmount');
   let v=document.getElementById('avatarvideo');
-  if(!v||v.dataset.vid!==vid){mount.innerHTML='';v=document.createElement('video');v.id='avatarvideo';v.dataset.vid=vid;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.muted=true;v.preload='auto';v.src='/relay/video/'+vid;v.style.cssText='display:none;width:100%;max-height:42vh;background:#000;border-radius:8px;margin:.4rem 0';mount.appendChild(v);try{v.load();}catch(e){}}
+  if(!v||v.dataset.vid!==vid){
+    mount.innerHTML='';
+    const wrap=document.createElement('div');wrap.id='avatarwrap';wrap.style.display='none';
+    v=document.createElement('video');v.id='avatarvideo';v.dataset.vid=vid;
+    v.controls=false;v.removeAttribute('controls');v.playsInline=true;
+    v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+    v.muted=true;v.setAttribute('muted','');v.preload='auto';
+    v.poster=(owner==='justin')?'/channels/justin-mark/justin.jpg':'/relay/paul.jpg';
+    v.src='/relay/video/'+vid;
+    v.style.cssText='width:100%;max-height:42vh;background:#000;border-radius:8px;margin:.4rem 0';
+    const ub=document.createElement('button');ub.id='unmute';ub.type='button';ub.textContent='🔊 Tap for sound';
+    const unmute=e=>{if(e)e.stopPropagation();v.muted=false;try{v.volume=1;}catch(err){}ub.style.display='none';if(v.paused)v.play().catch(()=>{v.muted=true;ub.style.display='block';});};
+    ub.onclick=unmute;v.onclick=()=>{if(v.muted)unmute();};
+    wrap.appendChild(v);wrap.appendChild(ub);mount.appendChild(wrap);
+    try{v.load();}catch(e){}
+  }
   avatarIntroVid=vid;return v;
 }
 async function preloadAvatar(){ // enter: fetch + create hidden video only, nothing shown/plays
   try{const r=await fetch('/relay/intro',{cache:'no-store'});const d=await r.json();const intro=(d.intros||{})[station];if(intro&&intro.videoId)makeAvatarVideo(intro.videoId);}catch(e){}
 }
-function startAvatarSync(){ // MUST run synchronously inside the bar click, before any await/fetch, or Android drops the tap gesture
+function startAvatarSync(){ // synchronous in bar click; MUTED play is guaranteed on Android Chrome, tap overlay unmutes
   const v=document.getElementById('avatarvideo');
   if(!v)return null;
-  v.style.display='block';
+  const wrap=document.getElementById('avatarwrap');if(wrap)wrap.style.display='block';
+  const ub=document.getElementById('unmute');if(ub)ub.style.display='block';
   try{window.scrollTo({top:Math.max(0,v.getBoundingClientRect().top+window.scrollY-8)});}catch(e){}
   scrollTopOf(v);
-  try{v.currentTime=0;}catch(e){}
-  v.muted=false;try{v.volume=1;}catch(e){}
-  let p;
-  try{p=v.play();}catch(e){p=Promise.reject(e);}
-  if(p&&p.catch)p=p.catch(()=>{v.muted=true;return v.play().then(()=>{setTimeout(()=>{try{v.muted=false;if(v.paused){v.muted=true;v.play().catch(()=>{});}}catch(e){}},350);});});
+  try{if(v.readyState>0)v.currentTime=0;}catch(e){}
+  v.muted=true;v.setAttribute('muted','');
+  let p;try{p=v.play();}catch(e){p=Promise.reject(e);}
+  if(p&&p.catch)p=p.catch(()=>{try{v.load();}catch(e){}return v.play();});
   return {v:v,promise:p};
 }
 async function playAvatar(token,started){
@@ -180,14 +197,14 @@ async function startIntro(){
   stopAll(); playing=true; const token=seqToken;
   document.getElementById('sections').classList.add('hidden');document.getElementById('addsec').classList.add('hidden');document.getElementById('showsec').textContent='Show sections';
   bar.textContent='■ Stop'; ensureStage(); window.scrollTo(0,0);
-  document.getElementById('count').textContent=title+' — loading current sections… · build 20261215-tap-autoplay';
+  document.getElementById('count').textContent=title+' — loading current sections… · build 20261215-muted-autoplay';
   const started=startAvatarSync(); // synchronous in click handler: play() before any async sync
   const freshP=connectFresh(); // fresh sync in parallel: deleted never fly
   await playAvatar(token,started); // avatar plays first, stays up
   if(token!==seqToken)return;
   const fresh=await freshP;
   if(token!==seqToken)return;
-  if(!fresh){playing=false;bar.textContent='▶ Play avatar — hear current sections';document.getElementById('count').textContent=title+' — could not load current sections, tap bar again · build 20261215-tap-autoplay';return;}
+  if(!fresh){playing=false;bar.textContent='▶ Play avatar — hear current sections';document.getElementById('count').textContent=title+' — could not load current sections, tap bar again · build 20261215-muted-autoplay';return;}
   render(fresh);
   await flySections(token); // then CURRENT sections fly in spoken
   if(token===seqToken){playing=false;bar.textContent='▶ Play avatar — hear current sections';showSectionsPage();} // spoken done -> sections page automatically
@@ -212,7 +229,7 @@ document.getElementById('addsec').onclick=()=>crud('add',null);
 function render(list){
   blocks=list;
   const box=document.getElementById('sections');
-  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-tap-autoplay';
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-muted-autoplay';
   if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
   box.innerHTML='';
   blocks.forEach((b,i)=>{
@@ -285,5 +302,5 @@ function connectFresh(){
     ws.onerror=()=>{clearTimeout(timer);fin(null);};
   });
 }
-preloadAvatar();connectFresh().then(list=>{if(list)render(list);else document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-tap-autoplay';}); // enter: list only, no avatar/play
+preloadAvatar();connectFresh().then(list=>{if(list)render(list);else document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-muted-autoplay';}); // enter: list only, no avatar/play
 </script></body></html>
