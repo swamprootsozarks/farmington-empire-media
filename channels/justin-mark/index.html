@@ -41,12 +41,12 @@ a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
 body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,body.sections-only #showsec{display:none}
 </style></head><body>
 <button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
-<nav id="hmenu" class="hidden"><a href="/relay/?v=20261215-standalone1">← All stations</a><a href="/">Home</a><a href="/channels/fir/">FIR</a><a href="/channels/studio/">Studio</a><a href="/upload/">Upload</a></nav>
+<nav id="hmenu" class="hidden"><a href="/relay/?v=20261215-restore-autoplay">← All stations</a><a href="/">Home</a><a href="/channels/fir/">FIR</a><a href="/channels/studio/">Studio</a><a href="/upload/">Upload</a></nav>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-standalone1 · tap the video</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-restore-autoplay · tap the video</p>
 <div id="videowrap">
-<video id="bar" src="/channels/justin-mark/justin-avatar.mp4?v=20261215-standalone1" poster="/channels/justin-mark/justin.jpg" playsinline webkit-playsinline preload="auto"></video>
-<div id="overlay">▶ Tap video — play avatar, hear sections</div>
+<button id="barbtn" class="barbtn" type="button">▶ Play avatar — hear current sections</button>
+<video id="bar" controls src="/channels/justin-mark/justin-avatar.mp4?v=20261215-restore-autoplay" poster="/channels/justin-mark/justin.jpg" playsinline webkit-playsinline preload="auto"></video>
 </div>
 <div id="fly"></div>
 <button id="showsec" class="barbtn" type="button">Sections ↓</button>
@@ -61,7 +61,7 @@ var person='paul'; try{person=(JSON.parse(localStorage.getItem('relay-identity')
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
 function head(b){return String(b.text||'').trim().split('\n').filter(function(x){return x.trim();})[0]||'Section';}
-function detail(b){var t=String(b.text||'').toLowerCase();if(/wiffle|h2s|printer/.test(t))return['/channels/wiffle-ball/','Open whole wiffle ball build →'];return['/channels/justin-mark/?v=20261215-standalone1&section='+b.seq,'Open section detail →'];}
+function detail(b){var t=String(b.text||'').toLowerCase();if(/wiffle|h2s|printer/.test(t))return['/channels/wiffle-ball/','Open whole wiffle ball build →'];return['/channels/justin-mark/?v=20261215-restore-autoplay&section='+b.seq,'Open section detail →'];}
 function fetchVoice(text){var clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);if(!voiceCache[clean])voiceCache[clean]=fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:clean})}).then(function(r){if(!r.ok)throw 0;return r.json();});return voiceCache[clean];}
 function typed(el,text){el.classList.add('typed');el.innerHTML='';var spans=[];String(text).split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))el.appendChild(document.createTextNode(' '));else{var s=document.createElement('span');s.className='w';s.textContent=p;el.appendChild(s);spans.push(s);}});return spans;}
 function reveal(spans,f){var n=Math.ceil(f*spans.length);spans.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n-1);});var c=spans[n-1];if(c&&n%6===0)try{c.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
@@ -82,7 +82,7 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-standalone1 · tap the video';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-restore-autoplay · tap the video';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
@@ -120,21 +120,16 @@ function fly(tk){var stage=document.getElementById('fly');var i=0;
   card.scrollIntoView({block:'center',behavior:'smooth'});
   speak(head(b).slice(0,120),tk,ft).then(function(){if(tk!==token)return;dl.classList.add('show');setTimeout(function(){card.classList.remove('fly-in');card.classList.add('fly-out');setTimeout(next,260);},650);});}
  next();}
-var bar=document.getElementById('bar'),overlay=document.getElementById('overlay');
-bar.addEventListener('click',function(){
- if(started){if(bar.muted){bar.muted=false;overlay.classList.add('hidden');if(bar.paused)bar.play().catch(function(){});}return;}
- started=true;var tk=++token;
- overlay.textContent='▶ Playing…';
- bar.muted=false;try{bar.volume=1;}catch(e){}
- var p=bar.play(); /* direct play() in the tap, on the visible video itself */
- if(p&&p.catch)p.catch(function(){bar.muted=true;overlay.textContent='🔊 Tap video for sound';bar.play().catch(function(){overlay.textContent='▶ Tap video to play';started=false;});});
- var freshP=fresh();
- var advanced=false;
- function advance(){if(advanced||tk!==token)return;advanced=true;overlay.classList.add('hidden');
+var bar=document.getElementById('bar'),barbtn=document.getElementById('barbtn');
+function playAvatar(){ /* restored working path: direct unmuted play() on visible controls video */
+ if(started)return; started=true;var tk=++token;barbtn.textContent='▶ Playing avatar…';
+ var freshP=fresh();var advanced=false;
+ function advance(){if(advanced||tk!==token)return;advanced=true;barbtn.textContent='▶ Play avatar — hear current sections';started=false;
   Promise.race([freshP,new Promise(function(r){setTimeout(function(){r(null);},2500);})]).then(function(list){if(list){blocks=list;render();}fly(tk);});}
  bar.onended=advance;bar.onerror=advance;
- setTimeout(function(){if(!bar.paused&&bar.currentTime>0)return;},1500);
+ bar.play().catch(function(){barbtn.textContent='▶ Tap the video play button';started=false;});
  setTimeout(advance,20000);
-});
+}
+barbtn.addEventListener('click',playAvatar);
 render();fresh().then(function(list){if(list){blocks=list;render();}});
 </script></body></html>
