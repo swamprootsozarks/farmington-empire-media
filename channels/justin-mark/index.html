@@ -42,11 +42,12 @@ a{color:#d9a441;overflow-wrap:anywhere}
 <a href="/relay/">Tools</a>
 </nav>
 <main>
-<p id="count">Justin Mark — loading sections… · build 20261214-flyin-crud</p>
+<p id="count">Justin Mark — loading sections… · build 20261215-avatar-first</p>
 <button id="introbar" class="bar" type="button">▶ Play intro — hear sections</button>
 <div id="stage"></div>
-<div id="sections"></div>
-<button id="addsec" class="bar" type="button">+ Add section</button>
+<button id="showsec" class="bar" type="button">Show sections</button>
+<div id="sections" class="hidden"></div>
+<button id="addsec" class="bar hidden" type="button">+ Add section</button>
 </main>
 <script>
 const station="justin-mark-6", owner="justin", title="Justin Mark";
@@ -55,7 +56,7 @@ const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_b
 const person=(()=>{try{return (JSON.parse(localStorage.getItem('relay-identity')||'null')||{}).person||'paul';}catch(e){return 'paul';}})();
 const audio=new Audio(); let openEl=null, introVideoId=null, blocks=[], seqToken=0, playing=false;
 fetch('/relay/intro').then(r=>r.json()).then(d=>{const i=(d.intros||{})[station]; if(i&&i.videoId)introVideoId=i.videoId;}).catch(()=>{});
-function stopAll(){seqToken++;playing=false;try{audio.pause();audio.currentTime=0;}catch(e){}try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});document.getElementById('stage').innerHTML='';document.querySelectorAll('.sec.current').forEach(x=>x.classList.remove('current'));}
+function stopAll(){seqToken++;playing=false;try{audio.pause();audio.currentTime=0;}catch(e){}try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});const _f=document.getElementById('flymount');if(_f)_f.innerHTML='';document.querySelectorAll('.sec.current').forEach(x=>x.classList.remove('current'));}
 function speakWait(text,speaker,token){
   return fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:speaker,text:String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900)})})
    .then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.json();})
@@ -71,8 +72,9 @@ function speakWait(text,speaker,token){
      try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text).slice(0,900));u.onend=resolve;u.onerror=resolve;speechSynthesis.speak(u);setTimeout(resolve,Math.max(1800,String(text).split(/\s+/).length*450));}catch(e){resolve();}
    }));
 }
+function ensureStage(){const st=document.getElementById('stage');if(!document.getElementById('avatarmount')){const a=document.createElement('div');a.id='avatarmount';st.appendChild(a);}if(!document.getElementById('flymount')){const f=document.createElement('div');f.id='flymount';st.appendChild(f);}return st;}
 async function flySections(token){
-  const stage=document.getElementById('stage');
+  ensureStage();const stage=document.getElementById('flymount');
   const secs=[...document.querySelectorAll('.sec')];
   for(let i=0;i<blocks.length;i++){
     if(token!==seqToken)return;
@@ -93,17 +95,19 @@ async function flySections(token){
   secs.forEach(el=>el.classList.remove('current'));
   playing=false;
 }
+document.getElementById('showsec').onclick=()=>{const sec=document.getElementById('sections'),add=document.getElementById('addsec');const show=sec.classList.contains('hidden');sec.classList.toggle('hidden',!show);add.classList.toggle('hidden',!show);document.getElementById('showsec').textContent=show?'Hide sections':'Show sections';};
 document.getElementById('introbar').onclick=()=>{
-  if(playing){stopAll();return;}
+  if(playing){stopAll();document.getElementById('introbar').textContent='▶ Play intro — hear sections';return;}
   stopAll(); playing=true; const token=seqToken;
-  const stage=document.getElementById('stage');
-  const thenFly=()=>{if(token===seqToken)flySections(token);};
+  document.getElementById('sections').classList.add('hidden');document.getElementById('addsec').classList.add('hidden');document.getElementById('showsec').textContent='Show sections';
+  document.getElementById('introbar').textContent='■ Stop';
+  ensureStage(); window.scrollTo(0,0);
+  const thenFly=()=>{if(token===seqToken)flySections(token).then(()=>{if(token===seqToken)document.getElementById('introbar').textContent='▶ Play intro — hear sections';});};
   if(introVideoId){
-    const v=document.createElement('video');v.controls=true;v.playsInline=true;
-    v.style.cssText='width:100%;max-height:40vh;background:#000;border-radius:8px';
-    v.src='/relay/video/'+introVideoId; stage.appendChild(v);
-    let done=false; const fin=()=>{if(!done&&token===seqToken){done=true;v.remove();thenFly();}};
-    v.onended=fin; v.onerror=fin;
+    let v=document.getElementById('avatarvideo');
+    if(!v){v=document.createElement('video');v.id='avatarvideo';v.controls=true;v.playsInline=true;v.style.cssText='width:100%;max-height:52vh;background:#000;border-radius:8px';v.src='/relay/video/'+introVideoId;document.getElementById('avatarmount').appendChild(v);}
+    let done=false; const fin=()=>{if(!done&&token===seqToken){done=true;thenFly();}};
+    v.onended=fin; v.onerror=fin; try{v.currentTime=0;}catch(e){}
     v.play().catch(()=>{});
   }else thenFly();
 };
@@ -126,7 +130,7 @@ document.getElementById('addsec').onclick=()=>crud('add',null);
 function render(list){
   blocks=list;
   const box=document.getElementById('sections');
-  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261214-flyin-crud';
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-avatar-first';
   if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
   box.innerHTML='';
   blocks.forEach((b,i)=>{
@@ -177,7 +181,7 @@ function connect(){
     done=true;
     render((m.blocks||[]).filter(b=>b.seq>0&&String(b.text||'').trim()).sort((a,b)=>a.seq-b.seq));
     ws.close();};
-  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261214-flyin-crud';};
+  ws.onerror=()=>{if(!done)document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-avatar-first';};
 }
 connect(); setTimeout(()=>{if(!done)connect();},2500); setTimeout(()=>{if(!done)connect();},6000);
 </script></body></html>
