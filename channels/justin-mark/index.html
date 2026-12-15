@@ -48,6 +48,13 @@ a:hover,.sec-title:hover,.bar:hover,.crud button:hover,.sec-menu-btn:hover,.fly-
 #avatarvideo{display:block;object-fit:contain}
 #avatarwrap{position:relative}
 #unmute{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(200,69,27,.94);color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;z-index:5}
+.sec:hover{border-color:#ff7a1a;outline:2px solid #ff7a1a;outline-offset:1px}
+.sec:hover .sec-title,.sec:hover .sec-summary{color:#ff7a1a}
+.sec-summary{padding:0 1rem .85rem;color:#c9c0b2;cursor:pointer}
+.sec.open .sec-summary{display:none}
+.typed .w{opacity:0;transition:opacity .12s}
+.typed .w.on{opacity:1}
+.typed .w.cur{color:#ff7a1a;font-weight:800}
 </style></head><body>
 <button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
 <nav id="hmenu" class="hidden">
@@ -62,7 +69,7 @@ a:hover,.sec-title:hover,.bar:hover,.crud button:hover,.sec-menu-btn:hover,.fly-
 <a href="/relay/">Tools</a>
 </nav>
 <main>
-<p id="count">Justin Mark — loading sections… · build 20261215-muted-autoplay</p>
+<p id="count">Justin Mark — loading sections… · build 20261215-typed-autoplay</p>
 <button id="introbar" class="bar" type="button">▶ Play avatar — hear current sections</button>
 <div id="stage"></div>
 <button id="showsec" class="bar" type="button">Show sections</button>
@@ -95,18 +102,27 @@ const voiceCache=new Map();
 function fetchVoice(text,speaker){const clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);const key=speaker+'|'+clean;if(!voiceCache.has(key))voiceCache.set(key,fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:speaker,text:clean})}).then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.json();}));return voiceCache.get(key);}
 const wantSection=new URLSearchParams(location.search).get('section');
 function stopAll(){seqToken++;playing=false;try{audio.pause();audio.currentTime=0;}catch(e){}try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('video:not(#avatarvideo)').forEach(v=>{try{v.pause();}catch(e){}});const _av=document.getElementById('avatarvideo');if(_av)try{_av.pause();}catch(e){}const _f=document.getElementById('flymount');if(_f)_f.innerHTML='';document.querySelectorAll('.sec.current').forEach(x=>x.classList.remove('current'));}
-function speakWait(text,speaker,token){
-  return fetchVoice(text,speaker)
+function typedSpans(el,text){el.classList.add('typed');el.innerHTML='';const spans=[];String(text).split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){el.appendChild(document.createTextNode(part.includes('\n')?'\n':' '));}else{const sp=document.createElement('span');sp.className='w';sp.textContent=part;el.appendChild(sp);spans.push(sp);}});return spans;}
+function revealWords(spans,frac){const n=Math.max(0,Math.min(spans.length,Math.ceil(frac*spans.length)));spans.forEach((sp,i)=>{sp.classList.toggle('on',i<n);sp.classList.toggle('cur',i===n-1);});const cur=spans[n-1];if(cur&&n%6===0){try{cur.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}}
+function speakWait(text,speaker,token,el){
+  const clean=String(text).replace(/\[video:[^\]]+\]/g,'').trim();
+  const spans=el?typedSpans(el,clean):null;
+  const finish=()=>{if(spans)revealWords(spans,1);};
+  return fetchVoice(clean,speaker)
    .then(d=>new Promise(resolve=>{
-     if(token!==seqToken)return resolve();
+     if(token!==seqToken){finish();return resolve();}
      audio.src='data:audio/mpeg;base64,'+d.audio;try{audio.playbackRate=1.12;}catch(e){}
-     let done=false; const fin=()=>{if(!done){done=true;resolve();}};
+     let done=false,raf=0; const fin=()=>{if(!done){done=true;cancelAnimationFrame(raf);finish();resolve();}};
      audio.onended=fin; audio.onerror=fin;
-     audio.play().then(()=>{const dur=isFinite(audio.duration)&&audio.duration>0?audio.duration*1000+600:8000;setTimeout(fin,Math.min(dur,30000));}).catch(()=>setTimeout(fin,Math.max(1800,String(text).split(/\s+/).length*450)));
+     const tick=()=>{if(done||token!==seqToken)return;if(spans&&isFinite(audio.duration)&&audio.duration>0)revealWords(spans,audio.currentTime/audio.duration);raf=requestAnimationFrame(tick);};
+     audio.play().then(()=>{tick();const dur=isFinite(audio.duration)&&audio.duration>0?audio.duration*1000+600:8000;setTimeout(fin,Math.min(dur,60000));}).catch(()=>{const t0=Date.now(),est=Math.max(1800,clean.split(/\s+/).length*420);const iv=setInterval(()=>{if(spans)revealWords(spans,(Date.now()-t0)/est);if(Date.now()-t0>=est){clearInterval(iv);fin();}},90);});
    }))
    .catch(()=>new Promise(resolve=>{
-     if(token!==seqToken)return resolve();
-     try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text).slice(0,900));u.onend=resolve;u.onerror=resolve;speechSynthesis.speak(u);setTimeout(resolve,Math.max(1800,String(text).split(/\s+/).length*450));}catch(e){resolve();}
+     if(token!==seqToken){finish();return resolve();}
+     const est=Math.max(1800,clean.split(/\s+/).length*420),t0=Date.now();
+     const iv=setInterval(()=>{if(spans)revealWords(spans,(Date.now()-t0)/est);},90);
+     const fin=()=>{clearInterval(iv);finish();resolve();};
+     try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean.slice(0,900));u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,est+1500);}catch(e){fin();}
    }));
 }
 function ensureStage(){const st=document.getElementById('stage');if(!document.getElementById('avatarmount')){const a=document.createElement('div');a.id='avatarmount';st.appendChild(a);}if(!document.getElementById('flymount')){const f=document.createElement('div');f.id='flymount';st.appendChild(f);}return st;}
@@ -124,7 +140,7 @@ async function flySections(token){
     stage.innerHTML='';
     const wrap=document.createElement('div');wrap.className='fly-stage';
     const card=document.createElement('div');card.className='fly-card fly-in';
-    const ttl=document.createElement('div');ttl.textContent=(i+1)+'. '+head;card.appendChild(ttl);
+    const num=document.createElement('span');num.textContent=(i+1)+'. ';card.appendChild(num);const ttl=document.createElement('span');card.appendChild(ttl);
     const det=detailFor(blocks[i],head);
     const dl=document.createElement('a');dl.className='fly-detail';dl.href=det.href;dl.textContent=det.label;card.appendChild(dl);
     const mb=document.createElement('button');mb.type='button';mb.className='fly-menu-btn';mb.textContent='☰';mb.setAttribute('aria-label','Edit or delete this section');
@@ -133,7 +149,7 @@ async function flySections(token){
     [['Edit','update'],['Delete','delete'],['+ Add','add']].forEach(([lab,act])=>{const bb=document.createElement('button');bb.type='button';bb.textContent=lab;bb.onclick=e=>{e.stopPropagation();stopAll();crud(act,act==='add'?null:blocks[i]);};fc.appendChild(bb);});
     card.appendChild(fc);
     wrap.appendChild(card);stage.appendChild(wrap);
-    await speakWait(head,owner,token);
+    await speakWait(head,owner,token,ttl);
     if(token!==seqToken)return;
     dl.classList.add('show');
     await new Promise(r=>setTimeout(r,550));
@@ -159,7 +175,7 @@ function makeAvatarVideo(vid){
     v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
     v.muted=true;v.setAttribute('muted','');v.preload='auto';
     v.poster=(owner==='justin')?'/channels/justin-mark/justin.jpg':'/relay/paul.jpg';
-    v.src='/relay/video/'+vid;
+    v.src=(station==='justin-mark-6')?'/channels/justin-mark/justin-avatar.mp4':'/relay/video/'+vid;v.setAttribute('autoplay','');
     v.style.cssText='width:100%;max-height:42vh;background:#000;border-radius:8px;margin:.4rem 0';
     const ub=document.createElement('button');ub.id='unmute';ub.type='button';ub.textContent='🔊 Tap for sound';
     const unmute=e=>{if(e)e.stopPropagation();v.muted=false;try{v.volume=1;}catch(err){}ub.style.display='none';if(v.paused)v.play().catch(()=>{v.muted=true;ub.style.display='block';});};
@@ -170,11 +186,13 @@ function makeAvatarVideo(vid){
   avatarIntroVid=vid;return v;
 }
 async function preloadAvatar(){ // enter: fetch + create hidden video only, nothing shown/plays
-  try{const r=await fetch('/relay/intro',{cache:'no-store'});const d=await r.json();const intro=(d.intros||{})[station];if(intro&&intro.videoId)makeAvatarVideo(intro.videoId);}catch(e){}
+  if(station==='justin-mark-6'){makeAvatarVideo('direct');return;}try{const r=await fetch('/relay/intro',{cache:'no-store'});const d=await r.json();const intro=(d.intros||{})[station];if(intro&&intro.videoId)makeAvatarVideo(intro.videoId);}catch(e){}
 }
-function startAvatarSync(){ // synchronous in bar click; MUTED play is guaranteed on Android Chrome, tap overlay unmutes
+function startAvatarSync(){ // synchronous in bar click; direct MP4, muted autoplay, tap overlay unmutes
+  if(!document.getElementById('avatarvideo')&&station==='justin-mark-6')makeAvatarVideo('direct');
   const v=document.getElementById('avatarvideo');
   if(!v)return null;
+  v.setAttribute('autoplay','');v.autoplay=true;
   const wrap=document.getElementById('avatarwrap');if(wrap)wrap.style.display='block';
   const ub=document.getElementById('unmute');if(ub)ub.style.display='block';
   try{window.scrollTo({top:Math.max(0,v.getBoundingClientRect().top+window.scrollY-8)});}catch(e){}
@@ -182,7 +200,7 @@ function startAvatarSync(){ // synchronous in bar click; MUTED play is guarantee
   try{if(v.readyState>0)v.currentTime=0;}catch(e){}
   v.muted=true;v.setAttribute('muted','');
   let p;try{p=v.play();}catch(e){p=Promise.reject(e);}
-  if(p&&p.catch)p=p.catch(()=>{try{v.load();}catch(e){}return v.play();});
+  if(p&&p.catch)p=p.catch(()=>new Promise(res=>{const go=()=>{v.play().then(res).catch(res);};if(v.readyState>=2)go();else{v.addEventListener('canplay',go,{once:true});try{v.load();}catch(e){}setTimeout(go,1200);}}));
   return {v:v,promise:p};
 }
 async function playAvatar(token,started){
@@ -197,14 +215,14 @@ async function startIntro(){
   stopAll(); playing=true; const token=seqToken;
   document.getElementById('sections').classList.add('hidden');document.getElementById('addsec').classList.add('hidden');document.getElementById('showsec').textContent='Show sections';
   bar.textContent='■ Stop'; ensureStage(); window.scrollTo(0,0);
-  document.getElementById('count').textContent=title+' — loading current sections… · build 20261215-muted-autoplay';
+  document.getElementById('count').textContent=title+' — loading current sections… · build 20261215-typed-autoplay';
   const started=startAvatarSync(); // synchronous in click handler: play() before any async sync
   const freshP=connectFresh(); // fresh sync in parallel: deleted never fly
   await playAvatar(token,started); // avatar plays first, stays up
   if(token!==seqToken)return;
   const fresh=await freshP;
   if(token!==seqToken)return;
-  if(!fresh){playing=false;bar.textContent='▶ Play avatar — hear current sections';document.getElementById('count').textContent=title+' — could not load current sections, tap bar again · build 20261215-muted-autoplay';return;}
+  if(!fresh){playing=false;bar.textContent='▶ Play avatar — hear current sections';document.getElementById('count').textContent=title+' — could not load current sections, tap bar again · build 20261215-typed-autoplay';return;}
   render(fresh);
   await flySections(token); // then CURRENT sections fly in spoken
   if(token===seqToken){playing=false;bar.textContent='▶ Play avatar — hear current sections';showSectionsPage();} // spoken done -> sections page automatically
@@ -229,7 +247,7 @@ document.getElementById('addsec').onclick=()=>crud('add',null);
 function render(list){
   blocks=list;
   const box=document.getElementById('sections');
-  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-muted-autoplay';
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-typed-autoplay';
   if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
   box.innerHTML='';
   blocks.forEach((b,i)=>{
@@ -242,6 +260,7 @@ function render(list){
     const menuBtn=document.createElement('button'); menuBtn.type='button'; menuBtn.className='sec-menu-btn'; menuBtn.textContent='☰'; menuBtn.setAttribute('aria-label','Edit or delete this section');
     menuBtn.onclick=e=>{e.stopPropagation();div.classList.toggle('menu-open');};
     headRow.appendChild(btn); headRow.appendChild(menuBtn);
+    const summary=document.createElement('div');summary.className='sec-summary';summary.textContent=(lines.slice(1).join(' ').trim()||head).slice(0,180);summary.onclick=()=>btn.onclick();
     const det=detailFor(b,head);
     const detRow=document.createElement('div'); detRow.className='sec-detail';
     const detA=document.createElement('a'); detA.href=det.href; detA.textContent=det.label; detRow.appendChild(detA);
@@ -267,18 +286,19 @@ function render(list){
       const vid=vm?vm[1]:null;
       const token=seqToken;
       if(vid&&!body.querySelector('video')){
-        const v=document.createElement('video'); v.controls=true; v.playsInline=true;
-        v.src='/relay/video/'+vid; body.insertBefore(v,text);
+        const v=document.createElement('video'); v.controls=false; v.muted=true; v.setAttribute('muted',''); v.setAttribute('autoplay',''); v.autoplay=true; v.playsInline=true; v.setAttribute('playsinline',''); v.onclick=()=>{v.muted=!v.muted;if(v.paused)v.play().catch(()=>{});};
+        v.src=(station==='justin-mark-6')?'/channels/justin-mark/justin-avatar.mp4':'/relay/video/'+vid;v.setAttribute('autoplay',''); body.insertBefore(v,text);
         status.textContent='▶ Playing video… section read after it';
-        let spoke=false; const fin=()=>{if(!spoke&&token===seqToken){spoke=true;status.textContent='▶ Reading… tap title again to stop';speakWait(b.text,speaker,token);}};
+        let spoke=false; const fin=()=>{if(!spoke&&token===seqToken){spoke=true;status.textContent='▶ Reading… tap title again to stop';speakWait(b.text,speaker,token,text).then(()=>{text.innerHTML=linkify(String(b.text||'').replace(/\[video:[^\]]+\]/g,'').trim());});}};
         v.onended=fin; v.onerror=fin;
         v.play().catch(()=>{status.textContent='Tap video to play — section read after it';});
       }else{
         status.textContent='▶ Reading… tap title again to stop';
-        speakWait(b.text,speaker,token);
+        div.scrollIntoView({block:'start',behavior:'smooth'});
+        speakWait(b.text,speaker,token,text).then(()=>{text.innerHTML=linkify(String(b.text||'').replace(/\[video:[^\]]+\]/g,'').trim());});
       }
     };
-    div.appendChild(headRow); div.appendChild(detRow); div.appendChild(crudRow); div.appendChild(body); box.appendChild(div);
+    div.appendChild(headRow); div.appendChild(summary); div.appendChild(detRow); div.appendChild(crudRow); div.appendChild(body); box.appendChild(div);
   });
   if(wantSection){
     const el=box.querySelector('.sec[data-seq="'+CSS.escape(wantSection)+'"]');
@@ -302,5 +322,5 @@ function connectFresh(){
     ws.onerror=()=>{clearTimeout(timer);fin(null);};
   });
 }
-preloadAvatar();connectFresh().then(list=>{if(list)render(list);else document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-muted-autoplay';}); // enter: list only, no avatar/play
+preloadAvatar();connectFresh().then(list=>{if(list)render(list);else document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-typed-autoplay';}); // enter: list only, no avatar/play
 </script></body></html>
