@@ -39,16 +39,21 @@ a{color:#d9a441;overflow-wrap:anywhere}a:hover{color:#ff7a1a}
 .crud button:hover{color:#ff7a1a}
 .typed .w{opacity:0;transition:opacity .12s}.typed .w.on{opacity:1}.typed .w.cur{color:#ff7a1a;font-weight:800}
 body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,body.sections-only #showsec{display:none}
+#justintime{text-align:center;padding:1rem 0 .4rem}
+#justintime img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid #d9a441}
+#justintime h1{margin:.4rem 0 0;font-size:2.2rem;letter-spacing:.02em}
+#justintime p{color:#c9c0b2;margin:.2rem 0 .6rem}
 </style></head><body>
 <button id="hamb" type="button" aria-label="Menu" onclick="document.getElementById('hmenu').classList.toggle('hidden')">☰</button>
-<nav id="hmenu" class="hidden"><a href="/relay/?v=20261215-unmuted-tunein">← All stations</a><a href="/">Home</a><a href="/channels/fir/">FIR</a><a href="/channels/studio/">Studio</a><a href="/upload/">Upload</a></nav>
+<nav id="hmenu" class="hidden"><a href="/relay/?v=20261215-justintime">← All stations</a><a href="/">Home</a><a href="/channels/fir/">FIR</a><a href="/channels/studio/">Studio</a><a href="/upload/">Upload</a></nav>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-unmuted-tunein · avatar autoplays with sound</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-justintime · avatar autoplays — tap video for sound</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" src="/channels/justin-mark/justin-avatar.mp4?v=20261215-unmuted-tunein" poster="/channels/justin-mark/justin.jpg" playsinline webkit-playsinline preload="auto"></video><div id="overlay" style="display:none">🔊 Tap for sound</div>
+<video id="bar" src="/channels/justin-mark/justin-avatar.mp4?v=20261215-justintime" poster="/channels/justin-mark/justin.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video><div id="overlay">🔊 Tap for sound</div>
 </div>
 <div id="fly"></div>
+<div id="justintime" class="hidden"><img src="/channels/justin-mark/justin.jpg" alt="Justin Mark"><h1>JustInTime</h1><p id="jit-sub">Justin Mark</p><button id="jit-replay" class="barbtn" type="button">▶ Replay avatar</button></div>
 <button id="showsec" class="barbtn" type="button">Sections ↓</button>
 <div id="sections" class="hidden"></div>
 <button id="addsec" class="barbtn hidden" type="button">+ Add section</button>
@@ -61,7 +66,7 @@ var person='paul'; try{person=(JSON.parse(localStorage.getItem('relay-identity')
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
 function head(b){return String(b.text||'').trim().split('\n').filter(function(x){return x.trim();})[0]||'Section';}
-function detail(b){var t=String(b.text||'').toLowerCase();if(/wiffle|h2s|printer/.test(t))return['/channels/wiffle-ball/','Open whole wiffle ball build →'];return['/channels/justin-mark/?v=20261215-unmuted-tunein&section='+b.seq,'Open section detail →'];}
+function detail(b){var t=String(b.text||'').toLowerCase();if(/wiffle|h2s|printer/.test(t))return['/channels/wiffle-ball/','Open whole wiffle ball build →'];return['/channels/justin-mark/?v=20261215-justintime&section='+b.seq,'Open section detail →'];}
 function fetchVoice(text){var clean=String(text).replace(/\[video:[^\]]+\]/g,' ').slice(0,900);if(!voiceCache[clean])voiceCache[clean]=fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:clean})}).then(function(r){if(!r.ok)throw 0;return r.json();});return voiceCache[clean];}
 function typed(el,text){el.classList.add('typed');el.innerHTML='';var spans=[];String(text).split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))el.appendChild(document.createTextNode(' '));else{var s=document.createElement('span');s.className='w';s.textContent=p;el.appendChild(s);spans.push(s);}});return spans;}
 function reveal(spans,f){var n=Math.ceil(f*spans.length);spans.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n-1);});var c=spans[n-1];if(c&&n%6===0)try{c.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
@@ -82,14 +87,14 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-unmuted-tunein · avatar autoplays with sound';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-justintime · avatar autoplays — tap video for sound';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
-  var btn=document.createElement('button');btn.type='button';btn.className='sec-title';btn.textContent=(i+1)+'. '+head(b).slice(0,120);
+  var btn=document.createElement('button');btn.type='button';btn.className='sec-title';btn.textContent=(i+1)+'. '+head(b).split(':')[0].slice(0,70);
   var mb=document.createElement('button');mb.type='button';mb.className='sec-menu-btn';mb.textContent='☰';mb.onclick=function(e){e.stopPropagation();div.classList.toggle('menu-open');};
   hr.appendChild(btn);hr.appendChild(mb);
-  var sum=document.createElement('div');sum.className='sec-summary';sum.textContent=(lines.slice(1).join(' ')||head(b)).slice(0,180);sum.onclick=function(){btn.onclick();};
+  var sum=document.createElement('div');sum.className='sec-summary';sum.textContent=(lines.join(' ').replace(/https?:\/\/\S+/g,'').trim()).slice(0,180)+'… tap to expand';sum.onclick=function(){btn.onclick();};
   var det=detail(b);var dr=document.createElement('div');dr.className='sec-detail';var da=document.createElement('a');da.href=det[0];da.textContent=det[1];dr.appendChild(da);
   var cr=document.createElement('div');cr.className='crud';
   [['Edit','update'],['Delete','delete'],['+ Add','add']].forEach(function(pair){var bb=document.createElement('button');bb.type='button';bb.textContent=pair[0];bb.onclick=function(e){e.stopPropagation();crud(pair[1],pair[1]==='add'?null:b);};cr.appendChild(bb);});
@@ -101,7 +106,7 @@ function render(){var box=document.getElementById('sections');box.innerHTML='';
   div.appendChild(hr);div.appendChild(sum);div.appendChild(dr);div.appendChild(cr);div.appendChild(body);box.appendChild(div);});
  var want=new URLSearchParams(location.search).get('section');
  if(want){var el=box.querySelector('.sec[data-seq="'+want+'"]');if(el){showSectionsOnly();el.classList.add('selected');el.scrollIntoView({block:'center'});}}}
-function showSectionsOnly(){document.body.classList.add('sections-only');document.getElementById('sections').classList.remove('hidden');document.getElementById('addsec').classList.remove('hidden');window.scrollTo(0,0);}
+function showSectionsOnly(){document.body.classList.add('sections-only');var jt=document.getElementById('justintime');jt.classList.remove('hidden');document.getElementById('jit-sub').textContent='Justin Mark · '+blocks.length+' sections';document.getElementById('sections').classList.remove('hidden');document.getElementById('addsec').classList.remove('hidden');window.scrollTo(0,0);}
 document.getElementById('showsec').onclick=showSectionsOnly;
 function crud(action,b){var t='',text='';
  if(action!=='delete'){var lines=String(b?b.text||'':'').split('\n');t=prompt(action==='add'?'New section title':'Section title',action==='add'?'':lines[0]||'');if(t===null)return;
@@ -121,18 +126,22 @@ function fly(tk){var stage=document.getElementById('fly');var i=0;
   speak(head(b).slice(0,120),tk,ft).then(function(){if(tk!==token)return;dl.classList.add('show');setTimeout(function(){card.classList.remove('fly-in');card.classList.add('fly-out');setTimeout(next,260);},650);});}
  next();}
 var bar=document.getElementById('bar'),barbtn=document.getElementById('barbtn');
-function playAvatar(){
+function playAvatar(unmuted){
  if(started)return; started=true;var tk=++token;barbtn.textContent='▶ Playing avatar…';
- document.body.classList.remove('sections-only');
+ document.body.classList.remove('sections-only');document.getElementById('justintime').classList.add('hidden');document.getElementById('sections').classList.add('hidden');
  var freshP=fresh();var advanced=false;
  function advance(){if(advanced||tk!==token)return;advanced=true;barbtn.textContent='▶ Replay avatar — hear current sections';started=false;
   Promise.race([freshP,new Promise(function(r){setTimeout(function(){r(null);},2500);})]).then(function(list){if(list){blocks=list;render();}fly(tk);});}
  bar.onended=advance;bar.onerror=advance;
- bar.muted=false;bar.removeAttribute('muted');try{bar.volume=1;}catch(e){}
- var ov=document.getElementById('overlay');if(ov)ov.style.display='none';
+ var ov=document.getElementById('overlay');
+ /* Cold enter: muted autoplay is the only kind browsers allow without
+  * a tap — start MUTED so it actually moves, tap video for sound.
+  * Replay/Tune-in tap is a gesture: play UNMUTED. */
+ bar.muted=!unmuted;if(unmuted)bar.removeAttribute('muted');try{bar.volume=1;}catch(e){}
+ if(ov)ov.style.display=unmuted?'none':'block';
  try{bar.currentTime=0;}catch(e){}
  var pp;try{pp=bar.play();}catch(e){pp=Promise.reject(e);}
- if(pp&&pp.catch)pp.catch(function(){ // browser blocked unmuted: muted fallback + tap-for-sound only
+ if(pp&&pp.catch)pp.catch(function(){
    bar.muted=true;if(ov)ov.style.display='block';
    var retry=function(){bar.play().catch(function(){});};
    retry();bar.addEventListener('canplay',retry,{once:true});setTimeout(retry,800);});
@@ -143,6 +152,7 @@ function unmute(){var ov=document.getElementById('overlay');bar.muted=false;try{
  try{if(audio.src&&audio.paused)audio.play().catch(function(){});}catch(e){}}
 bar.addEventListener('click',function(){if(bar.muted)unmute();});
 var _ov=document.getElementById('overlay');if(_ov){_ov.style.pointerEvents='auto';_ov.style.cursor='pointer';_ov.addEventListener('click',unmute);}
-barbtn.addEventListener('click',playAvatar);
-render();if(new URLSearchParams(location.search).get('section')){fresh().then(function(list){if(list){blocks=list;render();}});}else{playAvatar();} /* ENTER: avatar tries UNMUTED autoplay (muted+tap-for-sound only if browser blocks), sections fly automatically */
+barbtn.addEventListener('click',function(){playAvatar(true);});
+document.getElementById('jit-replay').addEventListener('click',function(){playAvatar(true);});
+render();if(new URLSearchParams(location.search).get('section')){fresh().then(function(list){if(list){blocks=list;render();}});}else{playAvatar(false);} /* ENTER: muted autoplay (browser rule cold), tap for sound; sections fly, land JustInTime */
 </script></body></html>
