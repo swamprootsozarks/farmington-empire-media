@@ -60,7 +60,7 @@ a:hover,.sec-title:hover,.bar:hover,.crud button:hover,.sec-menu-btn:hover,.fly-
 <a href="/relay/">Tools</a>
 </nav>
 <main>
-<p id="count">Psychedelic Concierge — loading sections… · build 20261215-scroll-auto-sections</p>
+<p id="count">Psychedelic Concierge — loading sections… · build 20261215-tap-autoplay</p>
 <button id="introbar" class="bar" type="button">▶ Play avatar — hear current sections</button>
 <div id="stage"></div>
 <button id="showsec" class="bar" type="button">Show sections</button>
@@ -145,14 +145,33 @@ async function flySections(token){
   playing=false;
 }
 document.getElementById('showsec').onclick=()=>{const sec=document.getElementById('sections'),add=document.getElementById('addsec');const show=sec.classList.contains('hidden');sec.classList.toggle('hidden',!show);add.classList.toggle('hidden',!show);document.getElementById('showsec').textContent=show?'Hide sections':'Show sections';};
-async function playAvatar(token){
+let avatarIntroVid=null;
+function makeAvatarVideo(vid){
   ensureStage();const mount=document.getElementById('avatarmount');
-  let intro=null;
-  try{const r=await fetch('/relay/intro',{cache:'no-store'});const d=await r.json();intro=(d.intros||{})[station];}catch(e){}
-  if(token!==seqToken||!intro||!intro.videoId)return;
   let v=document.getElementById('avatarvideo');
-  if(!v||v.dataset.vid!==intro.videoId){mount.innerHTML='';v=document.createElement('video');v.id='avatarvideo';v.dataset.vid=intro.videoId;v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.src='/relay/video/'+intro.videoId;v.style.cssText='width:100%;max-height:42vh;background:#000;border-radius:8px;margin:.4rem 0';mount.appendChild(v);}
-  scrollTopOf(v);await new Promise(resolve=>{let done=false;const fin=()=>{if(!done){done=true;resolve();}};v.onended=fin;v.onerror=fin;try{v.currentTime=0;}catch(e){}scrollTopOf(v);v.play().then(()=>setTimeout(fin,Math.min(isFinite(v.duration)&&v.duration>0?v.duration*1000+800:12000,30000))).catch(()=>{v.muted=true;v.play().then(()=>setTimeout(fin,Math.min(isFinite(v.duration)&&v.duration>0?v.duration*1000+800:12000,30000))).catch(fin);});const iv=setInterval(()=>{if(token!==seqToken){clearInterval(iv);fin();}},250);setTimeout(()=>clearInterval(iv),31000);});
+  if(!v||v.dataset.vid!==vid){mount.innerHTML='';v=document.createElement('video');v.id='avatarvideo';v.dataset.vid=vid;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.muted=true;v.preload='auto';v.src='/relay/video/'+vid;v.style.cssText='display:none;width:100%;max-height:42vh;background:#000;border-radius:8px;margin:.4rem 0';mount.appendChild(v);try{v.load();}catch(e){}}
+  avatarIntroVid=vid;return v;
+}
+async function preloadAvatar(){ // enter: fetch + create hidden video only, nothing shown/plays
+  try{const r=await fetch('/relay/intro',{cache:'no-store'});const d=await r.json();const intro=(d.intros||{})[station];if(intro&&intro.videoId)makeAvatarVideo(intro.videoId);}catch(e){}
+}
+function startAvatarSync(){ // MUST run synchronously inside the bar click, before any await/fetch, or Android drops the tap gesture
+  const v=document.getElementById('avatarvideo');
+  if(!v)return null;
+  v.style.display='block';
+  try{window.scrollTo({top:Math.max(0,v.getBoundingClientRect().top+window.scrollY-8)});}catch(e){}
+  scrollTopOf(v);
+  try{v.currentTime=0;}catch(e){}
+  v.muted=false;try{v.volume=1;}catch(e){}
+  let p;
+  try{p=v.play();}catch(e){p=Promise.reject(e);}
+  if(p&&p.catch)p=p.catch(()=>{v.muted=true;return v.play().then(()=>{setTimeout(()=>{try{v.muted=false;if(v.paused){v.muted=true;v.play().catch(()=>{});}}catch(e){}},350);});});
+  return {v:v,promise:p};
+}
+async function playAvatar(token,started){
+  if(!started){await preloadAvatar();if(token!==seqToken)return;started=startAvatarSync();if(!started)return;}
+  const v=started.v;
+  await new Promise(resolve=>{let done=false;const fin=()=>{if(!done){done=true;resolve();}};v.onended=fin;v.onerror=fin;const arm=()=>setTimeout(fin,Math.min(isFinite(v.duration)&&v.duration>0?v.duration*1000+800:12000,30000));if(started.promise&&started.promise.then)started.promise.then(arm).catch(fin);else arm();const iv=setInterval(()=>{if(token!==seqToken){clearInterval(iv);fin();}},250);setTimeout(()=>clearInterval(iv),31000);});
   // avatar stays up after playing
 }
 async function startIntro(){
@@ -161,13 +180,14 @@ async function startIntro(){
   stopAll(); playing=true; const token=seqToken;
   document.getElementById('sections').classList.add('hidden');document.getElementById('addsec').classList.add('hidden');document.getElementById('showsec').textContent='Show sections';
   bar.textContent='■ Stop'; ensureStage(); window.scrollTo(0,0);
-  document.getElementById('count').textContent=title+' — loading current sections… · build 20261215-scroll-auto-sections';
+  document.getElementById('count').textContent=title+' — loading current sections… · build 20261215-tap-autoplay';
+  const started=startAvatarSync(); // synchronous in click handler: play() before any async sync
   const freshP=connectFresh(); // fresh sync in parallel: deleted never fly
-  await playAvatar(token); // bar click: avatar autoplays scrolled into view first, stays up
+  await playAvatar(token,started); // avatar plays first, stays up
   if(token!==seqToken)return;
   const fresh=await freshP;
   if(token!==seqToken)return;
-  if(!fresh){playing=false;bar.textContent='▶ Play avatar — hear current sections';document.getElementById('count').textContent=title+' — could not load current sections, tap bar again · build 20261215-scroll-auto-sections';return;}
+  if(!fresh){playing=false;bar.textContent='▶ Play avatar — hear current sections';document.getElementById('count').textContent=title+' — could not load current sections, tap bar again · build 20261215-tap-autoplay';return;}
   render(fresh);
   await flySections(token); // then CURRENT sections fly in spoken
   if(token===seqToken){playing=false;bar.textContent='▶ Play avatar — hear current sections';showSectionsPage();} // spoken done -> sections page automatically
@@ -192,7 +212,7 @@ document.getElementById('addsec').onclick=()=>crud('add',null);
 function render(list){
   blocks=list;
   const box=document.getElementById('sections');
-  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-scroll-auto-sections';
+  document.getElementById('count').textContent=title+' — '+blocks.length+(blocks.length===1?' section':' sections')+' · build 20261215-tap-autoplay';
   if(!blocks.length){box.innerHTML='<p style="color:#c9c0b2">No sections yet.</p>';return;}
   box.innerHTML='';
   blocks.forEach((b,i)=>{
@@ -265,5 +285,5 @@ function connectFresh(){
     ws.onerror=()=>{clearTimeout(timer);fin(null);};
   });
 }
-connectFresh().then(list=>{if(list)render(list);else document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-scroll-auto-sections';}); // enter: list only, no avatar/play
+preloadAvatar();connectFresh().then(list=>{if(list)render(list);else document.getElementById('count').textContent=title+' — sections did not load, reopen from stations · build 20261215-tap-autoplay';}); // enter: list only, no avatar/play
 </script></body></html>
