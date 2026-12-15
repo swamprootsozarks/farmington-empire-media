@@ -51,10 +51,10 @@ body.sections-only #count,body.sections-only #videowrap,body.sections-only #fly,
 #justintime p{color:#c9c0b2;margin:.2rem 0 .6rem}
 </style></head><body>
 <main>
-<p id="count">Justin Mark — 4 sections · build 20261215-detail-tables · avatar autoplays</p>
+<p id="count">Justin Mark — 4 sections · build 20261215-prose-sync · avatar autoplays</p>
 <div id="videowrap">
 <button id="barbtn" class="barbtn" type="button">▶ Replay avatar — hear current sections</button>
-<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-detail-tables" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+<video id="bar" disablepictureinpicture src="/channels/justin-mark/justin-avatar.mp4?v=20261215-prose-sync" autoplay muted playsinline webkit-playsinline preload="auto"></video>
 </div>
 <div id="fly"></div>
 <div id="justintime" class="hidden"><img src="/channels/justin-mark/justin.jpg" alt="Justin Mark"><h1>JustInTime</h1><p id="jit-sub">Justin Mark</p><button id="jit-replay" class="barbtn" type="button">▶ Replay avatar</button></div>
@@ -79,13 +79,19 @@ function typed(el,text){el.classList.add('typed');el.innerHTML='';var spans=[];S
 /* Every word, in order, orange (Paul Dec 15): weighted timing, toggle
    only prev/current, advance max 1 word/frame so none is skipped. */
 function wordWeights(spans){var cum=[],t=0;spans.forEach(function(sp){var w=sp.textContent||'';t+=3+Math.min(10,w.length)+(/[.!?]$/.test(w)?7:/[,;:]$/.test(w)?3:0);cum.push(t);});return{cum:cum,total:t||1};}
+function alignmentWords(al){if(!al||!Array.isArray(al.characters))return null;var chars=al.characters,starts=al.character_start_times_seconds||[],ends=al.character_end_times_seconds||[],words=[],cur=null;
+ for(var i=0;i<chars.length;i++){if(/\s/.test(chars[i])){if(cur){words.push(cur);cur=null;}continue;}
+  if(!cur)cur={text:chars[i],start:starts[i]||0,end:ends[i]||starts[i]||0};else{cur.text+=chars[i];cur.end=ends[i]||cur.end;}}
+ if(cur)words.push(cur);return words.length?words:null;}
+function wordIndexAtTime(words,t){var lo=0,hi=words.length-1,ans=0;while(lo<=hi){var mid=(lo+hi)>>1;if(words[mid].start<=t+0.02){ans=mid;lo=mid+1;}else hi=mid-1;}return ans;}
 function makeRevealer(spans){var w=wordWeights(spans),shown=-1,lastScroll=0;
- function setIndex(n){n=Math.max(0,Math.min(spans.length-1,n));if(shown>=0&&n>shown+1)n=shown+1;if(n===shown)return;
+ function setIndex(n){n=Math.max(0,Math.min(spans.length-1,n));if(n===shown)return;
   if(shown>=0&&spans[shown]){spans[shown].classList.remove('cur');spans[shown].classList.add('on');}
   shown=n;var c=spans[n];if(!c)return;c.classList.add('on');c.classList.add('cur');
   var now=Date.now();if(now-lastScroll<600)return;
   try{var r=c.getBoundingClientRect(),vh=window.innerHeight||600;if(r.top<vh*0.28||r.bottom>vh*0.72){lastScroll=now;c.scrollIntoView({block:'center',behavior:'auto'});}}catch(e){}}
- return{setIndex:setIndex,atFrac:function(f){var target=Math.max(0,Math.min(1,f))*w.total,k=0;while(k<w.cum.length-1&&w.cum[k]<=target)k++;setIndex(k);},
+ return{setIndex:setIndex,atTime:function(words,t,offset){if(!words||!words.length)return false;setIndex((offset||0)+Math.min(words.length-1,wordIndexAtTime(words,t)));return true;},
+  atFrac:function(f){var target=Math.max(0,Math.min(1,f))*w.total,k=0;while(k<w.cum.length-1&&w.cum[k]<=target)k++;setIndex(k);},
   finish:function(){if(shown>=0&&spans[shown])spans[shown].classList.remove('cur');spans.forEach(function(sp){sp.classList.add('on');});}};}
 function speak(text,tk,el){var clean=cleanText(text);var spans=el?typed(el,clean):null;var revealer=spans?makeRevealer(spans):null;
  var words=clean.split(/\s+/).filter(Boolean),chunks=[],cur='';
@@ -98,9 +104,13 @@ function speak(text,tk,el){var clean=cleanText(text);var spans=el?typed(el,clean
   function frac(f){if(!revealer)return;var cs=spans.slice(base,base+cw),w=wordWeights(cs),target=f*w.total,k=0;while(k<w.cum.length-1&&w.cum[k]<=target)k++;revealer.setIndex(base+k);}
   return fetchVoice(c).then(function(d){return new Promise(function(res){if(tk!==token)return res();
    audio.src='data:audio/mpeg;base64,'+d.audio;try{audio.playbackRate=1;}catch(e){}
+   var awords=alignmentWords(d.alignment);
    var done=false;function fin(){if(!done){done=true;frac(1);res();}}
    audio.onended=fin;audio.onerror=fin;
-   function tick(){if(done||tk!==token)return;if(isFinite(audio.duration)&&audio.duration>0)frac(audio.currentTime/audio.duration);requestAnimationFrame(tick);}
+   function tick(){if(done||tk!==token)return;
+    if(awords&&revealer)revealer.atTime(awords,audio.currentTime,base); /* exact spoken word */
+    else if(isFinite(audio.duration)&&audio.duration>0)frac(audio.currentTime/audio.duration);
+    requestAnimationFrame(tick);}
    audio.play().then(function(){tick();setTimeout(fin,Math.min((isFinite(audio.duration)&&audio.duration>0?audio.duration*1000+800:20000),90000));}).catch(function(){est();});
    function est(){var t0=Date.now(),e=Math.max(1500,cw*420);var iv=setInterval(function(){frac((Date.now()-t0)/e);if(Date.now()-t0>=e){clearInterval(iv);fin();}},90);}
   });}).catch(function(){return new Promise(function(res){if(tk!==token)return res();var t0=Date.now(),e=Math.max(1500,cw*420);
@@ -116,7 +126,7 @@ function fresh(){return new Promise(function(res){var done=false;function fin(v)
   try{ws.close();}catch(err){}fin(list.length?list:null);};
  ws.onerror=function(){clearTimeout(t);fin(null);};}catch(e){fin(null);}});}
 function render(){var box=document.getElementById('sections');box.innerHTML='';
- document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-detail-tables · avatar autoplays';
+ document.getElementById('count').textContent='Justin Mark — '+blocks.length+' sections · build 20261215-prose-sync · avatar autoplays';
  blocks.forEach(function(b,i){var lines=String(b.text||'').trim().split('\n').filter(function(x){return x.trim();});
   var div=document.createElement('div');div.className='sec';div.dataset.seq=b.seq;
   var hr=document.createElement('div');hr.className='sec-head';
