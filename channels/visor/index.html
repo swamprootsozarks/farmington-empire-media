@@ -197,11 +197,42 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
     </ol>
   </section>
 
-  <section>
+  <section><h2>Dec 15 build — T-Beam in visor, T-Deck talks to it</h2>
+<p><b>Paul spec:</b> T-Beam + 915 antenna in the visor, AMOLED flips down over one eye, ESP32-C5 for 5 GHz detection, e-paper avatar outward, printed frame with adjustable rear strap for different head sizes. T-Deck (screen/keyboard/mic) talks to the visor T-Beam over LoRa/BLE; voice → bitmap on the T-Deck/gateway, visor shows/sends it. Nothing purchased.</p>
+<div class="warn"><b>Focus limit:</b> a 36.75 mm AMOLED a few cm from the eye cannot be focused like AR glasses. This is a glance-down monocle: hinge arm holds it ~58 mm eye relief, low in the field, with a 40 mm acrylic magnifier lens in the bezel seat and a 36 mm slide slot to tune focal distance. Other eye stays clear. Flip up = stowed, clear view.</div>
+<h3>Buy list — exact models, checked Dec 15, 2026</h3>
+<table><tr><th>Part</th><th>Exact model</th><th>Price/source</th><th>Fit</th></tr>
+<tr><td>AMOLED flip-down</td><td>Waveshare ESP32-S3-Touch-AMOLED-1.43 (SKU 30106, no case), 466×466, Ø46.00 mm, display Ø36.75 mm, 6.2 mm thick, own ESP32-S3</td><td>$31.64 RobotShop (backorder shown); metal-case version $42.39 OpenELab — buy no-case</td><td>Bezel OD54/ID47; receives alerts/avatar by BLE/UART from T-Beam, T-Beam cannot drive QSPI directly</td></tr>
+<tr><td>5 GHz detection</td><td>Espressif ESP32-C5-DevKitC-1-N8R8, dual-band Wi-Fi 6 2.4+5 GHz, BLE, 53.6×25.4 mm</td><td>$15 Espressif reference / Mouser listing $19.20</td><td>Left temple pod 62×34×18, plastic only over antenna end; scans, sends hits BLE/UART to T-Beam</td></tr>
+<tr><td>E-paper avatar</td><td>Waveshare 2.9inch e-Paper Module B/W partial-refresh (SKU 12956), 296×128, outline 89.5×38 mm, active 66.89×29.05 mm. Avoid 3-color: ~15 s refresh</td><td>$21.95 Eckstein Shop listing</td><td>Front brow outward frame 96×45, window 68×30 — people facing Paul see avatar/status</td></tr>
+<tr><td>LoRa antenna</td><td>915 MHz SMA-male whip, e.g. MESHTAC 2.5 dBi soft whip</td><td>$12.97 Rokland via Mesh Radio Supply; generic tuned whip ~$8</td><td>Right temple T-Beam pod SMA bulkhead, whip vertical. Never transmit without it; Wi-Fi antenna is wrong band</td></tr>
+<tr><td>Lens + strap + hardware</td><td>40 mm acrylic magnifier lens; 25 mm webbing strap + buckle; M3 hinge pin/screws, M2 bezel screws, foam padding</td><td>~$15–25 total est.</td><td>Strap slots 27×4 mm, slider fits head circumference ~520–640 mm</td></tr>
+<tr><td>Already owned</td><td>LilyGO T-Beam 915 (approx 100×33×20 mm) + T-Deck Plus</td><td>—</td><td>T-Beam right temple pod cavity 103×36×20; T-Deck stays in hand/pocket</td></tr></table>
+<p><b>Buy total beyond owned T-Beam/T-Deck: about $95–115</b> before shipping/tax.</p>
+<h3>Printable design — H2S, PETG/ASA, 0.2 mm, 4 walls</h3>
+<table><tr><th>Printed part</th><th>Dimensions mm</th><th>Notes</th></tr>
+<tr><td>Brow bar</td><td>arc R98, ~170 wide × 28 tall × 4 thick</td><td>Strap tabs both ends, 27×4 slots ×2/side, foam channel, e-paper bosses, hinge knuckles</td></tr>
+<tr><td>AMOLED bezel + eye cup</td><td>OD54 ID47 depth10, cup OD52/ID44</td><td>D46 board slip fit, D38 view window, lens seat, M2 ears</td></tr>
+<tr><td>Hinge arm</td><td>52 long, M3 pin, 36 slide slot</td><td>Flip 0° stowed / 45° / ~100° down, detent notches, eye-relief slide</td></tr>
+<tr><td>T-Beam temple pod</td><td>108×41×25, cavity 103×36×20</td><td>SMA hole Ø6.5, USB-C slot, vents, strap slots in base; print flat lid 108×41×2</td></tr>
+<tr><td>ESP32-C5 temple pod</td><td>62×34×18, cavity 57×29×13</td><td>Dual USB-C end slot, vents, strap slots; no metal over antenna</td></tr>
+<tr><td>E-paper frame</td><td>96×45, cavity 90.5×39, window 68×30</td><td>Cable exit slot</td></tr>
+<tr><td>Rear battery pod</td><td>88×30×48</td><td>Counterweight, 18650/LiPo + charger, strap slots, USB-C</td></tr>
+<tr><td>Strap slider</td><td>64×36×6, slots for 25 mm webbing</td><td>Adjustable rear strap, head ~520–640 mm; print 2</td></tr></table>
+<p>Downloads: <a href="/channels/visor/files/visor-parametric.scad">visor-parametric.scad</a> (edit head/eye-relief/part, render each part) ·
+<a href="/channels/visor/files/visor-brow.stl">brow STL</a> · <a href="/channels/visor/files/visor-amoled-bezel.stl">bezel STL</a> · <a href="/channels/visor/files/visor-hinge-arm.stl">hinge arm STL</a> · <a href="/channels/visor/files/visor-tbeam-pod.stl">T-Beam pod STL</a> · <a href="/channels/visor/files/visor-c5-pod.stl">C5 pod STL</a> · <a href="/channels/visor/files/visor-epaper-frame.stl">e-paper frame STL</a> · <a href="/channels/visor/files/visor-rear-pod.stl">rear pod STL</a> · <a href="/channels/visor/files/visor-strap-slider.stl">strap slider STL</a>. STLs are first-fit v1 — print brow + bezel first, test fit on head/board, adjust SCAD before printing pods.</p>
+<h3>How it talks</h3>
+<ol><li>C5 scans 2.4+5 GHz Wi-Fi/BLE → hits to T-Beam (BLE/UART).</li>
+<li>T-Beam logs/alerts, LoRa 915 to T-Deck and mesh; GPS position in packet.</li>
+<li>T-Deck mic/keyboard → speech-to-text (gateway/phone) → bitmap → LoRa to visor.</li>
+<li>AMOLED (own ESP32-S3) shows alert/avatar/text from T-Beam over BLE/UART; e-paper outward shows avatar/status at zero hold power.</li></ol>
+</section>
+<section>
     <h2>Build log</h2>
     <p>A running timeline of this channel — newest first.</p>
     <table>
       <tr><th>Date</th><th>Update</th></tr>
+      <tr><td>Dec 15, 2026</td><td>T-Beam-in-visor build: AMOLED flip-down monocle with lens, ESP32-C5 5 GHz pod, e-paper outward, adjustable strap, parametric SCAD + STLs. Nothing purchased.</td></tr>
       <tr><td>Dec 9, 2026</td><td>Eye-tracked laser pointer added — IR pupil tracking (Pi Version B), MG90S pan/tilt servo gimbal, Class 2 laser under 1 mW, fires only on bitmap command, flip-up interlock.</td></tr>
       <tr><td>Dec 8, 2026</td><td>Version B added at Paul's request — Pi Zero 2 W passthrough: 720p30 see-through video, overlays composited, ~$110–160, +60–80 g vs the ESP32 version.</td></tr>
       <tr><td>Dec 8, 2026</td><td>Design study published — printed flip-up visor, AMOLED monocle, ESP32 cameras, MeshCore link, parts list with Dec 8 prices. Next: bench-test the AMOLED board, measure for fit.</td></tr>
