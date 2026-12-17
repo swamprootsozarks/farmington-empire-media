@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handheld Bastion — Documents</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f0df;color:#211a12;margin:0;padding:18px;line-height:1.55}
+main{max-width:920px;margin:auto}h1{font-size:2.2rem;margin:.2em 0}.sub{font-family:system-ui;color:#5b4a35}
+.card{background:#fffaf0;border:1px solid #d8c7a5;border-radius:14px;padding:16px;margin:16px 0;box-shadow:0 2px 10px #0001}
+button{font:600 1rem system-ui;padding:12px 16px;border-radius:10px;border:1px solid #8a6d3b;background:#211a12;color:#fff;touch-action:manipulation;margin:4px}
+button.stop{background:#fff;color:#211a12}.doc{white-space:pre-wrap;font-size:1.05rem;margin-top:14px}
+.w{border-radius:4px;padding:0 1px}.w.on{background:#ff8c00;color:#111;font-weight:700}
+a{color:#8a3b12;font-family:system-ui;font-weight:700}
+</style></head><body><main>
+<p class="sub">THE FARMINGTON EMPIRE MEDIA · CH 11</p>
+<h1>Handheld Bastion — Documents</h1>
+<p>Documents visible on Tune in. Every document can be spoken with moving orange word highlight. Drafts only — nothing filed yet.</p>
+<div id="docs"></div>
+<p><a href="/relay/?v=20261217-handheld2">← Back to relay CH 11</a></p>
+</main>
+<script>
+const DOCS=[
+ ['Pocket Bastion Provisional Patent Draft','pocket-bastion-provisional.md'],
+ ['Bitmap Avatar Mesh Protocol Provisional Draft','bitmap-avatar-mesh-provisional.md'],
+ ['Trademark, Trade Name, and Domain Checklist','trademark-domain-checklist.md']
+];
+let timer=null,current=null;
+function stopSpeak(){speechSynthesis.cancel();clearInterval(timer);document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));current=null}
+function speakDoc(el){
+ stopSpeak(); const words=[...el.querySelectorAll('.w')]; const text=words.map(w=>w.textContent).join(' ');
+ const chunks=[]; let buf='';
+ for(const s of text.split(/(?<=[.!?])\s+/)){ if((buf+' '+s).length>700){chunks.push(buf);buf=s}else buf+=(buf?' ':'')+s } if(buf)chunks.push(buf);
+ let idx=0; const started=Date.now(); const totalChars=text.length;
+ timer=setInterval(()=>{ if(!speechSynthesis.speaking && idx>0){} const frac=Math.min(1,(Date.now()-started)/Math.max(1000,totalChars*55)); const target=Math.floor(frac*words.length);
+   words.forEach((w,i)=>w.classList.toggle('on',i===target)); if(words[target])words[target].scrollIntoView({block:'center',behavior:'smooth'});
+   if(frac>=1)clearInterval(timer); },120);
+ for(const c of chunks){const u=new SpeechSynthesisUtterance(c);u.rate=.95;speechSynthesis.speak(u)}
+ current=el;
+}
+async function load(){
+ const root=document.getElementById('docs');
+ for(const [title,file] of DOCS){
+  const card=document.createElement('section');card.className='card';
+  card.innerHTML=`<h2>${title}</h2><button type="button">▶ Speak document</button><button type="button" class="stop">Stop</button> <a href="${file}">Open raw document</a><div class="doc">Loading…</div>`;
+  root.appendChild(card);
+  const text=await (await fetch(file)).text();
+  const doc=card.querySelector('.doc');doc.innerHTML='';
+  text.split(/(\s+)/).forEach(part=>{ if(!part)return; if(/^\s+$/.test(part)){doc.appendChild(document.createTextNode(part))}else{const s=document.createElement('span');s.className='w';s.textContent=part;doc.appendChild(s)} });
+  card.querySelector('button').onclick=()=>speakDoc(doc);
+  card.querySelector('.stop').onclick=stopSpeak;
+ }
+}
+load();
+</script></body></html>
