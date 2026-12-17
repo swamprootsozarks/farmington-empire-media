@@ -26,19 +26,27 @@ const DOCS=[
  ['SE052F with T-Deck / T-Beam Integration','se052f-tdeck-tbeam-integration.md'],
  ['Pocket Bastion FIPS Mini-HSM — Design and Order List','pocket-bastion-fips-mini-hsm-order-list.md']
 ];
-let timer=null,current=null;
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}; document.querySelectorAll('.status').forEach(x=>x.textContent='Stopped');clearInterval(timer);document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));current=null}
-function speakDoc(el){ const status=el.parentElement.querySelector('.status'); if(status)status.textContent='Speaking — orange word moving'; stopSpeak(); if(status)status.textContent='Speaking — orange word moving'; const words=[...el.querySelectorAll('.w')]; const text=words.map(w=>w.textContent).join(' ');
- const chunks=[]; let buf='';
- for(const s of text.split(/(?<=[.!?])\s+/)){ if((buf+' '+s).length>700){chunks.push(buf);buf=s}else buf+=(buf?' ':'')+s } if(buf)chunks.push(buf);
- const started=Date.now();
- const mark=()=>{const target=Math.min(words.length-1,Math.floor((Date.now()-started)/380));
-   words.forEach((w,i)=>w.classList.toggle('on',i===target));
-   if(words[target])words[target].scrollIntoView({block:'center'});
-   if(target>=words.length-1)clearInterval(timer);};
- mark(); timer=setInterval(mark,100);
- try{for(const c of chunks){const u=new SpeechSynthesisUtterance(c);u.rate=.95;speechSynthesis.speak(u)}}catch(e){if(status)status.textContent='Highlight moving — speech unavailable in this browser'}
+let timer=null,current=null,audio=null,seq=0;
+function stopSpeak(){seq++;try{speechSynthesis.cancel()}catch(e){};if(audio){audio.pause();audio=null}document.querySelectorAll('.status').forEach(x=>x.textContent='Stopped');clearInterval(timer);document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));current=null}
+function alignmentWords(a){if(!a||!a.characters)return null;const words=[];let cur='',st=0;const starts=a.character_start_times_seconds||[],ends=a.character_end_times_seconds||[];a.characters.forEach((ch,i)=>{if(/\s/.test(ch)){if(cur){words.push({w:cur,start:st,end:ends[i-1]||st});cur=''}}else{if(!cur)st=starts[i]||0;cur+=ch}});if(cur)words.push({w:cur,start:st,end:ends[ends.length-1]||st});return words}
+async function speakDoc(el){const status=el.parentElement.querySelector('.status');stopSpeak();const my=seq;if(status)status.textContent='Paul voice loading — starts at Abstract';
+ const all=[...el.querySelectorAll('.w')];let startIdx=all.findIndex(w=>/^abstract$/i.test(w.textContent.replace(/[^a-z]/gi,'')));if(startIdx<0)startIdx=0;
+ const words=all.slice(startIdx);const text=words.map(w=>w.textContent).join(' ');
+ const chunks=[];let buf='',base=0,bufWords=0;
+ for(const sent of text.split(/(?<=[.!?])\s+/)){const n=sent.split(/\s+/).filter(Boolean).length;if((buf+' '+sent).length>650&&buf){chunks.push({text:buf,base});base+=bufWords;buf=sent;bufWords=n}else{buf+=(buf?' ':'')+sent;bufWords+=n}}if(buf)chunks.push({text:buf,base});
  current=el;
+ for(const chunk of chunks){if(my!==seq)return;
+  let voice;try{const r=await fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:chunk.text,speaker:'paul'})});voice=await r.json()}catch(e){}
+  if(my!==seq)return;
+  if(!voice||!voice.audio){if(status)status.textContent='Paul voice unavailable — no browser voice substituted';return}
+  const aw=alignmentWords(voice.alignment);audio=new Audio('data:audio/mpeg;base64,'+voice.audio);
+  if(status)status.textContent='Speaking in Paul voice — orange word synced';
+  await new Promise(resolve=>{let raf;const tick=()=>{if(my!==seq){cancelAnimationFrame(raf);resolve();return}
+    let idx=0;if(aw&&aw.length){while(idx<aw.length-1&&aw[idx+1].start<=audio.currentTime)idx++}else if(audio.duration){idx=Math.min(chunk.text.split(/\s+/).length-1,Math.floor(audio.currentTime/audio.duration*chunk.text.split(/\s+/).length))}
+    const target=chunk.base+idx;words.forEach((w,i)=>w.classList.toggle('on',i===target));if(words[target])words[target].scrollIntoView({block:'center'});raf=requestAnimationFrame(tick)};
+   audio.onended=()=>{cancelAnimationFrame(raf);resolve()};audio.onerror=()=>{cancelAnimationFrame(raf);resolve()};audio.play().then(()=>tick()).catch(()=>resolve())});
+ }
+ if(my===seq&&status)status.textContent='Done';
 }
 async function load(){
  const root=document.getElementById('docs');
