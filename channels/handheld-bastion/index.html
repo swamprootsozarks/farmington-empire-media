@@ -23,7 +23,8 @@ const DOCS=[
  ['Filing Packet — What to Send Where','filing-packet-send-where.md'],
  ['Two New LLC Formation Packet','two-llc-formation-packet.md'],
  ['Pocket Bastion Certification Checklist','pocket-bastion-certification-checklist.md'],
- ['SE052F with T-Deck / T-Beam Integration','se052f-tdeck-tbeam-integration.md']
+ ['SE052F with T-Deck / T-Beam Integration','se052f-tdeck-tbeam-integration.md'],
+ ['Pocket Bastion FIPS Mini-HSM — Design and Order List','pocket-bastion-fips-mini-hsm-order-list.md']
 ];
 let timer=null,current=null;
 function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}; document.querySelectorAll('.status').forEach(x=>x.textContent='Stopped');clearInterval(timer);document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));current=null}

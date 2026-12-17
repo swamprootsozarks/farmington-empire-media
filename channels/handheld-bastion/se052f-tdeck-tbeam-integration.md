@@ -31,3 +31,7 @@ Private key never leaves SE052F. No cloud keys on T-Deck/T-Beam. Display is not 
 ## Production board
 Custom PCB: ESP32-S3, SX1262 LoRa, SE052F HQFN20, display/keyboard or buttons, battery, USB-C, NFC antenna optional, tamper switch, shield/can over SE052F, test points removed/locked.
 Provision in trusted fixture, record serial/public key/certificate, seal case.
+
+
+## Naming update Dec 17, 2026
+Pocket Bastion FIPS Mini-HSM. AI proposes. Human holding FIPS mini-HSM approves. Policy gate executes. Order list: OM-SE052ARD dev board, YubiKey 5C NFC FIPS 140-3 comparison, T-Deck, T-Beam, I2C cables/logic analyzer; production SE052F soldered directly on custom PCB.

@@ -37,3 +37,7 @@ Owner decided by Paul Dec 17, 2026: Second Service Aegis and Pocket Bastion are 
 - Use Pocket Bastion by Second Service Aegis to reduce Bastion-alone confusion.
 - Do not claim CMMC certified, FIPS approved, patent pending, or trademark registered until true.
 - Keep specimens: station screenshots, product page, pitch deck, invoices, domain use, logo use.
+
+
+## Naming update Dec 17, 2026
+Pocket Bastion FIPS Mini-HSM. AI proposes. Human holding FIPS mini-HSM approves. Policy gate executes. Order list: OM-SE052ARD dev board, YubiKey 5C NFC FIPS 140-3 comparison, T-Deck, T-Beam, I2C cables/logic analyzer; production SE052F soldered directly on custom PCB.
