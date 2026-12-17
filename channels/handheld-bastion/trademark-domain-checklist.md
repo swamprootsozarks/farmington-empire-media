@@ -30,7 +30,7 @@ Status: Checked/drafted only. Nothing filed or bought yet. Attorney clearance re
 9. Provisional patent 3: Visor hardware embodiment.
 
 ## Ownership decision
-Decide owner before filing: Paul McMillan, Roots Holdings LLC, or Second Service Aegis. If Second Service Aegis owns the marks/patents, Arielle majority ownership and control affect SDVOSB/WOSB eligibility. Assignment documents should match the chosen owner.
+Owner decided by Paul Dec 17, 2026: Second Service Aegis and Pocket Bastion are part of Roots Holdings LLC. File marks/domains/DBAs and assign patents to Roots Holdings LLC unless attorney advises a subsidiary structure. Note: if Second Service Aegis later seeks SDVOSB/WOSB certification, Arielle majority ownership/control and Roots Holdings role must be structured to satisfy certification rules.
 
 ## Use rules
 - Use TM, not ®, until registration issues.

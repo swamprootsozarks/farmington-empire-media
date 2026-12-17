@@ -4,7 +4,7 @@
 **Prepared:** December 17, 2026  
 **Inventor:** Charles Paul McMillan [confirm legal name, residence, citizenship]  
 **Co-inventors:** [confirm none / names]  
-**Assignee/owner:** [Paul / Roots Holdings LLC / Second Service Aegis — decide before filing]  
+**Assignee/owner:** Roots Holdings LLC — Second Service Aegis and Pocket Bastion are part of Roots Holdings LLC (Paul, Dec 17, 2026)  
 **Public disclosure noted:** Pocket Bastion pitch posted December 16, 2026; CMMC multi-cloud reference page December 17, 2026. Confirm every earlier disclosure, offer for sale, demo, and publication date.
 
 ## Title
