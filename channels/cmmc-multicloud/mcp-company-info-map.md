@@ -1,6 +1,6 @@
 # Second Service Aegis — MCP Company-Info Map for CMMC + SOC
 
-Private working draft, 2026-12-17. Not posted. Read-only first; every write goes to Pocket Bastion T-Deck approval.
+Posted under Second Service Aegis, 2026-12-17. Read-only first; every write goes to Pocket Bastion FIPS Mini-HSM approval.
 
 ## The idea in one line
 MCP servers are plugs into the systems a company already runs. Each plug can pull the facts CMMC and a SOC live on — assets, people, vendors, data flows, config, alerts, evidence — without a sister logging into ten consoles by hand.
