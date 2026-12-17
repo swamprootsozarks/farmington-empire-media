@@ -16,7 +16,7 @@ Production: SE052F soldered directly on custom Pocket Bastion PCB. No dev board,
 2. YubiKey 5C NFC FIPS 140-3 — $88, signing token comparison/backup.
 3. LilyGO T-Deck / T-Deck Plus — already owned, confirm exact revision.
 4. LilyGO T-Beam — already owned, confirm board revision/pinout.
-5. Grove/I2C jumper cables, 3.3V logic analyzer, spare USB-C cables.
+5. female-female Dupont jumpers to tap I2C GPIO18/8, not Grove cable on T-Deck Plus, 3.3V logic analyzer, spare USB-C cables.
 6. Soldering/rework station, multimeter, ESD mat/strap if not owned.
 
 ## Order production pilot
@@ -27,4 +27,4 @@ Production: SE052F soldered directly on custom Pocket Bastion PCB. No dev board,
 5. FCC/safety pre-test, pen test, security review before customer CUI claims.
 
 ## Do not claim yet
-Not CMMC certified, not FIPS approved as whole Pocket Bastion, not FedRAMP. Claim: FIPS 140-3 validated SE052F mini-HSM module inside, Certificate #4679, CMMC-readiness architecture.
+Not CMMC certified, not FIPS approved as whole Pocket Bastion, not FedRAMP. Claim: FIPS 140-3 validated SE052F mini-HSM module inside, Certificate #5139, CMMC-readiness architecture.

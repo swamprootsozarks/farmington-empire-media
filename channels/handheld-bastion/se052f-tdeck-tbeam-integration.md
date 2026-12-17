@@ -2,7 +2,7 @@
 
 ## Buy first
 OM-SE052ARD development board, about $69. Do not start with bare HQFN20 chip.
-Production chip SE052F about $3.52, FIPS 140-3 Level 3 Certificate #4679.
+Production chip SE052F about $3.52, FIPS 140-3 Level 3 Certificate #5139.
 
 ## Architecture
 T-Deck ESP32-S3 = display, keyboard, LoRa, bitmap UI, untrusted transport.
