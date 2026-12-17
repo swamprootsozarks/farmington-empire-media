@@ -1,0 +1,8 @@
+control: SI
+name: System and Information Integrity
+nist_800_171: '3.14'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Wazuh, ClamAV, YARA, Sigma, Velociraptor, OpenCanary]
+monitoring: [patch-age, malware-alert, canary-trip]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

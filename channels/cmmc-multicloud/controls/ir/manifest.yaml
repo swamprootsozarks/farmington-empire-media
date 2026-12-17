@@ -1,0 +1,8 @@
+control: IR
+name: Incident Response
+nist_800_171: '3.6'
+clouds: [oci, azure, aws, google, ibm]
+tools: [TheHive, Cortex, Velociraptor, Wazuh]
+monitoring: [canary-trip, incident-timeline, containment-check]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

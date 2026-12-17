@@ -1,0 +1,8 @@
+control: RA
+name: Risk Assessment
+nist_800_171: '3.11'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Prowler, Trivy, Grype/Syft, Greenbone, MISP, Nuclei]
+monitoring: [vuln-scan, kev-match, remediation-aging]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

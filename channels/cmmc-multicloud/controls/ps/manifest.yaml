@@ -1,0 +1,8 @@
+control: PS
+name: Personnel Security
+nist_800_171: '3.9'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Keycloak, Zammad/osTicket]
+monitoring: [joiner-mover-leaver, termination-access]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

@@ -1,0 +1,8 @@
+control: CA
+name: Security Assessment
+nist_800_171: '3.12'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Prowler, Steampipe, OpenSCAP, DefectDojo]
+monitoring: [posture-scan, poam-aging, evidence-pack]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

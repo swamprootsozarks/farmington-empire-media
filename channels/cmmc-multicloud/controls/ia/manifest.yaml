@@ -1,0 +1,8 @@
+control: IA
+name: Identification and Authentication
+nist_800_171: '3.5'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Keycloak, Vault/OpenBao, step-ca]
+monitoring: [mfa-coverage, key-age, break-glass-use]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

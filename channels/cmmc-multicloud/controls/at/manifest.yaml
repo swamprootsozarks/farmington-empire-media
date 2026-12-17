@@ -1,0 +1,8 @@
+control: AT
+name: Awareness and Training
+nist_800_171: '3.2'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Moodle, GoPhish]
+monitoring: [training-completion, phishing-drill]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

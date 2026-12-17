@@ -1,0 +1,8 @@
+control: MP
+name: Media Protection
+nist_800_171: '3.8'
+clouds: [oci, azure, aws, google, ibm]
+tools: [restic, Borg, Velero]
+monitoring: [backup-success, restore-test, media-inventory]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

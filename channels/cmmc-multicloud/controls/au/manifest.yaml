@@ -1,0 +1,8 @@
+control: AU
+name: Audit and Accountability
+nist_800_171: '3.3'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Wazuh, OpenSearch, Fluent Bit, Vector]
+monitoring: [log-ingest, alert-review, worm-integrity]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

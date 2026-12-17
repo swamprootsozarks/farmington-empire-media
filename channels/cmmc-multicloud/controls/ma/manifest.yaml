@@ -1,0 +1,8 @@
+control: MA
+name: Maintenance
+nist_800_171: '3.7'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Ansible, Teleport, Guacamole]
+monitoring: [maintenance-window, tool-hash, session-review]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]

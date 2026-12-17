@@ -1,0 +1,8 @@
+control: AC
+name: Access Control
+nist_800_171: '3.1'
+clouds: [oci, azure, aws, google, ibm]
+tools: [Keycloak, OPA, Tailscale/Headscale, Pocket Bastion]
+monitoring: [iam-export, network-flow, dormant-admin]
+write_policy: terraform-plan-policy-gate-pocket-bastion-approval
+evidence: [plan, policy-result, approval, apply-log, monitor-output, hash]
