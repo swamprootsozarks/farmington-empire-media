@@ -24,7 +24,8 @@ const DOCS=[
  ['Two New LLC Formation Packet','two-llc-formation-packet.md'],
  ['Pocket Bastion Certification Checklist','pocket-bastion-certification-checklist.md'],
  ['SE052F with T-Deck / T-Beam Integration','se052f-tdeck-tbeam-integration.md'],
- ['Pocket Bastion FIPS Mini-HSM — Design and Order List','pocket-bastion-fips-mini-hsm-order-list.md']
+ ['Pocket Bastion FIPS Mini-HSM — Design and Order List','pocket-bastion-fips-mini-hsm-order-list.md'],
+ ['Audit Lock Chain Storage Design','audit-lock-chain-storage-design.md']
 ];
 let timer=null,current=null,audio=null,seq=0;
 function stopSpeak(){seq++;try{speechSynthesis.cancel()}catch(e){};if(audio){audio.pause();audio=null}document.querySelectorAll('.status').forEach(x=>x.textContent='Stopped');clearInterval(timer);document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));current=null}
@@ -52,13 +53,13 @@ async function load(){
  const root=document.getElementById('docs');
  for(const [title,file] of DOCS){
   const card=document.createElement('section');card.className='card';
-  card.innerHTML=`<h2>${title}</h2><button type="button" class="speak">▶ Speak document</button><button type="button" class="stop">Stop</button><span class="status" aria-live="polite"></span> <a href="${file}">Open raw document</a><div class="doc">Loading…</div>`;
+  card.innerHTML=`<h2>${title}</h2><button type="button" class="speak">▶ Speak document</button><button type="button" class="pause">Pause</button><button type="button" class="resume">Resume</button><button type="button" class="stop">Stop</button><span class="status" aria-live="polite"></span> <a href="${file}">Open raw document</a><div class="doc">Loading…</div>`;
   root.appendChild(card);
   const text=await (await fetch(file)).text();
   const doc=card.querySelector('.doc');doc.innerHTML='';
   text.split(/(\s+)/).forEach(part=>{ if(!part)return; if(/^\s+$/.test(part)){doc.appendChild(document.createTextNode(part))}else{const s=document.createElement('span');s.className='w';s.textContent=part;doc.appendChild(s)} });
   card.querySelector('.speak').addEventListener('click',()=>speakDoc(doc));
-  card.querySelector('.stop').addEventListener('click',stopSpeak);
+  card.querySelector('.stop').addEventListener('click',stopSpeak);card.querySelector('.pause').addEventListener('click',()=>{if(audio)audio.pause();const st=card.querySelector('.status');if(st)st.textContent='Paused'});card.querySelector('.resume').addEventListener('click',()=>{if(audio)audio.play();const st=card.querySelector('.status');if(st)st.textContent='Speaking in Paul voice — orange word synced'});
  }
 }
 load();
