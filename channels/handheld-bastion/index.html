@@ -22,9 +22,8 @@ const DOCS=[
  ['Trademark, Trade Name, and Domain Checklist','trademark-domain-checklist.md']
 ];
 let timer=null,current=null;
-function stopSpeak(){speechSynthesis.cancel();clearInterval(timer);document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));current=null}
-function speakDoc(el){
- stopSpeak(); const words=[...el.querySelectorAll('.w')]; const text=words.map(w=>w.textContent).join(' ');
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}; document.querySelectorAll('.status').forEach(x=>x.textContent='Stopped');clearInterval(timer);document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));current=null}
+function speakDoc(el){ const status=el.parentElement.querySelector('.status'); if(status)status.textContent='Speaking — orange word moving'; stopSpeak(); if(status)status.textContent='Speaking — orange word moving'; const words=[...el.querySelectorAll('.w')]; const text=words.map(w=>w.textContent).join(' ');
  const chunks=[]; let buf='';
  for(const s of text.split(/(?<=[.!?])\s+/)){ if((buf+' '+s).length>700){chunks.push(buf);buf=s}else buf+=(buf?' ':'')+s } if(buf)chunks.push(buf);
  const started=Date.now();
@@ -33,20 +32,20 @@ function speakDoc(el){
    if(words[target])words[target].scrollIntoView({block:'center'});
    if(target>=words.length-1)clearInterval(timer);};
  mark(); timer=setInterval(mark,100);
- for(const c of chunks){const u=new SpeechSynthesisUtterance(c);u.rate=.95;speechSynthesis.speak(u)}
+ try{for(const c of chunks){const u=new SpeechSynthesisUtterance(c);u.rate=.95;speechSynthesis.speak(u)}}catch(e){if(status)status.textContent='Highlight moving — speech unavailable in this browser'}
  current=el;
 }
 async function load(){
  const root=document.getElementById('docs');
  for(const [title,file] of DOCS){
   const card=document.createElement('section');card.className='card';
-  card.innerHTML=`<h2>${title}</h2><button type="button">▶ Speak document</button><button type="button" class="stop">Stop</button> <a href="${file}">Open raw document</a><div class="doc">Loading…</div>`;
+  card.innerHTML=`<h2>${title}</h2><button type="button" class="speak">▶ Speak document</button><button type="button" class="stop">Stop</button><span class="status" aria-live="polite"></span> <a href="${file}">Open raw document</a><div class="doc">Loading…</div>`;
   root.appendChild(card);
   const text=await (await fetch(file)).text();
   const doc=card.querySelector('.doc');doc.innerHTML='';
   text.split(/(\s+)/).forEach(part=>{ if(!part)return; if(/^\s+$/.test(part)){doc.appendChild(document.createTextNode(part))}else{const s=document.createElement('span');s.className='w';s.textContent=part;doc.appendChild(s)} });
-  card.querySelector('button').onclick=()=>speakDoc(doc);
-  card.querySelector('.stop').onclick=stopSpeak;
+  card.querySelector('.speak').addEventListener('click',()=>speakDoc(doc));
+  card.querySelector('.stop').addEventListener('click',stopSpeak);
  }
 }
 load();
