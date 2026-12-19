@@ -52,7 +52,7 @@
   .small{font-size:.92rem;color:var(--ink-3)}
   footer{border-top:1px solid var(--line)}
   footer .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem 2.2rem;color:var(--ink-3);font-size:.95rem}
-section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
+section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}.speakbar{position:sticky;top:0;z-index:50;background:#1b1917;border:1px solid #d9a441;border-radius:10px;padding:.7rem;margin:1rem 0}.speakbar button{margin:.15rem;padding:.55rem .8rem}.w.on{background:#e67e22;color:#111;border-radius:3px}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4927186515339918" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,7 +70,7 @@ section{overflow:visible}pre,ol,ul{overflow:visible;max-height:none}</style>
 </header>
 <main>
   <div class="kicker">Paul and Justin — Channel</div>
-  <h1>ESP32 Trash Can Robot</h1><a href="/relay/" style="display:inline-block;padding:.5rem 1rem;background:#e67e22;color:#fff;border-radius:.5rem">▶ Tune in</a><details><summary>☰ Channel overview</summary><div><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="window.scrollTo(0,0)">Overview</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="document.querySelector('section')?.scrollIntoView()">Sections</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="document.querySelector('audio')?.play()">Voice</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Avatar: Paul set')">Avatar: Paul</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Avatar: Justin set')">Avatar: Justin</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Permissions: Unclassified')">Permissions</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="prompt('URL to add')">Add content</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="confirm('Remove section?')">Remove content</button></div></details>
+  <h1>ESP32 Trash Can Robot</h1><div class="speakbar"><button id="speakTop" type="button">▶ Speak page</button><button id="pauseTop" type="button">Pause</button><button id="resumeTop" type="button">Resume</button><button id="stopTop" type="button">Stop</button> <span id="speakStatus">Tap Speak page. Orange word follows speech. Tables are not read.</span></div><a href="/relay/" style="display:inline-block;padding:.5rem 1rem;background:#e67e22;color:#fff;border-radius:.5rem">▶ Tune in</a><details><summary>☰ Channel overview</summary><div><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="window.scrollTo(0,0)">Overview</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="document.querySelector('section')?.scrollIntoView()">Sections</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="document.querySelector('audio')?.play()">Voice</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Avatar: Paul set')">Avatar: Paul</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Avatar: Justin set')">Avatar: Justin</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="alert('Permissions: Unclassified')">Permissions</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="prompt('URL to add')">Add content</button><button style="display:block;width:100%;text-align:left;margin:.2rem 0" onclick="confirm('Remove section?')">Remove content</button></div></details>
 <div class="scheme"><b>Classification:</b> Unclassified (public — everyone, including Justin, sees it) · Confidential · Secret · Top Secret. Every station and channel follows these four categories.</div>
   <div class="badges"><span class="badge unclass">Unclassified</span><span class="badge date">Dec 8, 2026</span></div>
   <p class="lede">A motorized dolly that docks to a standard 96-gallon wheeled cart, latches on with a servo, tilts the cart back onto its wheels, drives it to the curb, sets it down, and comes home. ESP32 brain, hoverboard hub motors for legs, printed brackets off the H2S.</p>
@@ -223,7 +223,49 @@ document.querySelectorAll('section').forEach(sec=>{
  const sharedAudio=new Audio();const speak=()=>{sharedAudio.play().catch(()=>{});fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text:[...sec.querySelectorAll('p,li')].filter(el=>!el.closest('table')&&!(el.tagName==='P'&&el.parentElement.closest('li'))).map(el=>el.innerText).join(' ').replace(/\s+/g,' ').trim().slice(0,900) /* prose only: tables not read (Paul Dec 15) */})}).then(r=>r.json()).then(d=>{sharedAudio.src='data:audio/mpeg;base64,'+d.audio;sharedAudio.play().catch(e=>alert('Audio blocked: '+e.message));});};
  b.onclick=e=>{e.stopPropagation();const open=menu.style.display==='none';menu.style.display=open?'block':'none';};
  menu.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();menu.style.display='none';if(x.textContent==='Voice')speak();else if(x.textContent==='Edit section'){const n=prompt('Edit section text',sec.innerText.slice(0,500));if(n)sec.querySelector('p,ol,ul').textContent=n;}else if(x.textContent==='Remove')sec.style.display='none';else if(x.textContent==='Rename'){const n=prompt('Rename');if(n)sec.querySelector('h2,h3').textContent=n;}else if(['Unclassified','Confidential','Secret','Top Secret'].includes(x.textContent)){sec.dataset.perm=x.textContent;let t=sec.querySelector('.perm-label');if(!t){t=document.createElement('span');t.className='perm-label';sec.prepend(t);}t.textContent='Permission: '+x.textContent;}else alert(x.textContent+' set');});
- const perm=document.createElement('select');['Unclassified','Confidential','Secret','Top Secret'].forEach(x=>{const o=document.createElement('option');o.textContent=x;perm.appendChild(o);});perm.onchange=()=>{sec.dataset.perm=perm.value;};const va=document.createElement('button');va.textContent='▶';va.onclick=e=>{e.stopPropagation();speak();};wrap.append(b,menu);sec.prepend(wrap);const first=sec.querySelector('p,ol,ul');if(first){va.style.cssText='margin-right:.4rem;position:relative;z-index:5;pointer-events:auto';first.prepend(va);}
+ const perm=document.createElement('select');['Unclassified','Confidential','Secret','Top Secret'].forEach(x=>{const o=document.createElement('option');o.textContent=x;perm.appendChild(o);});perm.onchange=()=>{sec.dataset.perm=perm.value;};wrap.append(b,menu);sec.prepend(wrap);
 });
+</script>
+<script>
+(function(){
+ const status=document.getElementById('speakStatus');let audio=null,timer=null,seq=0,spans=[];
+ function wrapWords(){
+   if(spans.length)return spans;
+   const els=[...document.querySelectorAll('main h1, main .lede, main section h2, main section h3, main section p, main section li')].filter(el=>!el.closest('table')&&!el.closest('.speakbar')&&!(el.tagName==='P'&&el.parentElement.closest('li')));
+   els.forEach(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+     nodes.forEach(node=>{if(!node.nodeValue.trim())return;const frag=document.createDocumentFragment();node.nodeValue.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part))frag.appendChild(document.createTextNode(part));else{const sp=document.createElement('span');sp.className='w';sp.textContent=part;frag.appendChild(sp);spans.push(sp);}});node.parentNode.replaceChild(frag,node);});});
+   return spans;
+ }
+ function clearHi(){spans.forEach(x=>x.classList.remove('on'))}
+ function stop(){seq++;clearInterval(timer);if(audio){audio.pause();audio=null}clearHi();status.textContent='Stopped'}
+ function alignmentWords(a){if(!a||!a.characters)return null;const words=[];let cur='',st=0;const starts=a.character_start_times_seconds||[],ends=a.character_end_times_seconds||[];a.characters.forEach((ch,i)=>{if(/\s/.test(ch)){if(cur){words.push({w:cur,start:st,end:ends[i-1]||st});cur=''}}else{if(!cur)st=starts[i]||0;cur+=ch}});if(cur)words.push({w:cur,start:st,end:ends[ends.length-1]||st});return words}
+ async function speak(){
+   stop();const my=seq;wrapWords();status.textContent='Voice loading…';
+   const chunks=[];let cur=[],len=0;
+   spans.forEach((sp,i)=>{const w=sp.textContent;if(len+w.length>700&&cur.length){chunks.push(cur);cur=[];len=0}cur.push(i);len+=w.length+1});
+   if(cur.length)chunks.push(cur);
+   for(const idxs of chunks){
+     if(my!==seq)return;
+     const text=idxs.map(i=>spans[i].textContent).join(' ');
+     let voice;try{const r=await fetch('/relay/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speaker:'justin',text})});voice=await r.json()}catch(e){}
+     if(my!==seq)return;
+     if(!voice||!voice.audio){status.textContent='Voice unavailable';return}
+     const aw=alignmentWords(voice.alignment);audio=new Audio('data:audio/mpeg;base64,'+voice.audio);
+     status.textContent='Speaking — orange word follows';
+     await new Promise(resolve=>{
+       let done=false;const fin=()=>{if(!done){done=true;clearInterval(timer);resolve()}};
+       audio.onended=fin;audio.onerror=fin;
+       timer=setInterval(()=>{if(!audio)return;let k=0;if(aw&&aw.length){while(k<aw.length-1&&aw[k+1].start<=audio.currentTime)k++}else if(audio.duration){k=Math.min(idxs.length-1,Math.floor(audio.currentTime/audio.duration*idxs.length))}
+         clearHi();const sp=spans[idxs[Math.min(k,idxs.length-1)]];if(sp){sp.classList.add('on');const r=sp.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-80)sp.scrollIntoView({block:'center',behavior:'smooth'});}},80);
+       audio.play().catch(fin);
+     });
+   }
+   if(my===seq){clearHi();status.textContent='Done'}
+ }
+ document.getElementById('speakTop').onclick=e=>{e.stopPropagation();speak()};
+ document.getElementById('pauseTop').onclick=e=>{e.stopPropagation();if(audio){audio.pause();status.textContent='Paused'}};
+ document.getElementById('resumeTop').onclick=e=>{e.stopPropagation();if(audio){audio.play();status.textContent='Speaking — orange word follows'}};
+ document.getElementById('stopTop').onclick=e=>{e.stopPropagation();stop()};
+})();
 </script></body>
 </html>
